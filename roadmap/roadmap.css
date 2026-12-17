@@ -672,7 +672,7 @@ a {
   stroke-width: 1.15;
   stroke-linecap: round;
   stroke-linejoin: round;
-  opacity: 0.09;
+  opacity: 0;
   vector-effect: non-scaling-stroke;
   transition: opacity 0.2s ease, stroke 0.2s ease, stroke-width 0.2s ease;
 }
@@ -688,7 +688,7 @@ a {
 }
 
 .edge.is-dim {
-  opacity: 0.02 !important;
+  opacity: 0 !important;
 }
 
 /* 技术点 */
