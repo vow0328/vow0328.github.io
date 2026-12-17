@@ -290,10 +290,12 @@
 
   function renderRouteTabs() {
     els.routeTabs.innerHTML = data.routes
+      .filter((route) => route.id !== 'fullstack')
       .map(
         (route) =>
           `<button type="button" role="tab" class="seg-btn${route.id === state.route ? ' is-active' : ''}" ` +
-          `data-route="${esc(route.id)}" aria-selected="${route.id === state.route}">${esc(route.label)}</button>`
+          `data-route="${esc(route.id)}" aria-selected="${route.id === state.route}"` +
+          `${route.id === 'all' ? ' title="所有路线（通用、软件、硬件、全栈）"' : ''}>${esc(route.label)}</button>`
       )
       .join('');
 
@@ -340,13 +342,18 @@
     const focusId = state.hoveredId || state.selectedId;
     const focusSet = focusId ? connectedSet(focusId) : null;
     const hasFilter = Boolean(state.query) || state.route !== 'all' || state.priority !== 'all';
+    const matchedMap = new Map();
     let matched = 0;
+    data.topics.forEach((topic) => {
+      const pass = matchesFilters(topic);
+      matchedMap.set(topic.id, pass);
+      if (pass) matched += 1;
+    });
 
     els.topics.querySelectorAll('.topic').forEach((el) => {
       const topic = topicMap.get(el.dataset.topic);
       if (!topic) return;
-      const pass = matchesFilters(topic);
-      if (pass) matched += 1;
+      const pass = matchedMap.get(topic.id);
       const isFocus = focusId === topic.id;
       const isRelated = Boolean(focusSet) && focusSet.has(topic.id) && !isFocus;
       const isSelected = state.selectedId === topic.id;
@@ -362,13 +369,15 @@
       const topic = topicMap.get(el.dataset.topic);
       if (!topic) return;
       el.classList.toggle('is-selected', state.selectedId === topic.id);
-      el.classList.toggle('is-dim', !matchesFilters(topic));
+      el.classList.toggle('is-dim', !matchedMap.get(topic.id));
     });
 
     els.edgeGroup.querySelectorAll('.edge').forEach((el) => {
       const active = Boolean(focusId) && (el.dataset.from === focusId || el.dataset.to === focusId);
+      const filterOut =
+        hasFilter && !(matchedMap.get(el.dataset.from) && matchedMap.get(el.dataset.to));
       el.classList.toggle('is-active', active);
-      el.classList.toggle('is-dim', Boolean(focusId) && !active);
+      el.classList.toggle('is-dim', !active && (Boolean(focusId) || filterOut));
     });
 
     if (hasFilter) {

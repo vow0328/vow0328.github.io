@@ -701,7 +701,7 @@ a {
 }
 
 .edge.is-dim {
-  opacity: 0.03 !important;
+  opacity: 0.025 !important;
 }
 
 /* 技术点 */
@@ -736,8 +736,9 @@ a {
     box-shadow 0.16s ease,
     border-color 0.16s ease,
     background 0.16s ease,
-    opacity 0.18s ease;
-  animation: topic-in 0.36s ease both;
+    opacity 0.18s ease,
+    filter 0.18s ease;
+  animation: topic-in 0.36s ease backwards;
   animation-delay: calc(var(--i, 0) * 8ms);
 }
 
@@ -815,8 +816,8 @@ a {
 }
 
 .topic.is-dim {
-  opacity: 0.16;
-  filter: saturate(0.25);
+  opacity: 0.1;
+  filter: saturate(0.15);
 }
 
 /* 地图浮层 */
