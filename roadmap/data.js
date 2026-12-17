@@ -262,12 +262,12 @@ window.ROADMAP_DATA = {
       "y": 126,
       "w": 124,
       "h": 40,
-      "search": "学习路线 三条学习路线、方向选择、阶段划分与这份教程的正确用法。 指南与路线 0.2 三条路线与技能依赖 能画出自己要走的那条路线的技能依赖链，并说清每一步的前置条件是什么。 全部（本篇决定你的阅读顺序） 把下面属于你那条路线的技能表抄到自己的笔记里，每学完一项就打个勾，并补上\"我做出了什么\"。 0.3 怎么用这份教程 明确自己现在该读哪一篇、该买什么、该做什么项目。 全部 读完本篇后，在笔记里写下\"三个月内我要做出来的那个东西是什么\"。写不出具体的东西，就先别往下读。 13.1 方向路线图 能说清嵌入式的主要方向各自需要什么能力、自己现在处在哪个阶段、下一步该做什么 全部嵌入式岗位 读完本篇后给自己做一次定位：写出\"我在第几阶段\"\"缺口是什么\"\"接下来三个月做什么\"，三个月后再回来看这份记录"
+      "search": "学习路线 三条学习路线、方向选择、阶段划分与这份教程的正确用法。 指南与路线 0.2 三条路线与技能依赖 能画出自己要走的那条路线的技能依赖链，并说清每一步的前置条件是什么。 全部（本篇决定你的阅读顺序） 把下面属于你那条路线的技能表抄到自己的笔记里，每学完一项就打个勾，并补上\"我做出了什么\"。 0.3 怎么用这份教程 学完这一篇，你应该能做什么（可自检） 全部 读完本篇后，在笔记里写下\"三个月内我要做出来的那个东西是什么\"。写不出具体的东西，就先别往下读。 13.1 方向路线图 能说清嵌入式的主要方向各自需要什么能力、自己现在处在哪个阶段、下一步该做什么 全部嵌入式岗位 读完本篇后给自己做一次定位：写出\"我在第几阶段\"\"缺口是什么\"\"接下来三个月做什么\"，三个月后再回来看这份记录"
     },
     {
       "id": "glossary",
       "label": "术语与附录",
-      "desc": "查缩写、看术语解释、后记、致谢、更新记录与知识域覆盖表。",
+      "desc": "查缩写、看术语解释、后记、致谢与更新记录。",
       "cluster": "guide",
       "band": "software",
       "priority": "optional",
@@ -278,14 +278,13 @@ window.ROADMAP_DATA = {
         "docs/14-附录/01-术语表.md",
         "docs/14-附录/02-后记.md",
         "docs/14-附录/03-致谢.md",
-        "docs/14-附录/04-更新日志.md",
-        "docs/14-附录/05-知识域覆盖检查.md"
+        "docs/14-附录/04-更新日志.md"
       ],
       "x": 52.0,
       "y": 174,
       "w": 124,
       "h": 40,
-      "search": "术语与附录 查缩写、看术语解释、后记、致谢、更新记录与知识域覆盖表。 指南与路线 14.1 术语表 读到不认识的缩写时知道去哪查，并理解这些术语在嵌入式语境下的准确含义 全部 无 14.2 后记 无 全部 无 14.3 致谢 无 全部 无 14.4 更新日志 了解这份教程的版本演进，知道最近改了什么 全部 无 14.5 知识域覆盖检查 这是一张维护用的覆盖表，不是项目推荐清单。  "
+      "search": "术语与附录 查缩写、看术语解释、后记、致谢与更新记录。 指南与路线 14.1 术语表 读到不认识的缩写时知道去哪查，并理解这些术语在嵌入式语境下的准确含义 全部 无 14.2 后记 无 全部 无 14.3 致谢 无 全部 无 14.4 更新日志 了解这份教程的版本演进，知道最近改了什么 全部 无"
     },
     {
       "id": "c-lang",
@@ -1777,7 +1776,7 @@ window.ROADMAP_DATA = {
       "title": "0.3 怎么用这份教程",
       "number": "0.3",
       "name": "怎么用这份教程",
-      "summary": "明确自己现在该读哪一篇、该买什么、该做什么项目。",
+      "summary": "学完这一篇，你应该能做什么（可自检）",
       "positions": "全部",
       "practice": "读完本篇后，在笔记里写下\"三个月内我要做出来的那个东西是什么\"。写不出具体的东西，就先别往下读。",
       "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/00-%E5%AF%BC%E8%AF%BB/03-%E6%80%8E%E4%B9%88%E7%94%A8%E8%BF%99%E4%BB%BD%E6%95%99%E7%A8%8B.md"
@@ -1831,16 +1830,6 @@ window.ROADMAP_DATA = {
       "positions": "全部",
       "practice": "无",
       "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/14-%E9%99%84%E5%BD%95/04-%E6%9B%B4%E6%96%B0%E6%97%A5%E5%BF%97.md"
-    },
-    "docs/14-附录/05-知识域覆盖检查.md": {
-      "doc": "docs/14-附录/05-知识域覆盖检查.md",
-      "title": "14.5 知识域覆盖检查",
-      "number": "14.5",
-      "name": "知识域覆盖检查",
-      "summary": "这是一张维护用的覆盖表，不是项目推荐清单。",
-      "positions": "",
-      "practice": "",
-      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/14-%E9%99%84%E5%BD%95/05-%E7%9F%A5%E8%AF%86%E5%9F%9F%E8%A6%86%E7%9B%96%E6%A3%80%E6%9F%A5.md"
     },
     "docs/01-编程与软件基础/01-C语言（嵌入式视角）.md": {
       "doc": "docs/01-编程与软件基础/01-C语言（嵌入式视角）.md",
@@ -2495,7 +2484,62 @@ window.ROADMAP_DATA = {
       "type": "related"
     },
     {
+      "from": "resource-map",
+      "to": "glossary",
+      "type": "related"
+    },
+    {
       "from": "role-map",
+      "to": "job-prep",
+      "type": "related"
+    },
+    {
+      "from": "role-map",
+      "to": "project-ladder",
+      "type": "related"
+    },
+    {
+      "from": "learning-path",
+      "to": "job-prep",
+      "type": "related"
+    },
+    {
+      "from": "resource-map",
+      "to": "project-ladder",
+      "type": "related"
+    },
+    {
+      "from": "resource-map",
+      "to": "job-prep",
+      "type": "related"
+    },
+    {
+      "from": "resource-map",
+      "to": "mcu-selection",
+      "type": "related"
+    },
+    {
+      "from": "project-ladder",
+      "to": "git",
+      "type": "related"
+    },
+    {
+      "from": "project-ladder",
+      "to": "docs-review",
+      "type": "related"
+    },
+    {
+      "from": "project-ladder",
+      "to": "job-prep",
+      "type": "prereq"
+    },
+    {
+      "from": "requirements",
+      "to": "project-ladder",
+      "type": "prereq"
+    },
+    {
+      "from": "docs-review",
       "to": "job-prep",
       "type": "related"
     },
@@ -2505,13 +2549,13 @@ window.ROADMAP_DATA = {
       "type": "prereq"
     },
     {
-      "from": "pointers",
-      "to": "memory-layout",
+      "from": "c-lang",
+      "to": "data-structures",
       "type": "prereq"
     },
     {
       "from": "c-lang",
-      "to": "data-structures",
+      "to": "build-system",
       "type": "prereq"
     },
     {
@@ -2521,18 +2565,73 @@ window.ROADMAP_DATA = {
     },
     {
       "from": "c-lang",
-      "to": "build-system",
-      "type": "related"
+      "to": "linux-driver",
+      "type": "prereq"
     },
     {
-      "from": "build-system",
+      "from": "pointers",
       "to": "memory-layout",
+      "type": "prereq"
+    },
+    {
+      "from": "pointers",
+      "to": "data-structures",
+      "type": "prereq"
+    },
+    {
+      "from": "memory-layout",
+      "to": "build-system",
       "type": "related"
     },
     {
       "from": "memory-layout",
       "to": "computer-org",
       "type": "related"
+    },
+    {
+      "from": "memory-layout",
+      "to": "flash",
+      "type": "related"
+    },
+    {
+      "from": "memory-layout",
+      "to": "bootloader",
+      "type": "related"
+    },
+    {
+      "from": "memory-layout",
+      "to": "rtos-basics",
+      "type": "related"
+    },
+    {
+      "from": "memory-layout",
+      "to": "debugging",
+      "type": "related"
+    },
+    {
+      "from": "data-structures",
+      "to": "code-architecture",
+      "type": "related"
+    },
+    {
+      "from": "data-structures",
+      "to": "protocol-stack",
+      "type": "related"
+    },
+    {
+      "from": "data-structures",
+      "to": "data-processing",
+      "type": "related"
+    },
+    {
+      "from": "data-structures",
+      "to": "rtos-sync",
+      "type": "related"
+    },
+    {
+      "from": "computer-org",
+      "to": "cortex-m",
+      "type": "prereq"
     },
     {
       "from": "computer-org",
@@ -2550,9 +2649,14 @@ window.ROADMAP_DATA = {
       "type": "prereq"
     },
     {
-      "from": "data-structures",
-      "to": "code-architecture",
-      "type": "prereq"
+      "from": "computer-org",
+      "to": "rtos-sync",
+      "type": "related"
+    },
+    {
+      "from": "computer-org",
+      "to": "linux-realtime",
+      "type": "related"
     },
     {
       "from": "git",
@@ -2560,13 +2664,73 @@ window.ROADMAP_DATA = {
       "type": "related"
     },
     {
+      "from": "git",
+      "to": "code-quality",
+      "type": "related"
+    },
+    {
+      "from": "git",
+      "to": "docs-review",
+      "type": "related"
+    },
+    {
+      "from": "git",
+      "to": "testing",
+      "type": "related"
+    },
+    {
+      "from": "build-system",
+      "to": "bootloader",
+      "type": "related"
+    },
+    {
+      "from": "build-system",
+      "to": "debugger",
+      "type": "related"
+    },
+    {
+      "from": "build-system",
+      "to": "linux-env",
+      "type": "related"
+    },
+    {
+      "from": "build-system",
+      "to": "linux-driver",
+      "type": "related"
+    },
+    {
+      "from": "build-system",
+      "to": "linux-port",
+      "type": "prereq"
+    },
+    {
       "from": "code-architecture",
       "to": "code-quality",
-      "type": "prereq"
+      "type": "related"
+    },
+    {
+      "from": "code-architecture",
+      "to": "rtos-basics",
+      "type": "related"
     },
     {
       "from": "code-quality",
       "to": "testing",
+      "type": "related"
+    },
+    {
+      "from": "code-quality",
+      "to": "debugging",
+      "type": "related"
+    },
+    {
+      "from": "code-quality",
+      "to": "docs-review",
+      "type": "related"
+    },
+    {
+      "from": "code-quality",
+      "to": "functional-safety",
       "type": "related"
     },
     {
@@ -2580,13 +2744,43 @@ window.ROADMAP_DATA = {
       "type": "related"
     },
     {
-      "from": "build-system",
-      "to": "bootloader",
+      "from": "debugging",
+      "to": "debugger",
+      "type": "related"
+    },
+    {
+      "from": "debugging",
+      "to": "interrupts",
+      "type": "related"
+    },
+    {
+      "from": "debugging",
+      "to": "rtos-pitfalls",
+      "type": "related"
+    },
+    {
+      "from": "debugging",
+      "to": "linux-driver",
       "type": "related"
     },
     {
       "from": "testing",
       "to": "functional-safety",
+      "type": "related"
+    },
+    {
+      "from": "testing",
+      "to": "simulation",
+      "type": "related"
+    },
+    {
+      "from": "testing",
+      "to": "host-tool",
+      "type": "related"
+    },
+    {
+      "from": "testing",
+      "to": "requirements",
       "type": "related"
     },
     {
@@ -2600,18 +2794,48 @@ window.ROADMAP_DATA = {
       "type": "prereq"
     },
     {
+      "from": "mcu-selection",
+      "to": "datasheet",
+      "type": "related"
+    },
+    {
+      "from": "mcu-selection",
+      "to": "requirements",
+      "type": "related"
+    },
+    {
+      "from": "mcu-selection",
+      "to": "debugger",
+      "type": "related"
+    },
+    {
+      "from": "mcu-selection",
+      "to": "wireless",
+      "type": "related"
+    },
+    {
+      "from": "mcu-selection",
+      "to": "rtos-selection",
+      "type": "related"
+    },
+    {
       "from": "cortex-m",
       "to": "interrupts",
       "type": "prereq"
     },
     {
       "from": "cortex-m",
-      "to": "dma",
+      "to": "bootloader",
       "type": "prereq"
     },
     {
       "from": "cortex-m",
       "to": "debugger",
+      "type": "related"
+    },
+    {
+      "from": "cortex-m",
+      "to": "freertos",
       "type": "related"
     },
     {
@@ -2631,17 +2855,37 @@ window.ROADMAP_DATA = {
     },
     {
       "from": "gpio",
+      "to": "uart",
+      "type": "related"
+    },
+    {
+      "from": "gpio",
+      "to": "i2c",
+      "type": "related"
+    },
+    {
+      "from": "gpio",
+      "to": "spi",
+      "type": "related"
+    },
+    {
+      "from": "gpio",
       "to": "motor-driver",
       "type": "related"
     },
     {
-      "from": "timers",
-      "to": "adc",
+      "from": "gpio",
+      "to": "circuit-basics",
       "type": "related"
     },
     {
-      "from": "timers",
-      "to": "motor-control",
+      "from": "gpio",
+      "to": "linux-driver",
+      "type": "related"
+    },
+    {
+      "from": "interrupts",
+      "to": "rtos-basics",
       "type": "prereq"
     },
     {
@@ -2651,8 +2895,28 @@ window.ROADMAP_DATA = {
     },
     {
       "from": "interrupts",
-      "to": "rtos-basics",
-      "type": "prereq"
+      "to": "timers",
+      "type": "related"
+    },
+    {
+      "from": "interrupts",
+      "to": "uart",
+      "type": "related"
+    },
+    {
+      "from": "interrupts",
+      "to": "rtos-sync",
+      "type": "related"
+    },
+    {
+      "from": "interrupts",
+      "to": "rtos-pitfalls",
+      "type": "related"
+    },
+    {
+      "from": "interrupts",
+      "to": "linux-driver",
+      "type": "related"
     },
     {
       "from": "dma",
@@ -2670,8 +2934,78 @@ window.ROADMAP_DATA = {
       "type": "related"
     },
     {
+      "from": "dma",
+      "to": "position-sensing",
+      "type": "related"
+    },
+    {
+      "from": "dma",
+      "to": "linux-driver",
+      "type": "related"
+    },
+    {
+      "from": "dma",
+      "to": "linux-media",
+      "type": "related"
+    },
+    {
+      "from": "dma",
+      "to": "fpga-ip",
+      "type": "related"
+    },
+    {
+      "from": "timers",
+      "to": "adc",
+      "type": "related"
+    },
+    {
+      "from": "timers",
+      "to": "motor-driver",
+      "type": "related"
+    },
+    {
+      "from": "timers",
+      "to": "motor-control",
+      "type": "prereq"
+    },
+    {
+      "from": "timers",
+      "to": "position-sensing",
+      "type": "related"
+    },
+    {
+      "from": "timers",
+      "to": "measurement",
+      "type": "related"
+    },
+    {
+      "from": "timers",
+      "to": "rtos-basics",
+      "type": "related"
+    },
+    {
       "from": "adc",
       "to": "position-sensing",
+      "type": "related"
+    },
+    {
+      "from": "adc",
+      "to": "motor-control",
+      "type": "related"
+    },
+    {
+      "from": "adc",
+      "to": "filtering",
+      "type": "related"
+    },
+    {
+      "from": "adc",
+      "to": "data-processing",
+      "type": "related"
+    },
+    {
+      "from": "adc",
+      "to": "circuit-basics",
       "type": "related"
     },
     {
@@ -2680,8 +3014,38 @@ window.ROADMAP_DATA = {
       "type": "prereq"
     },
     {
+      "from": "flash",
+      "to": "spi",
+      "type": "related"
+    },
+    {
+      "from": "flash",
+      "to": "linux-port",
+      "type": "related"
+    },
+    {
       "from": "bootloader",
       "to": "linux-port",
+      "type": "related"
+    },
+    {
+      "from": "bootloader",
+      "to": "debugger",
+      "type": "related"
+    },
+    {
+      "from": "bootloader",
+      "to": "uart",
+      "type": "related"
+    },
+    {
+      "from": "bootloader",
+      "to": "security",
+      "type": "related"
+    },
+    {
+      "from": "bootloader",
+      "to": "functional-safety",
       "type": "related"
     },
     {
@@ -2691,22 +3055,82 @@ window.ROADMAP_DATA = {
     },
     {
       "from": "uart",
+      "to": "linux-driver",
+      "type": "prereq"
+    },
+    {
+      "from": "uart",
       "to": "host-tool",
+      "type": "related"
+    },
+    {
+      "from": "uart",
+      "to": "measurement",
+      "type": "related"
+    },
+    {
+      "from": "uart",
+      "to": "debugging",
+      "type": "related"
+    },
+    {
+      "from": "uart",
+      "to": "wireless",
       "type": "related"
     },
     {
       "from": "i2c",
       "to": "linux-driver",
+      "type": "prereq"
+    },
+    {
+      "from": "i2c",
+      "to": "spi",
+      "type": "related"
+    },
+    {
+      "from": "i2c",
+      "to": "measurement",
+      "type": "related"
+    },
+    {
+      "from": "i2c",
+      "to": "position-sensing",
+      "type": "related"
+    },
+    {
+      "from": "i2c",
+      "to": "linux-media",
+      "type": "related"
+    },
+    {
+      "from": "i2c",
+      "to": "circuit-basics",
       "type": "related"
     },
     {
       "from": "spi",
       "to": "linux-driver",
-      "type": "related"
+      "type": "prereq"
     },
     {
       "from": "spi",
       "to": "linux-media",
+      "type": "related"
+    },
+    {
+      "from": "spi",
+      "to": "measurement",
+      "type": "related"
+    },
+    {
+      "from": "spi",
+      "to": "position-sensing",
+      "type": "related"
+    },
+    {
+      "from": "spi",
+      "to": "fpga-ip",
       "type": "related"
     },
     {
@@ -2720,8 +3144,43 @@ window.ROADMAP_DATA = {
       "type": "related"
     },
     {
+      "from": "can",
+      "to": "protocol-stack",
+      "type": "related"
+    },
+    {
+      "from": "can",
+      "to": "measurement",
+      "type": "related"
+    },
+    {
+      "from": "can",
+      "to": "circuit-basics",
+      "type": "related"
+    },
+    {
+      "from": "can",
+      "to": "linux-driver",
+      "type": "related"
+    },
+    {
+      "from": "can",
+      "to": "modular-actuator",
+      "type": "related"
+    },
+    {
       "from": "rs485",
       "to": "protocol-stack",
+      "type": "related"
+    },
+    {
+      "from": "rs485",
+      "to": "measurement",
+      "type": "related"
+    },
+    {
+      "from": "rs485",
+      "to": "circuit-basics",
       "type": "related"
     },
     {
@@ -2730,8 +3189,43 @@ window.ROADMAP_DATA = {
       "type": "prereq"
     },
     {
+      "from": "tcpip",
+      "to": "security",
+      "type": "related"
+    },
+    {
+      "from": "tcpip",
+      "to": "protocol-stack",
+      "type": "related"
+    },
+    {
+      "from": "tcpip",
+      "to": "linux-app",
+      "type": "related"
+    },
+    {
+      "from": "tcpip",
+      "to": "wireless",
+      "type": "related"
+    },
+    {
       "from": "wireless",
       "to": "mqtt",
+      "type": "related"
+    },
+    {
+      "from": "wireless",
+      "to": "security",
+      "type": "related"
+    },
+    {
+      "from": "wireless",
+      "to": "power-design",
+      "type": "related"
+    },
+    {
+      "from": "wireless",
+      "to": "emc",
       "type": "related"
     },
     {
@@ -2740,8 +3234,18 @@ window.ROADMAP_DATA = {
       "type": "related"
     },
     {
+      "from": "mqtt",
+      "to": "security",
+      "type": "related"
+    },
+    {
+      "from": "mqtt",
+      "to": "linux-app",
+      "type": "related"
+    },
+    {
       "from": "security",
-      "to": "mqtt",
+      "to": "linux-port",
       "type": "related"
     },
     {
@@ -2750,8 +3254,18 @@ window.ROADMAP_DATA = {
       "type": "related"
     },
     {
+      "from": "protocol-stack",
+      "to": "data-processing",
+      "type": "related"
+    },
+    {
       "from": "data-processing",
-      "to": "protocol-stack",
+      "to": "host-tool",
+      "type": "related"
+    },
+    {
+      "from": "data-processing",
+      "to": "filtering",
       "type": "related"
     },
     {
@@ -2761,13 +3275,13 @@ window.ROADMAP_DATA = {
     },
     {
       "from": "rtos-basics",
-      "to": "rtos-selection",
-      "type": "related"
+      "to": "rtos-pitfalls",
+      "type": "prereq"
     },
     {
       "from": "rtos-basics",
-      "to": "rtos-pitfalls",
-      "type": "prereq"
+      "to": "rtos-selection",
+      "type": "related"
     },
     {
       "from": "rtos-basics",
@@ -2786,12 +3300,32 @@ window.ROADMAP_DATA = {
     },
     {
       "from": "freertos",
-      "to": "code-architecture",
+      "to": "rtos-selection",
+      "type": "related"
+    },
+    {
+      "from": "freertos",
+      "to": "memory-layout",
       "type": "related"
     },
     {
       "from": "rtos-sync",
       "to": "rtos-pitfalls",
+      "type": "related"
+    },
+    {
+      "from": "rtos-sync",
+      "to": "linux-realtime",
+      "type": "related"
+    },
+    {
+      "from": "rtos-pitfalls",
+      "to": "functional-safety",
+      "type": "related"
+    },
+    {
+      "from": "rtos-selection",
+      "to": "functional-safety",
       "type": "related"
     },
     {
@@ -2820,8 +3354,18 @@ window.ROADMAP_DATA = {
       "type": "prereq"
     },
     {
-      "from": "filtering",
-      "to": "data-processing",
+      "from": "pid",
+      "to": "filtering",
+      "type": "related"
+    },
+    {
+      "from": "pid",
+      "to": "motion",
+      "type": "related"
+    },
+    {
+      "from": "pid",
+      "to": "position-sensing",
       "type": "related"
     },
     {
@@ -2830,13 +3374,28 @@ window.ROADMAP_DATA = {
       "type": "related"
     },
     {
-      "from": "advanced-algorithms",
-      "to": "filtering",
+      "from": "filtering",
+      "to": "position-sensing",
       "type": "related"
     },
     {
-      "from": "data-processing",
-      "to": "host-tool",
+      "from": "filtering",
+      "to": "motor-control",
+      "type": "related"
+    },
+    {
+      "from": "filtering",
+      "to": "advanced-algorithms",
+      "type": "related"
+    },
+    {
+      "from": "motion",
+      "to": "motor-control",
+      "type": "related"
+    },
+    {
+      "from": "advanced-algorithms",
+      "to": "motor-control",
       "type": "related"
     },
     {
@@ -2848,6 +3407,21 @@ window.ROADMAP_DATA = {
       "from": "motor-basics",
       "to": "motor-control",
       "type": "prereq"
+    },
+    {
+      "from": "motor-basics",
+      "to": "power-design",
+      "type": "related"
+    },
+    {
+      "from": "motor-basics",
+      "to": "requirements",
+      "type": "related"
+    },
+    {
+      "from": "motor-basics",
+      "to": "datasheet",
+      "type": "related"
     },
     {
       "from": "motor-driver",
@@ -2870,6 +3444,26 @@ window.ROADMAP_DATA = {
       "type": "related"
     },
     {
+      "from": "motor-driver",
+      "to": "adc",
+      "type": "related"
+    },
+    {
+      "from": "motor-driver",
+      "to": "emc",
+      "type": "related"
+    },
+    {
+      "from": "motor-driver",
+      "to": "measurement",
+      "type": "related"
+    },
+    {
+      "from": "motor-driver",
+      "to": "schematic-pcb",
+      "type": "related"
+    },
+    {
       "from": "position-sensing",
       "to": "motor-control",
       "type": "prereq"
@@ -2878,6 +3472,16 @@ window.ROADMAP_DATA = {
       "from": "motor-control",
       "to": "modular-actuator",
       "type": "prereq"
+    },
+    {
+      "from": "motor-control",
+      "to": "simulation",
+      "type": "related"
+    },
+    {
+      "from": "modular-actuator",
+      "to": "motor-driver",
+      "type": "related"
     },
     {
       "from": "linux-env",
@@ -2895,8 +3499,18 @@ window.ROADMAP_DATA = {
       "type": "related"
     },
     {
+      "from": "linux-app",
+      "to": "host-tool",
+      "type": "related"
+    },
+    {
       "from": "linux-driver",
       "to": "linux-port",
+      "type": "prereq"
+    },
+    {
+      "from": "linux-driver",
+      "to": "linux-media",
       "type": "prereq"
     },
     {
@@ -2907,6 +3521,11 @@ window.ROADMAP_DATA = {
     {
       "from": "linux-port",
       "to": "linux-realtime",
+      "type": "prereq"
+    },
+    {
+      "from": "linux-realtime",
+      "to": "interrupts",
       "type": "related"
     },
     {
@@ -2920,8 +3539,28 @@ window.ROADMAP_DATA = {
       "type": "prereq"
     },
     {
+      "from": "verilog",
+      "to": "circuit-basics",
+      "type": "related"
+    },
+    {
+      "from": "verilog",
+      "to": "simulation",
+      "type": "related"
+    },
+    {
       "from": "fpga-ip",
-      "to": "spi",
+      "to": "uart",
+      "type": "related"
+    },
+    {
+      "from": "fpga-ip",
+      "to": "i2c",
+      "type": "related"
+    },
+    {
+      "from": "fpga-ip",
+      "to": "simulation",
       "type": "related"
     },
     {
@@ -2935,6 +3574,26 @@ window.ROADMAP_DATA = {
       "type": "prereq"
     },
     {
+      "from": "circuit-basics",
+      "to": "datasheet",
+      "type": "related"
+    },
+    {
+      "from": "circuit-basics",
+      "to": "measurement",
+      "type": "related"
+    },
+    {
+      "from": "circuit-basics",
+      "to": "emc",
+      "type": "related"
+    },
+    {
+      "from": "circuit-basics",
+      "to": "simulation",
+      "type": "related"
+    },
+    {
       "from": "datasheet",
       "to": "schematic-pcb",
       "type": "prereq"
@@ -2945,14 +3604,14 @@ window.ROADMAP_DATA = {
       "type": "related"
     },
     {
-      "from": "schematic-pcb",
-      "to": "soldering",
-      "type": "prereq"
+      "from": "datasheet",
+      "to": "power-design",
+      "type": "related"
     },
     {
       "from": "schematic-pcb",
-      "to": "emc",
-      "type": "related"
+      "to": "soldering",
+      "type": "prereq"
     },
     {
       "from": "schematic-pcb",
@@ -2960,12 +3619,32 @@ window.ROADMAP_DATA = {
       "type": "prereq"
     },
     {
+      "from": "schematic-pcb",
+      "to": "emc",
+      "type": "related"
+    },
+    {
+      "from": "schematic-pcb",
+      "to": "power-design",
+      "type": "related"
+    },
+    {
+      "from": "soldering",
+      "to": "measurement",
+      "type": "related"
+    },
+    {
+      "from": "soldering",
+      "to": "production",
+      "type": "related"
+    },
+    {
       "from": "power-design",
       "to": "emc",
       "type": "related"
     },
     {
-      "from": "soldering",
+      "from": "power-design",
       "to": "measurement",
       "type": "related"
     },
@@ -2975,48 +3654,38 @@ window.ROADMAP_DATA = {
       "type": "related"
     },
     {
+      "from": "emc",
+      "to": "functional-safety",
+      "type": "related"
+    },
+    {
       "from": "production",
       "to": "docs-review",
       "type": "related"
     },
     {
-      "from": "simulation",
-      "to": "circuit-basics",
-      "type": "related"
-    },
-    {
-      "from": "simulation",
-      "to": "testing",
+      "from": "production",
+      "to": "measurement",
       "type": "related"
     },
     {
       "from": "host-tool",
-      "to": "linux-app",
+      "to": "protocol-stack",
       "type": "related"
     },
     {
       "from": "requirements",
-      "to": "project-ladder",
-      "type": "prereq"
+      "to": "docs-review",
+      "type": "related"
+    },
+    {
+      "from": "requirements",
+      "to": "functional-safety",
+      "type": "related"
     },
     {
       "from": "docs-review",
-      "to": "job-prep",
-      "type": "related"
-    },
-    {
-      "from": "functional-safety",
-      "to": "emc",
-      "type": "related"
-    },
-    {
-      "from": "project-ladder",
-      "to": "job-prep",
-      "type": "prereq"
-    },
-    {
-      "from": "resource-map",
-      "to": "project-ladder",
+      "to": "testing",
       "type": "related"
     }
   ]
