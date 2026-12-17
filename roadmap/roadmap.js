@@ -156,31 +156,30 @@
 
   function renderEdges() {
     const frag = document.createDocumentFragment();
-    data.edges.forEach((edge, index) => {
+    data.edges.forEach((edge) => {
       const a = topicMap.get(edge.from);
       const b = topicMap.get(edge.to);
       if (!a || !b) return;
-      const d = edgePath(a, b, index);
+      const d = edgePath(a, b);
       if (!d) return;
       const path = document.createElementNS(SVG_NS, 'path');
       path.setAttribute('d', d);
-      path.setAttribute('class', `edge edge--${edge.type}`);
+      path.setAttribute('class', 'edge');
       path.dataset.from = edge.from;
       path.dataset.to = edge.to;
-      if (edge.type === 'prereq') path.setAttribute('marker-end', 'url(#arrow)');
       frag.appendChild(path);
     });
     els.edgeGroup.replaceChildren(frag);
   }
 
-  function edgePath(a, b, index) {
+  function edgePath(a, b) {
     const ca = { x: a.x + a.w / 2, y: a.y + a.h / 2 };
     const cb = { x: b.x + b.w / 2, y: b.y + b.h / 2 };
     const dx = cb.x - ca.x;
     const dy = cb.y - ca.y;
     if (dx === 0 && dy === 0) return '';
 
-    const gap = 2;
+    const gap = 3;
     const sa = Math.min(
       dx === 0 ? Infinity : (a.w / 2 + gap) / Math.abs(dx),
       dy === 0 ? Infinity : (a.h / 2 + gap) / Math.abs(dy)
@@ -192,17 +191,24 @@
     const p1 = { x: ca.x + dx * sa, y: ca.y + dy * sa };
     const p2 = { x: cb.x - dx * sb, y: cb.y - dy * sb };
 
-    const len = Math.hypot(dx, dy) || 1;
-    const nx = -dy / len;
-    const ny = dx / len;
-    const bow = Math.min(26, Math.max(8, len * 0.055)) * (index % 2 === 0 ? 1 : -1);
+    const vx = p2.x - p1.x;
+    const vy = p2.y - p1.y;
+    const len = Math.hypot(vx, vy);
+    if (len < 1) return '';
+    if (len < 16) {
+      return `M ${p1.x.toFixed(1)} ${p1.y.toFixed(1)} L ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}`;
+    }
+
+    const nx = -vy / len;
+    const ny = vx / len;
+    const bow = Math.min(28, Math.max(4, len * 0.075));
     const c1 = {
-      x: p1.x + dx * 0.32 + nx * bow,
-      y: p1.y + dy * 0.32 + ny * bow
+      x: p1.x + vx * 0.35 + nx * bow,
+      y: p1.y + vy * 0.35 + ny * bow
     };
     const c2 = {
-      x: p1.x + dx * 0.68 + nx * bow,
-      y: p1.y + dy * 0.68 + ny * bow
+      x: p1.x + vx * 0.65 + nx * bow,
+      y: p1.y + vy * 0.65 + ny * bow
     };
     return (
       `M ${p1.x.toFixed(1)} ${p1.y.toFixed(1)} ` +
@@ -581,7 +587,7 @@
         els.world.classList.remove('is-animating');
       }, 260);
     }
-    els.world.style.transform = `translate3d(${view.x}px, ${view.y}px, 0) scale(${view.scale})`;
+    els.world.style.transform = `translate(${view.x}px, ${view.y}px) scale(${view.scale})`;
   }
 
   function fitView(animate = true) {
@@ -589,8 +595,8 @@
     const rect = els.viewport.getBoundingClientRect();
     if (!rect.width || !rect.height) return;
     const narrow = window.matchMedia(MOBILE_QUERY).matches;
-    const padX = narrow ? 18 : 46;
-    const padY = narrow ? 18 : 40;
+    const padX = narrow ? 18 : 24;
+    const padY = narrow ? 18 : 20;
     const scale = Math.min(
       (rect.width - padX * 2) / data.canvas.width,
       (rect.height - padY * 2) / data.canvas.height

@@ -548,7 +548,6 @@ a {
   left: 0;
   top: 0;
   transform-origin: 0 0;
-  will-change: transform;
   animation: map-in 0.5s ease both;
 }
 
@@ -670,38 +669,26 @@ a {
 .edge {
   fill: none;
   stroke: var(--ink);
-  stroke-width: 1.2;
+  stroke-width: 1.15;
   stroke-linecap: round;
-  opacity: 0.1;
+  stroke-linejoin: round;
+  opacity: 0.09;
   vector-effect: non-scaling-stroke;
   transition: opacity 0.2s ease, stroke 0.2s ease, stroke-width 0.2s ease;
 }
 
-.edge--related {
-  stroke-dasharray: 5 5;
-  opacity: 0.07;
-}
-
-.show-all-edges .edge--prereq {
-  opacity: 0.48;
-}
-
-.show-all-edges .edge--related {
+.show-all-edges .edge {
   opacity: 0.3;
 }
 
 .edge.is-active {
   stroke: var(--accent);
-  stroke-width: 2;
-  opacity: 1 !important;
-}
-
-.edge.is-active.edge--related {
-  stroke-dasharray: 6 4;
+  stroke-width: 1.9;
+  opacity: 0.95 !important;
 }
 
 .edge.is-dim {
-  opacity: 0.025 !important;
+  opacity: 0.02 !important;
 }
 
 /* 技术点 */
@@ -714,16 +701,16 @@ a {
   position: absolute;
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
   margin: 0;
-  padding: 0 9px 0 10px;
+  padding: 0 6px 0 8px;
   border: 1px solid var(--line-strong);
   border-left: 4px solid rgb(var(--band-rgb));
   border-radius: 7px;
   background: var(--topic-bg);
   color: var(--ink);
   font-family: var(--font-sans);
-  font-size: 12.5px;
+  font-size: 13.5px;
   font-weight: 600;
   line-height: 1.28;
   text-align: left;
@@ -922,10 +909,6 @@ a {
   width: 24px;
   height: 0;
   border-top: 1.5px solid var(--ink-soft);
-}
-
-.legend-line--related {
-  border-top-style: dashed;
 }
 
 .legend-prio {
