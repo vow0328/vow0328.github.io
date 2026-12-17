@@ -195,13 +195,13 @@
     const vy = p2.y - p1.y;
     const len = Math.hypot(vx, vy);
     if (len < 1) return '';
-    if (len < 16) {
+    if (len < 20) {
       return `M ${p1.x.toFixed(1)} ${p1.y.toFixed(1)} L ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}`;
     }
 
     const nx = -vy / len;
     const ny = vx / len;
-    const bow = Math.min(28, Math.max(4, len * 0.075));
+    const bow = Math.min(56, len * 0.13);
     const c1 = {
       x: p1.x + vx * 0.35 + nx * bow,
       y: p1.y + vy * 0.35 + ny * bow
