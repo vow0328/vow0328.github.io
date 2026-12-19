@@ -1373,6 +1373,10 @@ a {
   border-bottom-color: currentColor;
 }
 
+.doc-link--source {
+  color: var(--muted);
+}
+
 .panel-foot {
   margin-top: 24px;
   padding-top: 12px;

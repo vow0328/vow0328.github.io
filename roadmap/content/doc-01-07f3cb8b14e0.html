@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>13.1 方向路线图 · 嵌入式学习指南</title>
+  <meta name="description" content="13.1 方向路线图 · 嵌入式学习指南教程">
+  <link rel="stylesheet" href="../reader.css?v=20261219-1">
+</head>
+<body class="reader-page">
+  <header class="reader-topbar">
+    <a class="reader-brand" href="../">← 返回学习地图</a>
+    <span class="reader-kicker">13.1</span>
+    <a class="reader-source" href="https://github.com/vow0328/embedded-learning-guide/blob/master/docs/13-%E5%AD%A6%E4%B9%A0%E8%B7%AF%E7%BA%BF%E4%B8%8E%E9%A1%B9%E7%9B%AE%E5%AE%9E%E6%88%98/01-%E6%96%B9%E5%90%91%E8%B7%AF%E7%BA%BF%E5%9B%BE.md" target="_blank" rel="noopener">GitHub 原文 ↗</a>
+  </header>
+  <main class="reader-main">
+    <article class="reader-article" data-doc="docs/13-学习路线与项目实战/01-方向路线图.md">
+      <p class="reader-eyebrow">Embedded Learning Guide · Tutorial</p>
+      <h1>13.1 方向路线图</h1>
+<blockquote><p><strong>前置知识</strong>：无（但建议先读过 <a href="./doc-02-d09bd691e06d.html">0.2 三条路线与技能依赖</a>）</p>
+<p><strong>掌握标准</strong>：能说清嵌入式的主要方向各自需要什么能力、自己现在处在哪个阶段、下一步该做什么</p>
+<p><strong>对应岗位</strong>：全部嵌入式岗位</p>
+<p><strong>练手建议</strong>：读完本篇后给自己做一次定位：写出"我在第几阶段""缺口是什么""接下来三个月做什么"，三个月后再回来看这份记录</p></blockquote>
+<h2>先说清楚这篇的定位</h2>
+<p><strong>这是一份参考框架，不是必须照搬的标准答案。</strong></p>
+<p>每个人的基础、兴趣、可用时间、能接触到的资源和目标都不一样。同一个阶段，有人三个月走完，有人走一年，这都正常。<strong>路径的价值在于让你知道自己下一步该往哪走，而不在于让你对照它检查自己是不是慢了。</strong></p>
+<p>另外要提前说明一件容易被忽略的事：<strong>嵌入式没有"学完"的那一天。</strong> 你如果打算"等我把这些都学完再去找工作"，那一天永远不会来。正确的节奏是<strong>边学边做，做到能讲清楚就是阶段性完成</strong>，然后带着这个程度去投简历、去面试，再根据反馈补。</p>
+<p>这篇分两部分：先讲<strong>方向怎么选</strong>（六个方向各自要什么），再讲<strong>阶段怎么走</strong>（四个阶段的划分与每阶段的目标）。</p>
+<h2>第一步：选方向，但不要过早锁死</h2>
+<p>嵌入式是一个统称，它下面有几个差别很大的方向。<strong>它们的入门基础重叠，但越往上走越分叉。</strong></p>
+<div class="md-table-wrap"><table><thead><tr>
+<th>方向</th>
+<th>核心能力</th>
+<th>典型岗位</th>
+<th>入门难度</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>MCU / 驱动 / BSP</strong></td>
+<td>C 语言、寄存器与外设、调试、硬件基础</td>
+<td>嵌入式软件工程师、驱动工程师、BSP 工程师</td>
+<td>★</td>
+</tr>
+<tr>
+<td><strong>控制 / 电机 / 运动</strong></td>
+<td>自动控制原理、电机学、传感器、实时性、硬件基础</td>
+<td>电机控制工程师、机器人工程师、无人机飞控</td>
+<td>★★★</td>
+</tr>
+<tr>
+<td><strong>嵌入式 Linux</strong></td>
+<td>操作系统、驱动模型、系统编程、交叉编译</td>
+<td>嵌入式 Linux 工程师、系统工程师、物联网网关</td>
+<td>★★★</td>
+</tr>
+<tr>
+<td><strong>FPGA / 数字逻辑</strong></td>
+<td>数字电路、Verilog、时序分析、脚本</td>
+<td>FPGA 工程师、数字逻辑工程师、验证工程师</td>
+<td>★★★★</td>
+</tr>
+<tr>
+<td><strong>物联网 / 应用层</strong></td>
+<td>通信协议、网络、云平台、低功耗</td>
+<td>物联网工程师、通信协议工程师</td>
+<td>★★</td>
+</tr>
+<tr>
+<td><strong>硬件电路 / PCB</strong></td>
+<td>模拟电路、电源、PCB、EMC、生产</td>
+<td>硬件工程师、电源工程师、PCB 设计</td>
+<td>★★</td>
+</tr>
+</tbody></table></div>
+<p><strong>怎么选？给你两条可操作的判断：</strong></p>
+<ul><li><strong>不要只看兴趣，看"你能不能持续做下去"。</strong> 电机控制的入门曲线比 MCU 驱动陡得多，很多人在第一步就卡住然后放弃。选之前先花两三天把那个方向的入门教程走一遍，看看自己是"越看越有意思"还是"越看越痛苦"——<strong>这个体感比任何测评都准。</strong></li><li><strong>选完之后也别锁死。</strong> 嵌入式方向之间的基础是通的：你会了 MCU 驱动，往电机走要补控制理论、功率级和波形分析；往嵌入式 Linux 走要补操作系统和驱动模型；往物联网走要补网络、功耗和云端协作；往硬件走要补电路、PCB 和测量。<strong>先用一个方向把自己送到"能独立做项目"的水平，再考虑换不换。</strong></li></ul>
+<p><strong>如果你完全不知道选什么</strong>：可以先试 MCU / 驱动方向，用一块板体验编程、接口和测量；如果已经确定对 Linux、FPGA 或硬件更感兴趣，也可以从对应方向的入门实验开始。<strong>先做出东西，兴趣才长得出来。</strong></p>
+<h3>各方向的最小起点</h3>
+<p>不要把“入门嵌入式”默认成“先买同一块 MCU 板”。根据方向选择最小可行起点，能减少等待和无效采购：</p>
+<div class="md-table-wrap"><table><thead><tr>
+<th>方向</th>
+<th>最小起点</th>
+<th>第一阶段先证明什么</th>
+</tr></thead><tbody>
+<tr>
+<td>MCU / 驱动</td>
+<td>开发板、调试器、串口和万用表</td>
+<td>能构建、下载、采集、输出，并能用证据定位一次故障</td>
+</tr>
+<tr>
+<td>嵌入式 Linux</td>
+<td>PC、Linux/WSL、交叉编译环境、QEMU</td>
+<td>能构建用户态程序、产生日志、理解进程和设备边界</td>
+</tr>
+<tr>
+<td>物联网</td>
+<td>PC、协议工具、本地服务或模拟设备</td>
+<td>能处理帧格式、超时、断线重连和数据补传</td>
+</tr>
+<tr>
+<td>FPGA / 数字逻辑</td>
+<td>RTL 仿真器和波形查看器</td>
+<td>能用时序图和仿真解释状态机、FIFO 或接口握手</td>
+</tr>
+<tr>
+<td>硬件 / PCB</td>
+<td>原理图工具、SPICE、数据手册</td>
+<td>能从约束出发完成原理图检查和风险记录</td>
+</tr>
+<tr>
+<td>控制 / 运动</td>
+<td>数学工具、模型和离线数据</td>
+<td>能给出响应曲线、参数依据和误差指标</td>
+</tr>
+</tbody></table></div>
+<p>真实板卡、仪器和执行器仍然是后续验证的一部分，但不必成为所有方向的第一步。</p>
+<h2>第二步：认清自己在哪个阶段</h2>
+<p>我把从零到拿到 offer 的过程划成四个阶段。<strong>判断自己在哪个阶段的方法很简单：看你能不能独立完成那个阶段要求的产出。</strong></p>
+<div class="md-table-wrap"><table><thead><tr>
+<th>阶段</th>
+<th>名称</th>
+<th>核心任务</th>
+<th>阶段产出</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>阶段 0</strong></td>
+<td>打地基</td>
+<td>建立目标方向需要的编程、数字逻辑或电路基础</td>
+<td>能独立解释并完成该方向的基础任务</td>
+</tr>
+<tr>
+<td><strong>阶段 1</strong></td>
+<td>入门动手</td>
+<td>用目标方向的工具完成一个小系统</td>
+<td>一个能验证、你能讲清原理的完整小项目</td>
+</tr>
+<tr>
+<td><strong>阶段 2</strong></td>
+<td>成体系</td>
+<td>从"能跑"到"能改、能交付"</td>
+<td>一个中等复杂度项目，你承担了明确模块</td>
+</tr>
+<tr>
+<td><strong>阶段 3</strong></td>
+<td>求职冲刺</td>
+<td>把能力变成可展示的证据</td>
+<td>简历 + 能讲透的项目 + 面试准备</td>
+</tr>
+</tbody></table></div>
+<p><strong>大多数人卡在阶段 1 到阶段 2 之间</strong>——基本的都会，但没真正经历过一个需要协作、需要交付、需要考虑可靠性的项目。<strong>这一段是最值得下功夫的，因为它正是初级和中级工程师的分界。</strong></p>
+<h3>阶段 0：打地基</h3>
+<p><strong>这个阶段要先补目标方向的基础。</strong> 下列步骤以 MCU 与嵌入式软件为例；FPGA 方向先补数字逻辑、时序和 HDL，硬件方向先补电路、数据手册和测量；控制方向先补数学、建模与数据分析。共同概念见 <a href="./doc-02-d09bd691e06d.html">0.2</a>。</p>
+<p>具体做什么：</p>
+<ul><li><strong>补目标方向需要的编程基础</strong>：MCU、驱动/BSP 和 Linux 软件方向重点学习 C 语言、指针、内存、结构体和位操作；其他方向按岗位需要补充 C 或 Python 等工具语言。指针视图见 <a href="./doc-01-c-9defe33cd82c.html">1.1 C 语言（嵌入式视角）</a>。</li><li><strong>补目标方向需要的工程基础</strong>：软件方向按需学习数据结构、组成原理和操作系统概念；FPGA 方向先补数字逻辑、时序和 HDL；硬件方向先补电路、数据手册和测量；控制方向先补数学、建模与数据分析。<a href="./doc-02-7207ab893e90.html">1.2 数据结构与算法</a> 和 <a href="./doc-03-bd32d7dc40e7.html">1.3 计算机组成与操作系统原理</a> 主要用于定位，真正的内容结合教材和实践补齐，选材见 <a href="./doc-03-46e372250e0d.html">13.3 资源地图</a> 的《书籍的定位：用到再翻》。</li><li><strong>完成一项与方向匹配的基础任务</strong>：软件方向写出能运行、能调试的小程序；FPGA 方向完成 RTL 仿真；硬件方向完成原理图或测量练习；控制方向建立模型并分析数据。<strong>目标不是刷题或堆术语，而是能把问题拆解并留下可检查的产出。</strong></li></ul>
+<p><strong>这个阶段的判断标准</strong>：能独立完成目标方向的基础任务，并解释关键选择和结果；不要求所有方向都用"写几百行 C 程序"作为唯一验收标准。<strong>达不到对应方向的基础产出，后面阶段就容易变成照抄例程。</strong></p>
+<h3>阶段 1：入门动手，尽快做出第一个完整项目</h3>
+<p><strong>这个阶段的核心是"从看教程到自己做东西"。</strong></p>
+<p>下面以 MCU 为例展开；Linux、FPGA、硬件和控制方向可以把对应的入门实验替换进来，具体选择见 <a href="./doc-02-0c626553614f.html">13.2 项目实战阶梯</a>。</p>
+<p>如何开始：</p>
+<ul><li><strong>如果选择 MCU，选一块板，选定之后不要再纠结。</strong> 选型方法见 <a href="./doc-01-e73db3807c55.html">2.1 单片机平台选型</a>。Linux、FPGA、硬件和控制方向从各自的工具链或实验环境开始，入门阶段资料密度比参数堆砌重要得多。</li><li><strong>MCU 路线先把最基础的外设学一遍</strong>：GPIO、外部中断、定时器、PWM、ADC、串口。这些学完就足够支撑大多数入门项目了。<strong>不要试图把所有外设一次学全</strong>——I2C、SPI、CAN、DMA 等用到时再学，效率高得多。</li><li><strong>教程可以看，代码不要照搬。</strong> 这是这个阶段最容易走偏的地方。跟着教程敲一遍、然后关掉教程自己从头实现一遍，这两件事的效果差好几倍。<strong>照着抄十遍，不如自己写一遍。</strong></li><li><strong>学完基础外设后，立刻做一个完整的小项目</strong>，不要再停留在"点灯、串口打印、读 ADC"这类零散练习上。</li></ul>
+<p><strong>适合做第一个项目的形态</strong>（更多选项见 <a href="./doc-02-0c626553614f.html">13.2 项目实战阶梯</a>）：</p>
+<ul><li><strong>循迹小车</strong>：最经典的入门项目。它一次性覆盖了传感器采集、电机驱动、控制逻辑、调试排错这几个环节，而且你能立刻看到它跑起来。<strong>投入产出比极高。</strong></li><li><strong>环境监测节点</strong>：传感器 + 显示 + 通信 + 上位机，覆盖数据采集、协议、上位机这一条链路。适合对物联网方向感兴趣的人。</li><li><strong>二轮平衡车</strong>：适合已经确定走控制方向的人。难度明显更高，会逼着你把 PID、传感器融合、控制调试真正搞明白，同时还要处理结构、电池、焊接这些非软件问题。<strong>做出来一个能站的平衡车，是控制方向从阶段 1 到阶段 2 之间很有说服力的一步。</strong></li></ul>
+<p><strong>一个提醒</strong>：第一个项目的目标不是"做得多好"，而是 <strong>"我完整地走完了一遍从需求到跑通的全过程"</strong>。走完这一遍，你对整个技术栈的认知会从"一堆知识点"变成"一条链路"。<strong>这个转变比学会任何一个外设都重要。</strong></p>
+<h3>阶段 2：成体系，从"能跑"到"能交付"</h3>
+<p><strong>这个阶段的标志是：你开始考虑"这东西怎么改、怎么测、怎么维护、怎么交付"。</strong></p>
+<p>前一个阶段的作品通常是"在我手上跑通了"，这个阶段要做到的是"换个人也能跑""出了异常也能定位""需求变了也能改"。这需要几项新能力：</p>
+<div class="md-table-wrap"><table><thead><tr>
+<th>能力</th>
+<th>讲在哪一篇</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>代码架构与分层</strong></td>
+<td><a href="./doc-01-9d9546c36bab.html">3.1 代码架构与分层设计</a></td>
+</tr>
+<tr>
+<td><strong>构建系统与工具链</strong></td>
+<td><a href="./doc-02-5bc48173f271.html">3.2 构建系统与工具链</a></td>
+</tr>
+<tr>
+<td><strong>版本管理与协作</strong></td>
+<td><a href="./doc-03-git-fc6622af4564.html">3.3 Git 与代码托管</a></td>
+</tr>
+<tr>
+<td><strong>调试方法论</strong></td>
+<td><a href="./doc-06-e7b195c6fff1.html">3.6 调试方法论</a></td>
+</tr>
+<tr>
+<td><strong>按项目学习升级机制</strong></td>
+<td>有升级需求时学习 <a href="./doc-07-bootloader-ota-c3f059bceedf.html">3.7 Bootloader 与 OTA 升级</a></td>
+</tr>
+<tr>
+<td><strong>按项目学习并发模型</strong></td>
+<td>使用 RTOS 时学习 <a href="./doc-readme-9728b04549c8.html">第 4 章 实时操作系统</a>；裸机事件循环或 Linux 项目按对应平台学习</td>
+</tr>
+<tr>
+<td><strong>测试与验证</strong></td>
+<td><a href="./doc-05-6d90e1496152.html">3.5 测试与验证</a></td>
+</tr>
+</tbody></table></div>
+<p><strong>这个阶段该做的事：</strong></p>
+<ul><li><strong>把一个项目做深，而不是做多。</strong> 三个只跑通的项目，不如一个你能讲清每个设计取舍的项目。<strong>面试官的时间只够深挖一个。</strong></li><li><strong>主动承担一个明确的模块</strong>。即使是在团队项目里，也要有一块是"这块是我负责的"——电机控制、通信协议、算法、RTOS 移植、硬件设计都行。<strong>只有当一件事需要你负责时，你才会把它想透。</strong></li><li><strong>按项目需要把新技术加进去</strong>。例如 MCU 项目可以从裸机事件循环演进到 RTOS，联网设备再考虑 Modbus、MQTT 或 OTA，控制项目再加入前馈、滤波或状态估计。<strong>技术和项目之间要形成互相促进的关系</strong>，不为没有需求的项目堆技术。</li><li><strong>开始处理"不顺利"的部分</strong>：掉电怎么办、通信断了怎么办、参数怎么存、程序跑飞了怎么查。这些才是工程能力的体现。</li></ul>
+<p><strong>这个阶段最忌讳的是"什么都看了一点，什么都没做深"。</strong> 简历上五个各写了一行的项目，说服力不如一个写了二十行的项目。</p>
+<h3>阶段 3：求职冲刺</h3>
+<p><strong>这个阶段的核心是：把你的能力翻译成别人能看懂的证据。</strong></p>
+<ul><li><strong>把项目写成能讲的故事</strong>。面试官问的不是"你用了什么芯片"，而是"你遇到了什么问题、怎么解决的、如果重来会怎么改"。方法见 <a href="./doc-04-e3cc1633991a.html">13.4 求职准备</a>。</li><li><strong>按 JD 倒推能力缺口</strong>。找十份你目标岗位的招聘要求，把它们提到的技术点列出来，看你缺哪些——<strong>这比猜"面试会考什么"准得多。</strong></li><li><strong>补齐面试高频考点</strong>：按目标岗位准备 C 语言与内存、中断机制、通信协议、RTOS 等内容，再深入理解项目里实际用到的技术原理。<strong>任何写在简历上的东西都要能被追问三层。</strong></li><li><strong>做模拟面试</strong>，尤其是让别人追问你的项目。<strong>自己讲顺了和被人追问时不崩，是两回事。</strong></li></ul>
+<h2>关于"要不要读研"这件事</h2>
+<p>这是很多人会反复纠结的问题：继续读书，还是直接工作。<strong>这里给一个我见过的、最有效的判断方法：去投简历，试着找实习。</strong></p>
+<p>哪怕只投一个月，你也会对自己的水平、项目竞争力、企业实际需求和就业环境有一个直观得多认识。<strong>很多人对就业的想象和现实差距很大</strong>——有人以为"我会一点单片机就不愁找工作"，真正开始投递、笔试、面试之后才发现自己准备得远远不够；也有人以为自己不行，面试几轮之后发现市场比自己想的友好。</p>
+<p><strong>不要在没有接触过就业市场的情况下做这个决定。</strong> 考研和就业不是两个抽象选项，它们对应的是两种完全不同的生活，你得先摸到其中一个的样子再做判断。</p>
+<ul><li>决定读研：那就尽早进入复习节奏，把时间规划好。<strong>同时别荒废动手能力</strong>——研究生阶段做课题一样需要工程能力，而且很多导师看重这个。</li><li>决定就业：尽早准备实习。<strong>实习经历在嵌入式招聘里的权重极高</strong>，因为它直接证明你参与过真实的工程流程。很多公司的校招其实就是从实习转正来的。</li></ul>
+<h2>关于学习节奏</h2>
+<p>最后说几句关于节奏的话，因为它们比任何技术路线都更影响结果。</p>
+<p><strong>长期稳定的学习习惯，比任何一次假期突击都重要。</strong> 嵌入式是一个积累型的领域，很多东西的理解需要时间沉淀。连着两周每天两小时，远比某个假期突击一周然后停三个月更有效。</p>
+<p><strong>不要陷入"弯道超车"的焦虑。</strong> 你看到别人进度快，通常是因为你没看到他之前的基础、他每天投入的时间、或者他手上有什么资源。<strong>你唯一需要比较的对象是三个月前的自己。</strong></p>
+<p><strong>遇到瓶颈是正常的，而且是好信号。</strong> 卡住说明你在往上走。真正需要警惕的状态是"一直很顺"——那通常意味着你一直在做自己已经会的事。</p>
+<p><strong>允许自己休息。</strong> 忙了一整个阶段之后适当放松不是浪费，是必要的。<strong>能持续做三年的节奏，一定比每天绷到极限然后两个月后崩掉要快。</strong></p>
+<h2>学习建议</h2>
+<ol><li><strong>先给自己定位，再决定学什么。</strong> 大多数人的问题不是"不知道学什么"，而是"不知道自己缺什么"，于是漫无目的地看教程。用本篇的阶段划分给自己定位一次，缺口自然就清楚了。</li><li><strong>每个阶段都要有产出。</strong> 阶段 0 的产出是目标方向的基础任务，阶段 1 的产出是一个完整小项目，阶段 2 的产出是一个能讲透的中等项目，阶段 3 的产出是简历和面试能力。<strong>没有产出的学习等于没有发生。</strong></li><li><strong>把"做完"的优先级放在"做好"之前。</strong> 很多人卡在第一个项目上，是因为想一步做到完美。<strong>先做出来一个能跑的版本，再迭代</strong>——这既是工程上的正确做法，也是对抗拖延最有效的手段。</li><li><strong>选方向要动手试，不要只靠想象。</strong> 花两三天把候选方向各走一遍入门教程，体感比任何分析都准。</li><li><strong>不要等到"学完"再找实习。</strong> 你永远不会觉得学完了。带着当前的水平去投、去面，反馈会告诉你该补什么，而且这个反馈比你自己猜的准得多。</li><li><strong>保持记录。</strong> 每完成一个阶段、一个项目，写一段复盘：做了什么、卡在哪、怎么解决的。<strong>这些复盘材料在你写简历和准备面试时会变成最有价值的东西。</strong></li></ol>
+<h2>小节总结</h2>
+<p>这篇给的不是一条必须走的路，而是一套定位和决策的方法。</p>
+<p><strong>方向选择上</strong>，嵌入式的主要方向有共同概念，也有不同的入门基础。先花几天试一试，再按兴趣和目标岗位选择；MCU、Linux、FPGA、硬件、物联网和控制都可以是起点。</p>
+<p><strong>阶段划分上</strong>，整条路可以分成四段：<strong>阶段 0 打地基</strong>（补目标方向的基础）、<strong>阶段 1 入门动手</strong>（完成并验证一个小项目）、<strong>阶段 2 成体系</strong>（从"能跑"到"能改、能测、能交付"，主动承担明确模块）、<strong>阶段 3 求职冲刺</strong>（把能力翻译成可展示的证据）。各阶段所需时间与产出，按目标方向和个人基础调整。</p>
+<p><strong>几条最重要的判断</strong>：教程可以看但代码不要照搬，自己写一遍的效果是照抄的几倍；<strong>一个做深的项目胜过五个只跑通的项目</strong>；<strong>不要在没有接触过就业市场的情况下决定要不要读研</strong>，去投简历找实习是最有效的判断方式；<strong>长期稳定的节奏比任何突击都重要</strong>，唯一需要比较的对象是三个月前的自己。</p>
+<p>最后一句：<strong>不要等"学完了"再开始。</strong> 嵌入式没有学完的那一天，而每一个阶段性的产出，都是你往下走的门票。</p>
+<hr class="md-rule">
+<p>本章目录：<a href="./doc-readme-1b035ec36bbb.html">13. 学习路线与项目实战</a> ｜ 总目录：<a href="../">返回首页</a> 上一篇：<a href="./doc-readme-1b035ec36bbb.html">13. 学习路线与项目实战</a> ｜ 下一篇：<a href="./doc-02-0c626553614f.html">13.2 项目实战阶梯</a></p>
+      <footer class="reader-footer">
+        <a href="https://github.com/vow0328/embedded-learning-guide/blob/master/docs/13-%E5%AD%A6%E4%B9%A0%E8%B7%AF%E7%BA%BF%E4%B8%8E%E9%A1%B9%E7%9B%AE%E5%AE%9E%E6%88%98/01-%E6%96%B9%E5%90%91%E8%B7%AF%E7%BA%BF%E5%9B%BE.md" target="_blank" rel="noopener">在 GitHub 查看 Markdown 原文 ↗</a>
+      </footer>
+    </article>
+  </main>
+</body>
+</html>

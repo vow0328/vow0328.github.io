@@ -1187,6 +1187,30 @@
   font-size: 9.5px;
 }
 
+.rd-doc-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 7px;
+}
+
+.rd-doc-link {
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.rd-doc-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.rd-doc-link--source {
+  color: var(--muted);
+}
+
 .rd-empty-note {
   margin: 0;
   color: var(--muted);

@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>3.6 调试方法论 · 嵌入式学习指南</title>
+  <meta name="description" content="3.6 调试方法论 · 嵌入式学习指南教程">
+  <link rel="stylesheet" href="../reader.css?v=20261219-1">
+</head>
+<body class="reader-page">
+  <header class="reader-topbar">
+    <a class="reader-brand" href="../">← 返回学习地图</a>
+    <span class="reader-kicker">3.6</span>
+    <a class="reader-source" href="https://github.com/vow0328/embedded-learning-guide/blob/master/docs/03-%E5%B5%8C%E5%85%A5%E5%BC%8F%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B/06-%E8%B0%83%E8%AF%95%E6%96%B9%E6%B3%95%E8%AE%BA.md" target="_blank" rel="noopener">GitHub 原文 ↗</a>
+  </header>
+  <main class="reader-main">
+    <article class="reader-article" data-doc="docs/03-嵌入式软件工程/06-调试方法论.md">
+      <p class="reader-eyebrow">Embedded Learning Guide · Tutorial</p>
+      <h1>3.6 调试方法论</h1>
+<blockquote><p><strong>前置知识</strong>：<a href="./doc-03-cfe8adc523b2.html">2.3 通用外设</a> · <a href="./doc-01-994fbbc92d0c.html">11.1 测量仪器</a></p>
+<p><strong>掌握标准</strong>：遇到死机、跑飞、偶发异常时，能有条理地收集证据、定位到根因，而不是靠改代码反复试探</p>
+<p><strong>对应岗位</strong>：嵌入式软件工程师 · MCU 驱动/BSP 工程师 · 电机控制工程师 · 汽车电子工程师</p>
+<p><strong>练手建议</strong>：故意写一段会触发 HardFault 的代码（比如解引用空指针），然后用调试器定位到出错的那一行，并读出压栈的寄存器值</p></blockquote>
+<h2>调试能力是嵌入式工程师真正的分水岭</h2>
+<p>先看两个场景。</p>
+<p><strong>甲</strong>：程序跑飞了。他盯着代码看了半小时，觉得"这里应该没问题"，于是把某个延时改大一点，重新烧录——好了。但过两天又飞了，再改一个参数，又好了一阵。三个月后项目要交付，这个问题还在。</p>
+<p><strong>乙</strong>：程序跑飞了。他先确认了复位原因寄存器，发现是 HardFault。连上调试器，读出错时压栈的 PC 值，反查到是某个函数里的第 37 行，发现那里解引用了一个未初始化指针。加一行保护，问题消失，且他知道为什么会发生。</p>
+<p><strong>两个人的技术水平可能完全一样——会的外设一样多、写过的项目一样大。区别只在调试方法。</strong></p>
+<p>这就是为什么这一篇可能是整份教程里最实用的一篇。前面所有章节教你"怎么把功能做出来"，这一篇教你"做不出来的时候怎么办"——而后者才是日常工作中占比更高的那部分。</p>
+<h2>调试的三个层次</h2>
+<p>大部分人的调试停留在第一层，而真正的差距在第二、三层。</p>
+<div class="md-table-wrap"><table><thead><tr>
+<th>层次</th>
+<th>做法</th>
+<th>结果</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>第一层：看现象</strong></td>
+<td>观察现象 → 猜测原因 → 改代码试试</td>
+<td>能解决简单问题，遇到偶发/深层问题就卡死</td>
+</tr>
+<tr>
+<td><strong>第二层：抓证据</strong></td>
+<td>用调试器和仪器获取客观数据（寄存器、波形、内存、栈）</td>
+<td>能定位大部分问题，效率高很多</td>
+</tr>
+<tr>
+<td><strong>第三层：找根因</strong></td>
+<td>不只让现象消失，还解释清楚"为什么必然会发生"</td>
+<td>同类问题不再复现，能力真正沉淀</td>
+</tr>
+</tbody></table></div>
+<p><strong>"改了一下就好了"和"我知道为什么这样改会好"，是两个完全不同的水平。</strong></p>
+<h2>原则一：先让它稳定复现</h2>
+<p><strong>能稳定复现的问题，都已经解决了一半。</strong></p>
+<p>偶发问题之所以难，不是因为它复杂，而是因为你无法验证自己的假设——改一版，跑十次，没出现，你不知道是改对了还是运气好。</p>
+<p>所以调试的第一个动作不是看代码，而是<strong>想办法提高复现率</strong>：</p>
+<div class="md-table-wrap"><table><thead><tr>
+<th>手段</th>
+<th>说明</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>提高频率</strong></td>
+<td>把触发条件从"每 10 秒一次"改成"每 10 毫秒一次"，把几个月一遇变成几分钟一遇</td>
+</tr>
+<tr>
+<td><strong>加大压力</strong></td>
+<td>加大数据量、加快通信速率、提高中断频率，让边界条件更容易被撞上</td>
+</tr>
+<tr>
+<td><strong>走极端环境</strong></td>
+<td>高温/低温、低压、强干扰源旁边。很多"玄学问题"本质是温度或电压边界问题</td>
+</tr>
+<tr>
+<td><strong>加入自检</strong></td>
+<td>在怀疑的地方插入计数器和断言，让程序自己告诉你"我走到这里了"</td>
+</tr>
+</tbody></table></div>
+<p>如果实在无法复现，那就退而求其次：<strong>保留现场</strong>。让程序在崩溃时把关键信息（栈、寄存器、关键变量）存到 Flash 或通过串口打出来，下次复现时就有证据了。</p>
+<h2>原则二：二分法比直觉可靠</h2>
+<p><strong>不要猜，要缩小范围。</strong></p>
+<p>最常见的低效调试是"我觉得问题在 A"，然后花两小时研究 A，最后发现是 B。二分法能避免这种浪费：</p>
+<ul><li><strong>代码二分</strong>：把新加的代码注释掉一半，看问题是否还在。还在 → 问题在剩下的一半；不在 → 问题在被注释的一半。</li><li><strong>时间二分</strong>：如果问题是在某次改动后出现的，用 Git 二分（<code>git bisect</code>）快速定位是哪次提交引入的。</li><li><strong>空间二分</strong>：如果怀疑某个模块，先把它完全旁路掉，确认它是不是元凶，再深入模块内部。</li><li><strong>通道二分</strong>：通信不通时，先确认物理层（接线、供电、电平），再确认链路层（波特率、时序），最后看应用层（协议格式）。<strong>从下往上查，别从上往下猜。</strong></li></ul>
+<h2>原则三：区分"软件问题"和"硬件问题"</h2>
+<p>这是嵌入式特有的、也是最容易浪费时间的一类误判。</p>
+<p><strong>现实项目中大量"看起来像软件 bug"的问题，根因在硬件：</strong></p>
+<div class="md-table-wrap"><table><thead><tr>
+<th>现象</th>
+<th>可能是软件</th>
+<th>也可能是硬件</th>
+</tr></thead><tbody>
+<tr>
+<td>串口收不到数据</td>
+<td>配置错误、中断没使能</td>
+<td>TX/RX 接反、没共地、电平不匹配、晶振频率不对</td>
+</tr>
+<tr>
+<td>ADC 读数跳动大</td>
+<td>没加滤波</td>
+<td>参考电压不稳、模拟地不干净、采样时间太短</td>
+</tr>
+<tr>
+<td>系统偶发复位</td>
+<td>栈溢出、野指针</td>
+<td>电源带不动、电机启动拉低母线电压、复位引脚被干扰</td>
+</tr>
+<tr>
+<td>通信偶尔出错</td>
+<td>缓冲区溢出</td>
+<td>线太长、没有终端电阻、旁边有强干扰源</td>
+</tr>
+<tr>
+<td>芯片完全不响应</td>
+<td>时钟没配置</td>
+<td>焊接虚焊、供电缺失、复位脚被拉低</td>
+</tr>
+</tbody></table></div>
+<p><strong>判断方法</strong>：如果一个现象"改代码能改变它但改不好"，或者"换一块板子就好了"，那大概率和硬件有关。</p>
+<p><strong>这类问题必须靠仪器，不能靠读代码。</strong> 示波器看一眼电源纹波、逻辑分析仪抓一次通信波形，往往比看一天代码更有效。仪器怎么用见 <a href="./doc-01-994fbbc92d0c.html">11.1 测量仪器</a>。</p>
+<h2>HardFault：嵌入式最经典的崩溃</h2>
+<p>在 Cortex-M 上，程序跑到非法状态时，硬件会触发 <strong>HardFault</strong>（硬件错误异常）。它相当于 CPU 在说"我遇到了一个我处理不了的情况"。</p>
+<h3>什么会触发 HardFault</h3>
+<div class="md-table-wrap"><table><thead><tr>
+<th>原因</th>
+<th>典型场景</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>访问非法地址</strong></td>
+<td>解引用空指针、野指针、数组越界到无效区域</td>
+</tr>
+<tr>
+<td><strong>非对齐访问</strong></td>
+<td>对非对齐地址做 32 位读写（某些指令要求对齐）</td>
+</tr>
+<tr>
+<td><strong>除零</strong></td>
+<td>整数除以 0（默认不触发异常，见下方说明）</td>
+</tr>
+<tr>
+<td><strong>从非法地址取指</strong></td>
+<td>函数指针被写坏、栈被破坏导致返回地址错乱</td>
+</tr>
+<tr>
+<td><strong>栈溢出</strong></td>
+<td>栈指针越界到非法区域</td>
+</tr>
+<tr>
+<td><strong>访问被保护的寄存器</strong></td>
+<td>权限不足时写特权寄存器</td>
+</tr>
+</tbody></table></div>
+<p><strong>其中"除零"这一行要单独说明，它是个很常见的误解。</strong> Cortex-M 的除法指令在除数为 0 时<strong>直接返回 0，默认并不触发任何异常</strong>——要让它报警，必须先把内核寄存器 CCR 里的 DIV<em>0</em>TRP 位置 1。这个默认值很坑：除零不会让程序当场崩溃，而是悄悄产生一个 0 往下传，等它在别处以别的形式爆发时，已经离现场很远了。打开 DIV<em>0</em>TRP 之后，除零走的也不是 HardFault 而是 <strong>UsageFault</strong>（用法错误异常，见 <a href="./doc-02-cortex-m-6ff6d335a493.html">2.2 Cortex-M 内核与启动流程</a>）；只有在没使能 UsageFault 处理程序的裸机工程里，它才会像上表其他几项一样升级成 HardFault。所以这一行成立的前提是"你已经打开了陷阱位"。</p>
+<h3>定位方法：读压栈的寄存器</h3>
+<p>这是必须掌握的一个技巧。Cortex-M 在进入异常时，硬件会<strong>自动把 8 个寄存器压入栈</strong>——其中最关键的是 <strong>PC（程序计数器）</strong>，它指向"出错的那条指令所在的地址"。</p>
+<p>定位步骤：</p>
+<ol><li>让程序停在 HardFault 处理函数里（在 HardFault_Handler 里打断点，或者让它死循环）。</li><li>找到压栈的 8 个寄存器值（位置通常由 MSP/PSP 决定，取决于出错时用的是哪个栈）。</li><li>取出 PC 的值。</li><li><strong>用这个地址去反查代码</strong>：在 IDE 里打开反汇编窗口，跳到这个地址；或者在 map 文件里搜这个地址落在哪个函数里。</li></ol>
+<p>拿到函数名之后，问题基本就清晰了。</p>
+<blockquote><p><strong>提示</strong>：很多厂商的 SDK 或开源社区提供了现成的 HardFault 处理模板，会自动解析压栈寄存器并打印出出错地址、函数名。搜索"HardFault 定位模板"能找到不少。<strong>但建议先自己手动做一遍</strong>——理解原理之后，用工具才知道工具在算什么。</p></blockquote>
+<h3>让定位更简单的一个习惯</h3>
+<p><strong>在 HardFault 处理函数里不要只写死循环，至少要做到这两件事之一</strong>：</p>
+<ul><li>把 PC、LR、关键寄存器的值通过串口打印出来</li><li>把它们存到 Flash 的固定位置，重启后可以读出来</li></ul>
+<p>否则系统重启之后，现场就永久丢失了，你只能靠猜。</p>
+<h2>栈溢出：最隐蔽的崩溃原因</h2>
+<p>栈溢出是嵌入式里最"阴"的问题之一，因为它的后果完全随机——溢出后可能改写了别的变量、可能破坏了返回地址、也可能什么都没影响。<strong>所以它经常表现为"偶发""随机""换块板子就好了"。</strong></p>
+<h3>表现</h3>
+<ul><li>函数返回时跳到莫名其妙的地址（返回地址被覆盖）</li><li>某个不相关的全局变量莫名其妙被改</li><li>中断里出错、但主程序逻辑完全正常</li><li>只在某个特定调用层次或特定输入下才崩</li></ul>
+<h3>检测方法</h3>
+<p><strong>方法一：栈填充法（最实用）</strong></p>
+<p>启动时把整块栈空间填成一个固定值（比如 <code>0xAA</code>），程序跑一段时间后，统计从栈顶开始有多少字节还是 <code>0xAA</code>，剩下没用到的部分就是实际的栈余量。</p>
+<p><strong>方法二：水位线接口</strong></p>
+<p>很多 RTOS 提供了查询任务栈余量的接口（例如 FreeRTOS 的 <code>uxTaskGetStackHighWaterMark</code>），能直接告诉你某个任务历史上最深用到多少。做 RTOS 项目时应该定期检查这个值。</p>
+<p><strong>方法三：MPU 保护</strong></p>
+<p>如果芯片带 MPU，可以把栈底设成不可访问区域，一旦溢出立刻触发异常——把"随机崩溃"变成"立刻崩溃"，大幅缩短定位时间。</p>
+<h3>预防</h3>
+<ul><li><strong>别在栈上放大数组</strong>。一个 <code>char buf[2048]</code> 放在函数内部，就会吃掉 2KB 栈。大缓冲区应该是全局的或静态的。</li><li><strong>递归要有明确边界</strong>，嵌入式里慎用递归。</li><li><strong>不要在中断里做重活</strong>，中断嵌套会额外消耗栈。</li><li><strong>大字符串格式化慎用</strong>，<code>sprintf</code> 这类函数内部可能占用不小的栈。</li></ul>
+<h2>野指针与内存越界</h2>
+<p>症状和栈溢出很像——都表现为"不相关的变量被改"或"随机崩溃"。</p>
+<p>排查手段：</p>
+<ul><li><strong>数据断点</strong>：大多数调试器支持"当某个地址被写入时中断"。把可疑变量设为监视对象，当它被意外改写时立刻停下，就能看到是哪行代码干的。</li><li><strong>地址围栏</strong>：在缓冲区前后放哨兵值，定期检查有没有被破坏。</li><li><strong>MPU</strong>：把缓冲区设成不可访问区域，越界立即触发异常。</li><li><strong>代码审查</strong>：检查所有 <code>memcpy</code>/<code>strcpy</code> 的长度参数、所有数组下标的边界判断、所有指针使用前的有效性检查。</li></ul>
+<p><strong>一个高发场景</strong>：<code>memcpy</code> 的源或目标缓冲区大小算错。这是嵌入式里最常见的越界来源之一，尤其是在协议解析代码里。</p>
+<h2>复位原因分析：先问"为什么重启"</h2>
+<p><strong>程序莫名重启时，第一个动作不是看代码，而是查复位原因。</strong> 大多数 MCU 有一个寄存器（如 STM32 的 <code>RCC_CSR</code>）记录了上次复位的原因：</p>
+<div class="md-table-wrap"><table><thead><tr>
+<th>复位源</th>
+<th>含义</th>
+</tr></thead><tbody>
+<tr>
+<td>上电复位</td>
+<td>正常上电</td>
+</tr>
+<tr>
+<td>外部复位引脚</td>
+<td>复位键被按、或者复位脚被干扰</td>
+</tr>
+<tr>
+<td>看门狗复位</td>
+<td><strong>程序跑飞被狗拉回来了——这是最重要的信号</strong></td>
+</tr>
+<tr>
+<td>软件复位</td>
+<td>程序自己调用了复位</td>
+</tr>
+<tr>
+<td>低功耗唤醒复位</td>
+<td>从待机模式唤醒</td>
+</tr>
+<tr>
+<td>掉电复位</td>
+<td><strong>供电不稳，电压跌落到阈值以下</strong></td>
+</tr>
+</tbody></table></div>
+<p><strong>看门狗复位 = 程序卡住了。</strong> 这时候要去找"卡在哪"（第二节的 HardFault 方法），而不是"为什么重启"。</p>
+<p><strong>掉电复位 = 电源问题。</strong> 这时候应该去用示波器看母线电压波形，尤其是在电机启动、继电器动作这类大电流负载切换的瞬间。这个方向很容易被忽略——很多人会一直在软件里找原因。</p>
+<h2>偶发问题的排查思路</h2>
+<p>这一类问题最考验功力，因为<strong>它不给你稳定的证据</strong>。方法论大致是：</p>
+<ol><li><strong>建立日志</strong>。让程序把关键状态、时间戳、计数器定期输出。偶发问题一旦发生，日志就是唯一的事后证据。</li><li><strong>缩小时间窗口</strong>。用计数器统计"从正常到异常之间发生了什么"，把范围从几小时压缩到几毫秒。</li><li><strong>怀疑边界</strong>。偶发问题几乎总是边界条件：数组最后一个元素、缓冲区满/空、时间为 0、计数溢出、指针刚好落在页边界上。</li><li><strong>怀疑并发</strong>。中断和主循环同时访问的变量、两个任务共享的资源、中断里调用了非中断安全的 API——这些在大多数时候都正常，只在特定时序下出错。</li><li><strong>怀疑硬件边界</strong>。温度、电压、时钟精度、器件批次差异。<strong>换一块板子试试</strong>是一个非常有效的判断动作：换了就好，说明是硬件相关；换了一样，说明是软件逻辑。</li></ol>
+<h2>调试工具的选用</h2>
+<div class="md-table-wrap"><table><thead><tr>
+<th>场景</th>
+<th>用什么</th>
+</tr></thead><tbody>
+<tr>
+<td>程序跑飞、崩溃</td>
+<td>调试器（在线调试、看栈、看寄存器）</td>
+</tr>
+<tr>
+<td>通信不通、时序不对</td>
+<td>逻辑分析仪（抓协议波形）</td>
+</tr>
+<tr>
+<td>电源、纹波、信号质量、电机电流</td>
+<td>示波器</td>
+</tr>
+<tr>
+<td>变量被谁改了</td>
+<td>调试器的数据断点</td>
+</tr>
+<tr>
+<td>任务卡在哪、调度是否正常</td>
+<td>RTOS 的实时跟踪工具、串口打印任务状态</td>
+</tr>
+<tr>
+<td>偶发、无法复现</td>
+<td>日志 + 现场保存 + 计数器</td>
+</tr>
+<tr>
+<td>纯硬件问题（虚焊、短路）</td>
+<td>万用表、热成像</td>
+</tr>
+</tbody></table></div>
+<p>工具的详细用法见 <a href="./doc-01-994fbbc92d0c.html">11.1 测量仪器</a> 和 <a href="./doc-02-4684cea62710.html">11.2 调试器与烧录工具</a>。<strong>这里要强调的是：选对工具的优先级远高于花时间读代码。</strong> 定位一个通信问题时，抓一次波形是几分钟的事，读代码可能是几小时。</p>
+<h2>学习建议</h2>
+<ol><li><strong>动手做一次 HardFault 定位</strong>。写一段空指针解引用的代码，让它崩，然后按本篇的方法定位到具体行。做过一次，以后就不会慌。这是性价比最高的一次练习。</li><li><strong>给你的项目加一个 HardFault 打印</strong>。把出错时的 PC、LR 打印出来或存起来。这个投入几十分钟，可能在未来救你几天。</li><li><strong>养成查复位原因的习惯</strong>。程序重启时先读复位原因寄存器，再决定往哪个方向查。这个动作能省下大量时间。</li><li><strong>监控栈余量</strong>。裸机项目用填充法，RTOS 项目用现成的接口。<strong>在项目中期就做，不要等到崩溃了才做。</strong></li><li><strong>学会用二分法</strong>。当你发现自己在"猜"的时候，停下来，设计一个能排除一半可能性的实验。</li><li><strong>建立"先看硬件"的条件反射</strong>。尤其是当现象不稳定、换板就好、随温度变化的时候。</li><li><strong>不要怕慢</strong>。花两小时用调试器定位到根因，比花两天改参数试出"看起来好了"要快得多——后者最终会在交付前一天爆炸。</li></ol>
+<h2>小节总结</h2>
+<p>调试能力是嵌入式工程师真正的分水岭：会用外设的人很多，能定位故障的人很少。而这项工作的方法论，比任何一个具体技术点都更值钱。</p>
+<p>核心方法论可以压缩成四条原则：<strong>先让问题稳定复现</strong>（提高复现率，或保留现场）；<strong>用二分法缩小范围而不是靠直觉猜</strong>；<strong>区分软件问题和硬件问题</strong>（现象不稳定、换板就好、随温度变化 → 先看硬件）；<strong>找根因而不只是消除现象</strong>。</p>
+<p>几项必须掌握的具体技能：<strong>HardFault 定位</strong>（读压栈的 PC，反查代码）、<strong>栈溢出检测</strong>（填充法或水位线接口）、<strong>复位原因分析</strong>（先问为什么重启，看门狗复位说明程序卡了，掉电复位说明电源有问题）、<strong>偶发问题的排查思路</strong>（日志、边界、并发、硬件边界）。</p>
+<p>最后一句话：<strong>调试不是"运气"和"经验"的玄学，它是一套可以习得的方法。</strong> 每次遇到问题，刻意按这套流程走一遍，几次之后它就会变成本能——而那时候，你已经和大多数只会"改代码试试"的人拉开了差距。</p>
+<hr class="md-rule">
+<p>本章目录：<a href="./doc-readme-ec4ac5ca641d.html">3. 嵌入式软件工程</a> ｜ 总目录：<a href="../">返回首页</a> 上一篇：<a href="./doc-05-6d90e1496152.html">3.5 测试与验证</a> ｜ 下一篇：<a href="./doc-07-bootloader-ota-c3f059bceedf.html">3.7 Bootloader 与 OTA 升级</a></p>
+      <footer class="reader-footer">
+        <a href="https://github.com/vow0328/embedded-learning-guide/blob/master/docs/03-%E5%B5%8C%E5%85%A5%E5%BC%8F%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B/06-%E8%B0%83%E8%AF%95%E6%96%B9%E6%B3%95%E8%AE%BA.md" target="_blank" rel="noopener">在 GitHub 查看 Markdown 原文 ↗</a>
+      </footer>
+    </article>
+  </main>
+</body>
+</html>

@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>6.3 电机控制算法 · 嵌入式学习指南</title>
+  <meta name="description" content="6.3 电机控制算法 · 嵌入式学习指南教程">
+  <link rel="stylesheet" href="../reader.css?v=20261219-1">
+</head>
+<body class="reader-page">
+  <header class="reader-topbar">
+    <a class="reader-brand" href="../">← 返回学习地图</a>
+    <span class="reader-kicker">6.3</span>
+    <a class="reader-source" href="https://github.com/vow0328/embedded-learning-guide/blob/master/docs/06-%E7%94%B5%E6%9C%BA%E4%B8%8E%E6%89%A7%E8%A1%8C%E5%99%A8/03-%E7%94%B5%E6%9C%BA%E6%8E%A7%E5%88%B6%E7%AE%97%E6%B3%95.md" target="_blank" rel="noopener">GitHub 原文 ↗</a>
+  </header>
+  <main class="reader-main">
+    <article class="reader-article" data-doc="docs/06-电机与执行器/03-电机控制算法.md">
+      <p class="reader-eyebrow">Embedded Learning Guide · Tutorial</p>
+      <h1>6.3 电机控制算法</h1>
+<blockquote><p><strong>前置知识</strong>：<a href="./doc-01-8e51d3079e20.html">6.1 电机基础与选型</a> · <a href="./doc-02-3b7ff3b3fccc.html">6.2 电机驱动电路</a> · <a href="./doc-02-8db615d3a2e0.html">5.2 控制算法</a></p>
+<p><strong>掌握标准</strong>：能说清六步换相和 FOC 的区别与各自适用场景，能解释坐标变换在做什么，能独立搭起一套电流环加速度环的 FOC 并调通</p>
+<p><strong>对应岗位</strong>：电机控制工程师 · 机器人工程师 · 无人机工程师 · 汽车电子工程师 · 工业伺服工程师</p>
+<p><strong>练手建议</strong>：找一块带 FOC 支持的驱动板，先只跑通速度环，再逐步加电流环、位置环——每加一环都记录电流和速度波形，对比效果差异</p></blockquote>
+<h2>电机控制的三个台阶</h2>
+<p>电机控制这件事，可以分成三个难度台阶：</p>
+<p><strong>第一级：能转。</strong> 给电就转，不在乎转得怎么样。有刷电机接上电源就能做到，无刷电机需要一点换相逻辑。</p>
+<p><strong>第二级：转得稳、转得准。</strong> 要求给定的速度或者位置能被精确执行，负载变化时也不能跑偏。这一步开始需要闭环控制、需要好的传感器、需要 PID 调参。</p>
+<p><strong>第三级：转得高效、转得平顺、转得便宜。</strong> 同样的性能用更少的电、更小的噪声、更便宜的器件。这一步就需要 FOC、SVPWM、无感观测器这些进阶技术。</p>
+<p><strong>三级之间的技术差距很大</strong>，但很多人的学习是跳着走的——直接上 FOC，结果连电流环为什么要闭环都说不清楚。这一篇会按台阶的顺序讲。</p>
+<h2>为什么无刷电机需要"换相"</h2>
+<p>有刷电机的换相靠<strong>机械换向器</strong>：电刷和换向片在转动中自动切换电流方向，让转子始终受到同方向的转矩。这是免费的，代价是磨损、噪声和寿命。</p>
+<p>无刷电机把永磁体放到了转子上，绕组放在定子上，没有机械换向器。<strong>于是必须由控制器根据转子的当前位置，决定此刻该给哪一相通电、电流朝哪个方向流。</strong> 这件事就叫<strong>换相</strong>。</p>
+<p>所以无刷电机控制的核心问题就变成了两个：</p>
+<ol><li><strong>知道转子现在在哪</strong>（位置检测）</li><li><strong>据此决定给哪几相通电、通多少</strong>（换相策略）</li></ol>
+<p>第二个问题的答案，就是六步换相和 FOC 的分野。</p>
+<h2>六步换相：简单够用的起点</h2>
+<p><strong>六步换相（也叫梯形波控制、方波控制）是无刷直流电机最经典的驱动方式。</strong></p>
+<p>它的做法：把整个电气周期分成六个阶段，每个阶段<strong>导通两相、关断一相</strong>，按固定顺序依次切换。所以叫"六步"。</p>
+<p>需要的位置信息很粗——只要知道"当前在六个扇区中的哪一个"就够了。因此用<strong>三个霍尔传感器</strong>就能满足，甚至可以通过检测未导通相的反电动势过零点来实现<strong>无感</strong>（不需要霍尔）。</p>
+<div class="md-table-wrap"><table><thead><tr>
+<th>优点</th>
+<th>缺点</th>
+</tr></thead><tbody>
+<tr>
+<td>实现简单，算力要求极低</td>
+<td>电流波形是方波，不是正弦</td>
+</tr>
+<tr>
+<td>只需要粗略的位置信息（三个霍尔或反电动势过零）</td>
+<td><strong>转矩脉动大</strong>，低速时尤其明显</td>
+</tr>
+<tr>
+<td>成本低，几毛钱的 MCU 就能做</td>
+<td>噪声和振动比 FOC 大</td>
+</tr>
+<tr>
+<td>对位置误差不敏感，鲁棒性好</td>
+<td>效率低于 FOC</td>
+</tr>
+</tbody></table></div>
+<p><strong>什么时候六步换相就够了？</strong> 风扇、水泵、普通的电动工具、低端电动车、简单的云台。这些场景不在乎转矩脉动，也不需要极致的静音和效率。</p>
+<p><strong>一个务实的判断</strong>：如果你的项目对噪声、低速平顺性、效率没有苛刻要求，<strong>六步换相能用就先用它</strong>。它让你在一个下午就能让电机转起来，而 FOC 可能要一两周。先把项目跑通，需要时再升级。</p>
+<h2>FOC：把交流问题变成直流问题</h2>
+<p>FOC（Field-Oriented Control，磁场定向控制）是目前高性能电机控制的主流方案。</p>
+<p><strong>它要解决的核心问题是</strong>：三相电流是随时间变化的正弦量，而且是三个互相耦合的量。直接对这样的量做 PI 控制，会因为它们是交流量而产生稳态误差——PI 控制器擅长处理直流量，处理交流量力不从心。</p>
+<p>FOC 的思路非常巧妙：<strong>做两次坐标变换，把三相正弦电流变成两个直流量，然后像控制直流电机一样控制它们。</strong></p>
+<h3>第一步：Clarke 变换（三相 → 两相静止）</h3>
+<p>三相电流 Ia、Ib、Ic 满足一个约束（三相之和为零，对于星形接法），所以实际上只有两个独立变量。Clarke 变换把这三个量降成两个：<strong>α 和 β</strong>，它们构成一个静止的二维坐标系。</p>
+<p>这一步没有改变"交流"的本质，只是把三个数变成了两个数。</p>
+<h3>第二步：Park 变换（静止 → 旋转）</h3>
+<p>这是 FOC 的关键一步。αβ 坐标系是静止的，而转子在转。Park 变换把 αβ 坐标系<strong>旋转到与转子同步的位置</strong>，得到 <strong>d 轴和 q 轴</strong>。</p>
+<ul><li><strong>d 轴</strong>（direct，直轴）：对准转子磁场方向</li><li><strong>q 轴</strong>（quadrature，交轴）：垂直于磁场方向</li></ul>
+<p><strong>在 dq 坐标系下，原本随时间变化的正弦电流变成了恒定的直流量。</strong> 而且这两个量有非常清晰的物理意义：</p>
+<div class="md-table-wrap"><table><thead><tr>
+<th>分量</th>
+<th>物理意义</th>
+<th>控制目标</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>q 轴电流</strong></td>
+<td>产生转矩</td>
+<td>决定电机出多大力</td>
+</tr>
+<tr>
+<td><strong>d 轴电流</strong></td>
+<td>产生磁场</td>
+<td>对于表贴式永磁电机，通常控制为 0（不浪费电流去励磁）</td>
+</tr>
+</tbody></table></div>
+<p><strong>于是控制问题被彻底简化了</strong>：用两个 PI 控制器分别把 id 和 iq 控到目标值，就能精确控制转矩。这就是 FOC 的全部精髓。</p>
+<p><strong>一句话总结 FOC 的价值</strong>：它把"控制一个三相交流系统"变成了"控制两个直流变量"，从而让经典控制理论可以直接用上。</p>
+<h3>完整的控制环路</h3>
+<p>一套典型的 FOC 系统是三层嵌套的结构：</p>
+<pre class="md-code"><code class="language-mermaid">flowchart LR
+    P[位置环&lt;br/&gt;最慢] --&gt; S[速度环] --&gt; C[电流环&lt;br/&gt;最快] --&gt; SVPWM[SVPWM 调制] --&gt; M[三相逆变桥] --&gt; MOTOR[电机]
+    MOTOR -.位置反馈.-&gt; P
+    MOTOR -.速度反馈.-&gt; S
+    MOTOR -.电流反馈.-&gt; C</code></pre>
+<p><strong>带宽关系是一条必须记住的设计原则：内环必须比外环快得多</strong>（工程上通常要求内环带宽是外环的 5~10 倍）。否则外环还没调好，内环就已经跟不上了，两级控制器会互相干扰，怎么调都调不好。</p>
+<p>按速度排序：<strong>电流环最快</strong>（通常几 kHz 到几十 kHz 的更新率），<strong>速度环次之</strong>（几百 Hz 到几 kHz），<strong>位置环最慢</strong>。</p>
+<p><strong>调试顺序也必须按这个顺序</strong>：先把电流环调好并锁定参数，再调速度环，最后调位置环。<strong>跳过前面直接调后面是最常见的浪费时间的方式。</strong></p>
+<h3>SVPWM：把 dq 电压变成开关信号</h3>
+<p>电流环算出来的结果是"应该加多大的 dq 电压"。但逆变器只能做一件事：<strong>开关</strong>。所以需要一个调制环节，把电压指令变成六个开关管的开关时序。</p>
+<p><strong>空间矢量脉宽调制（SVPWM）</strong> 是 FOC 里最常用的调制方式。它的做法是：把逆变器的八种开关状态对应到八个电压矢量，用相邻两个矢量和零矢量按时间加权，合成出想要的电压矢量。需要判断当前指令落在哪个扇区，再计算各矢量的作用时间。</p>
+<p>相比传统的 SPWM（正弦脉宽调制），SVPWM 能<strong>更充分地利用母线电压</strong>——同样母线电压下能输出的最大基波电压高约 15%（典型值，具体取决于调制方式）。谐波也更小。</p>
+<p><strong>先分清调制和具体算法</strong>：FOC 需要调制环节把电压指令变成开关时序，但不一定只能用 SVPWM；也可以采用其他适合系统的调制方法。具体效果和电压利用率要看实现及工作条件。</p>
+<h3>电流采样：必须在正确的时刻做</h3>
+<p>这是 FOC 实现里最容易被忽略、也最容易出错的细节。</p>
+<p><strong>三相电流是连续变化的，但采样只能在某个瞬间进行</strong>。如果在错误的时刻采样，采到的值就代表不了这个控制周期的平均电流，结果就是控制效果差、电流波形畸变、甚至系统不稳定。</p>
+<p>常见做法是<strong>让 ADC 采样与 PWM 同步</strong>：用定时器触发 ADC，让采样落在有效且尽量远离开关噪声的窗口。窗口取决于采样电阻的位置、PWM 模式、占空比和放大器建立时间，不能假定计数器中点对所有电路都有效。要结合驱动板原理图、器件手册与波形确认。</p>
+<p><strong>另一个相关问题</strong>：死区时间会扭曲实际输出的电压，尤其在低速小电流的时候。所以要做<strong>死区补偿</strong>——根据电流方向，对输出电压指令做一个补偿量，抵消死区的影响。不做补偿的后果是低速时电流波形畸变、转矩脉动增大。</p>
+<h2>有感与无感</h2>
+<p>前面一直在说"要知道转子位置"。这件事有两类做法：</p>
+<p><strong>有感</strong>：直接测。用霍尔传感器（粗略，适合六步换相）、增量式编码器（精确）、绝对式编码器（精确且上电就知道位置）、旋转变压器（耐恶劣环境，汽车常用）。</p>
+<p><strong>无感</strong>：不测，推算。通过测量电压和电流，用<strong>观测器</strong>估计转子位置。</p>
+<p>无感的吸引力很直接：<strong>省掉传感器、省掉线束、降低成本、提高可靠性</strong>（传感器和线束是电机系统里最容易坏的部件之一）。所以它在消费级和工业级应用里越来越普遍。</p>
+<p><strong>无感的两大难点</strong>：</p>
+<ul><li><strong>低速和零速时反电动势太小</strong>，信噪比极低，观测器算不准。所以无感 FOC 通常需要一个<strong>开环强拖启动</strong>过程——先按预设的斜坡把电机"带"到一定转速，再切到闭环。这个切换点的处理是无感控制的主要技术门槛之一。</li><li><strong>启动瞬间不知道转子在哪</strong>，可能反向启动。有些方案会先注入一个高频信号探测初始位置。</li></ul>
+<p><strong>常用的观测器</strong>（进阶内容，知道各自定位即可）：</p>
+<div class="md-table-wrap"><table><thead><tr>
+<th>观测器</th>
+<th>特点</th>
+<th>适用</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>反电动势过零检测</strong></td>
+<td>最简单</td>
+<td>六步换相的无感方案</td>
+</tr>
+<tr>
+<td><strong>滑模观测器</strong></td>
+<td>鲁棒性强，对参数误差不敏感</td>
+<td>无感 FOC 的主流方案之一</td>
+</tr>
+<tr>
+<td><strong>龙伯格观测器</strong></td>
+<td>经典线性观测器，实现简单</td>
+<td>中高速段</td>
+</tr>
+<tr>
+<td><strong>高频注入</strong></td>
+<td>利用凸极效应，能工作在零速</td>
+<td>需要零速大转矩启动的场合</td>
+</tr>
+<tr>
+<td><strong>扩展卡尔曼滤波</strong></td>
+<td>精度高，但计算量大</td>
+<td>算力充裕的高端应用</td>
+</tr>
+</tbody></table></div>
+<h2>有刷电机和步进电机的控制</h2>
+<p>不是所有电机都需要 FOC。为了完整，简单提一下另外两类：</p>
+<p><strong>有刷直流电机的控制就是调电压</strong>。用 PWM 调占空比即可，配合电流采样做过流保护，配合编码器做速度/位置闭环。有刷电机的闭环控制和 FOC 的思路一样（串级 PID），但省掉了坐标变换和换相，简单得多。<strong>学电机控制，从有刷电机入手是最快的路径。</strong></p>
+<p><strong>步进电机的控制是发脉冲</strong>。驱动器负责电流控制，MCU 只负责产生脉冲和方向信号，再加上加减速曲线。详见 <a href="./doc-05-f58d0fd000e2.html">6.5 模块化的执行器</a>。</p>
+<h2>你的芯片跑得动 FOC 吗</h2>
+<p>这是选型时最实际的问题。FOC 对硬件有明确要求：</p>
+<div class="md-table-wrap"><table><thead><tr>
+<th>需求</th>
+<th>说明</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>算力</strong></td>
+<td>每个 PWM 周期要完成 Clarke、Park、两个 PI、反 Park、SVPWM 的计算，通常要求主频在几十 MHz 以上</td>
+</tr>
+<tr>
+<td><strong>浮点单元（FPU）</strong></td>
+<td>有 FPU 的 Cortex-M4F/M7 会让 FOC 轻松很多；没有 FPU 就要用定点数，开发难度和调试成本都上一个台阶</td>
+</tr>
+<tr>
+<td><strong>ADC</strong></td>
+<td>至少能同时采两相电流（或一相 + 母线），支持与定时器同步触发，采样速度要够</td>
+</tr>
+<tr>
+<td><strong>高级定时器</strong></td>
+<td>至少一个能输出三对互补 PWM、带死区插入、并能触发 ADC</td>
+</tr>
+<tr>
+<td><strong>运放与比较器</strong></td>
+<td>电流采样需要运放，过流保护用比较器最快</td>
+</tr>
+</tbody></table></div>
+<p><strong>一个实用的经验判断</strong>：Cortex-M3 级别的芯片用定点数可以做 FOC 但很吃力；M4F 是入门门槛；M7 或专用电机控制芯片做起来就很从容。</p>
+<h2>调参顺序：这一节最实用</h2>
+<p>FOC 的调试最忌讳"一上来就调速度环"。正确的顺序是：</p>
+<ol><li><strong>先确认功率级和测量链</strong>。断电核对接线、供电与电流限制；在驱动使能关闭时检查电流采样零点和编码器读数。确认保护可用后，再按驱动板说明验证低功率 PWM、相序和采样窗口。测功率桥波形要使用适合的隔离或差分测量方式，不确定接地方式时先请有经验的人复核。</li><li><strong>建立电角度与转子的对应关系</strong>。有感方案先确认编码器方向、极对数与电角度偏移；无感方案按所选启动和观测方案验证。对齐时要限制电流并固定好电机，因为转子可能动作。角度关系不可靠时，先不要调 dq 电流环。</li><li><strong>调电流环</strong>。在已确认的角度和保护条件下，给小幅 <code>iq</code> 阶跃，记录指令、实际电流和母线电压；从保守参数开始，逐步调整比例和积分，直到满足事先设定的响应与稳定性要求。</li><li><strong>调速度环</strong>。限制速度环输出的 <code>iq</code> 指令，再给定低速阶跃，观察速度与电流响应。电流限制需要在实现中明确配置和验证，不会因为使用速度环而自动存在。</li><li><strong>调位置环</strong>（如果用得上）。位置环的输出是速度指令；单独记录目标位置、实际位置和到位误差。</li><li><strong>最后做边界测试</strong>：在设备允许的范围内测试负载变化、正反转和启停；每次记录限制条件与保护动作，不把第一次试转直接推到极限。</li></ol>
+<p><strong>每一步都单独调、单独验证</strong>。发现不好调时，先怀疑前一级——速度环调不好，八成是电流环没调好或者电角度标定不准。</p>
+<h2>常见故障与排查</h2>
+<div class="md-table-wrap"><table><thead><tr>
+<th>现象</th>
+<th>可能原因</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>上电就过流</strong></td>
+<td>死区不够导致直通、电流采样偏置错误、电角度标定错误</td>
+</tr>
+<tr>
+<td><strong>电机抖动、嗡嗡响不转</strong></td>
+<td>相序接错、电角度偏差大、电流环参数不对</td>
+</tr>
+<tr>
+<td><strong>低速不平顺、有顿挫</strong></td>
+<td>死区未补偿、电流采样时刻不对、编码器分辨率不够、观测器低速性能差</td>
+</tr>
+<tr>
+<td><strong>高速失步或失控</strong></td>
+<td>观测器跟不上、控制周期太长、母线电压不够</td>
+</tr>
+<tr>
+<td><strong>发热严重</strong></td>
+<td>电流环有静差导致持续大电流、id 不为零（在做无用功）、开关损耗大</td>
+</tr>
+<tr>
+<td><strong>噪声大</strong></td>
+<td>PWM 频率太低（在听觉范围内）、六步换相的固有脉动、机械共振</td>
+</tr>
+<tr>
+<td><strong>负载一变就崩</strong></td>
+<td>速度环参数太激进、没有限流、没有抗积分饱和</td>
+</tr>
+</tbody></table></div>
+<p><strong>一个很有用的排查习惯</strong>：把 iq、id、速度、位置这几条曲线同时画出来（通过串口或调试器实时上传）。<strong>FOC 的问题几乎都能从波形上看出来</strong>——id 一直在抖说明坐标变换有问题，iq 有周期性波动说明电角度不准，速度有稳态误差说明积分项没起作用。</p>
+<h2>学习建议</h2>
+<ol><li><strong>从有刷电机开始</strong>。有刷电机的速度/位置闭环是 FOC 的简化版，没有坐标变换、没有换相，能让你先把"串级 PID"这件事搞清楚。</li><li><strong>再学六步换相</strong>。它让你理解"无刷电机为什么要换相"这个核心问题。用三个霍尔或者反电动势过零做一个能转的方案，半天就能成。</li><li><strong>最后上 FOC</strong>。但<strong>不要自己从零写</strong>——第一次用现成的库（厂商的电机库或开放源代码的 FOC 库），先把整个流程跑通、把波形看明白。理解了之后再考虑自己实现。</li><li><strong>坐标变换一定要自己推一遍</strong>。不需要推导得多严谨，但要理解"为什么旋转坐标系下电流是直流量"。<strong>没理解这一步，FOC 就永远是黑箱。</strong></li><li><strong>先把电流环调好再动别的</strong>。这是最多人违反的一条。电流环不稳，后面所有调参都是徒劳。</li><li><strong>波形是你最好的老师</strong>。示波器看电流波形、用串口上传 dq 和速度曲线。<strong>FOC 调不好的人，几乎都是不看波形只看现象的人。</strong></li><li><strong>算力评估先行</strong>。如果你的芯片没有 FPU，先在项目开始前决定用定点实现还是换芯片，不要做到一半才发现算不过来。</li><li><strong>面试验收点</strong>：电机控制岗位几乎必问 FOC。能讲清"为什么做坐标变换""d 轴和 q 轴分别控制什么""电流环和速度环的带宽关系""无感低速为什么难"，基本就能过关。</li></ol>
+<h2>小节总结</h2>
+<p>无刷电机控制的核心问题是<strong>换相</strong>——必须知道转子在哪，才能决定给哪一相通电。对这个问题的不同回答，区分出了两条技术路线。</p>
+<p><strong>六步换相</strong>是简单够用的起点：只需要粗略的位置信息，算力要求极低，代价是转矩脉动大。<strong>FOC</strong> 是高性能方案：通过 Clarke 和 Park 两次坐标变换，把三相交流电流变成 dq 两个直流量，从而让经典 PI 控制可以直接使用。<strong>这是 FOC 的全部精髓——把交流问题转化为直流问题。</strong></p>
+<p>FOC 的工程实现有三个容易被忽略的关键点：<strong>SVPWM 不是可选项而是组成部分</strong>；<strong>电流采样必须与 PWM 同步</strong>，否则采到的值没有意义；<strong>死区必须补偿</strong>，否则低速时波形畸变。三层控制环路的带宽必须满足内环远快于外环的关系，调试也必须按电流环 → 速度环 → 位置环的顺序进行。</p>
+<p>最后两条判断：<strong>芯片选型要先于算法设计</strong>，没有 FPU 的芯片做 FOC 会让开发难度上一个台阶；<strong>波形是 FOC 调试中最重要的证据</strong>，不看波形只改参数是最典型的浪费时间。</p>
+<hr class="md-rule">
+<p>本章目录：<a href="./doc-readme-7dfe587fe130.html">6. 电机与执行器</a> ｜ 总目录：<a href="../">返回首页</a> 上一篇：<a href="./doc-02-3b7ff3b3fccc.html">6.2 电机驱动电路</a> ｜ 下一篇：<a href="./doc-04-3522352175b6.html">6.4 位置与电流检测</a></p>
+      <footer class="reader-footer">
+        <a href="https://github.com/vow0328/embedded-learning-guide/blob/master/docs/06-%E7%94%B5%E6%9C%BA%E4%B8%8E%E6%89%A7%E8%A1%8C%E5%99%A8/03-%E7%94%B5%E6%9C%BA%E6%8E%A7%E5%88%B6%E7%AE%97%E6%B3%95.md" target="_blank" rel="noopener">在 GitHub 查看 Markdown 原文 ↗</a>
+      </footer>
+    </article>
+  </main>
+</body>
+</html>

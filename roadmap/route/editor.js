@@ -1318,9 +1318,9 @@
       root.roles === undefined;
 
     if (root.starter !== undefined || root.roles !== undefined) {
-      if (root.starter !== undefined) {
+      if (root.starter != null) {
         if (!starter) {
-          errors.push('数据中没有零基础入门路线，无法导入 starter');
+          warnings.push('已移除的零基础入门路线未导入');
         } else {
           const entry = validateImportEntry(root.starter, starter.id, errors, warnings);
           if (entry) entries.push(entry);
@@ -1557,7 +1557,7 @@
       if (!info) return;
       const published = info.published || { nodes: [], links: [], weights: {} };
       if (!Object.keys(entry.positions || {}).length && treeSameAsPublished(entry.nodes, entry.links, entry.weights, published)) {
-        if (app.hasDraft(entry.id)) app.clearDraft(entry.id);
+        if (app.hasDraft(entry.id) && !app.clearDraft(entry.id)) { failed += 1; return; }
       } else {
         const saved = app.saveDraft(entry.id, {
           nodes: entry.nodes,
@@ -1585,7 +1585,7 @@
       '）';
     if (failed) msg = '导入失败 ' + failed + ' 条，成功保存 ' + applied + ' 条；请检查浏览器存储空间和自定义节点冲突。';
     if (result.warnings && result.warnings.length) {
-      msg += '；有 ' + result.warnings.length + ' 条提示';
+      msg += '；' + result.warnings.join('；');
     }
     flashStatus(msg, failed > 0);
   }

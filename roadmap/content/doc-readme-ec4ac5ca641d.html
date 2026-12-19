@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>3. 嵌入式软件工程 · 嵌入式学习指南</title>
+  <meta name="description" content="3. 嵌入式软件工程 · 嵌入式学习指南教程">
+  <link rel="stylesheet" href="../reader.css?v=20261219-1">
+</head>
+<body class="reader-page">
+  <header class="reader-topbar">
+    <a class="reader-brand" href="../">← 返回学习地图</a>
+    <span class="reader-kicker">教程</span>
+    <a class="reader-source" href="https://github.com/vow0328/embedded-learning-guide/blob/master/docs/03-%E5%B5%8C%E5%85%A5%E5%BC%8F%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B/README.md" target="_blank" rel="noopener">GitHub 原文 ↗</a>
+  </header>
+  <main class="reader-main">
+    <article class="reader-article" data-doc="docs/03-嵌入式软件工程/README.md">
+      <p class="reader-eyebrow">Embedded Learning Guide · Tutorial</p>
+      <h1>3. 嵌入式软件工程</h1>
+<p><strong>这一章的内容不会让你的项目"多一个功能"，但会决定你的项目能不能交付、能不能维护、以及你能不能定位故障。</strong></p>
+<p>很多人在学生阶段觉得这些是"虚的"，工作以后才发现它们是硬门槛。一个能写出功能但代码一团乱、出了问题只会瞎改的人，和一个代码结构清晰、能拿着工具定位故障的人，职业发展相差很远。</p>
+<div class="md-table-wrap"><table><thead><tr>
+<th>篇目</th>
+<th>内容</th>
+<th>难度</th>
+</tr></thead><tbody>
+<tr>
+<td><a href="./doc-01-9d9546c36bab.html">3.1 代码架构与分层设计</a></td>
+<td>应用/设备/驱动/硬件四层划分、驱动抽象与接口设计、状态机组织复杂逻辑、表驱动法、模块解耦</td>
+<td>★★★</td>
+</tr>
+<tr>
+<td><a href="./doc-02-5bc48173f271.html">3.2 构建系统与工具链</a></td>
+<td>编译链接流程、GCC/arm-none-eabi、Make/CMake/Ninja、链接脚本与 map 文件、Keil/IAR 与命令行的取舍</td>
+<td>★★★</td>
+</tr>
+<tr>
+<td><a href="./doc-03-git-fc6622af4564.html">3.3 Git 与代码托管</a></td>
+<td>Git 核心命令与分支模型、.gitignore、GitHub/Gitee、README 怎么写</td>
+<td>★★</td>
+</tr>
+<tr>
+<td><a href="./doc-04-70695582e51e.html">3.4 代码规范与静态分析</a></td>
+<td>命名与风格、注释与接口设计、MISRA C 简介、clang-tidy/PC-lint/Coverity、编译器警告等级</td>
+<td>★★</td>
+</tr>
+<tr>
+<td><a href="./doc-05-6d90e1496152.html">3.5 测试与验证</a></td>
+<td>分层测试策略、在 PC 上测纯逻辑与桩函数、HIL 硬件在环、可靠性测试、回归测试</td>
+<td>★★★</td>
+</tr>
+<tr>
+<td><a href="./doc-06-e7b195c6fff1.html">3.6 调试方法论</a></td>
+<td>HardFault 定位、栈溢出检测、野指针与越界排查、死机现场保留、复位原因分析</td>
+<td>★★★★</td>
+</tr>
+<tr>
+<td><a href="./doc-07-bootloader-ota-c3f059bceedf.html">3.7 Bootloader 与 OTA 升级</a></td>
+<td>IAP 原理与内存分区、跳转前的收尾工作、双区备份与回滚、固件校验、差分升级、升级失败兜底</td>
+<td>★★★★</td>
+</tr>
+</tbody></table></div>
+<h2>适合谁</h2>
+<ul><li><strong>所有人</strong>：3.1、3.2、3.6 建议所有人都读。</li><li><strong>想找工作的学生</strong>：3.6 是面试高频考点——"你的程序跑飞了怎么查"这道题筛掉了大部分人。</li><li><strong>在职工程师</strong>：3.4、3.5、3.7 是往规范化工程走必须补的。</li></ul>
+<h2>通读顺序建议</h2>
+<pre class="md-code"><code class="language-text">3.2 构建系统与工具链  →  3.1 代码架构与分层设计  →  3.6 调试方法论
+                                                        ↓
+                                              3.7 Bootloader 与 OTA
+                                                        ↓
+                                        3.3 Git  →  3.4 代码规范  →  3.5 测试</code></pre>
+<p><strong>3.6 调试方法论是全章、甚至可能是全教程最实用的一篇。</strong> 它讲的是"遇到问题怎么找原因"，这个能力比任何一个具体技术点都更值钱。</p>
+<hr class="md-rule">
+<p>本章目录：你在本章 ｜ 总目录：<a href="../">返回首页</a> 上一篇：<a href="./doc-05-flash-de9253e3e39f.html">2.5 Flash 存储与参数管理</a> ｜ 下一篇：<a href="./doc-01-9d9546c36bab.html">3.1 代码架构与分层设计</a></p>
+      <footer class="reader-footer">
+        <a href="https://github.com/vow0328/embedded-learning-guide/blob/master/docs/03-%E5%B5%8C%E5%85%A5%E5%BC%8F%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B/README.md" target="_blank" rel="noopener">在 GitHub 查看 Markdown 原文 ↗</a>
+      </footer>
+    </article>
+  </main>
+</body>
+</html>

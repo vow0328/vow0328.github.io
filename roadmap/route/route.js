@@ -61,7 +61,7 @@
     return document.getElementById(id);
   }
 
-  if (!data || !Array.isArray(data.roles) || !data.starter || !Array.isArray(data.topics)) {
+  if (!data || !Array.isArray(data.roles) || !data.roles.length || !Array.isArray(data.topics)) {
     const main = document.querySelector('.route-main');
     if (main) {
       main.innerHTML =
@@ -120,7 +120,7 @@
   allTracks.forEach(function (track) {
     trackById.set(track.id, track);
   });
-  const starterId = data.starter.id;
+  const starterId = data.starter ? data.starter.id : '';
 
   // 全局关系邻接表（用于节点档案中的全局关联）
   const prereqOut = new Map();
@@ -374,7 +374,12 @@
 
   function persistDrafts() {
     try {
-      localStorage.setItem(DRAFT_KEY, JSON.stringify(drafts));
+      const stored = JSON.parse(localStorage.getItem(DRAFT_KEY) || '{}');
+      if (!stored || typeof stored !== 'object' || Array.isArray(stored)) return false;
+      Object.keys(stored).forEach(function (id) {
+        if (trackById.has(id)) delete stored[id];
+      });
+      localStorage.setItem(DRAFT_KEY, JSON.stringify(Object.assign(stored, drafts)));
       return true;
     } catch (err) {
       return false;
@@ -920,27 +925,37 @@
     }
 
     function directCurve(fromNode, toNode, sx, sy, ex, ey) {
-      if (toNode.rank !== fromNode.rank + 1 || fromNode.x + fromNode.w > toNode.x ||
-          ex - sx < 14 || Math.abs(ey - sy) < 12) return null;
+      if (toNode.rank !== fromNode.rank + 1 || fromNode.x + fromNode.w > toNode.x || ex - sx < 14) return null;
+      const distance = ex - sx;
       const middle = (sx + ex) / 2;
-      for (let sample = 1; sample < 48; sample += 1) {
-        const t = sample / 48, inverse = 1 - t;
-        const x = inverse * inverse * inverse * sx + 3 * inverse * inverse * t * middle +
-          3 * inverse * t * t * middle + t * t * t * ex;
-        const y = inverse * inverse * inverse * sy + 3 * inverse * inverse * t * sy +
-          3 * inverse * t * t * ey + t * t * t * ey;
-        if (nodes.some(function (node) {
-          return node.id !== fromNode.id && node.id !== toNode.id && x > node.x - 3 && x < node.x + node.w + 3 &&
-            y > node.y - 3 && y < node.y + node.h + 3;
-        })) return null;
-        if (sample > 4 && sample < 44 && occupiedSegments.some(function (segment) {
-          const fixed = segment.horizontal ? y : x;
-          const along = segment.horizontal ? x : y;
-          return Math.abs(fixed - segment.fixed) < 4 && along > segment.min && along < segment.max;
-        })) return null;
+      const sag = Math.min(96, Math.max(30, distance * 0.18));
+      const signs = ey === sy ? [1, -1] : [ey > sy ? 1 : -1, ey > sy ? -1 : 1];
+      for (const sign of signs) {
+        const c1 = { x: sx + distance * 0.34, y: sy + sign * sag };
+        const c2 = { x: ex - distance * 0.34, y: ey + sign * sag };
+        let blocked = false;
+        for (let sample = 1; sample < 48; sample += 1) {
+          const t = sample / 48, inverse = 1 - t;
+          const x = inverse * inverse * inverse * sx + 3 * inverse * inverse * t * c1.x +
+            3 * inverse * t * t * c2.x + t * t * t * ex;
+          const y = inverse * inverse * inverse * sy + 3 * inverse * inverse * t * c1.y +
+            3 * inverse * t * t * c2.y + t * t * t * ey;
+          if (nodes.some(function (node) {
+            return node.id !== fromNode.id && node.id !== toNode.id && x > node.x - 3 && x < node.x + node.w + 3 &&
+              y > node.y - 3 && y < node.y + node.h + 3;
+          })) { blocked = true; break; }
+          if (sample > 4 && sample < 44 && occupiedSegments.some(function (segment) {
+            const fixed = segment.horizontal ? y : x;
+            const along = segment.horizontal ? x : y;
+            return Math.abs(fixed - segment.fixed) < 4 && along > segment.min && along < segment.max;
+          })) { blocked = true; break; }
+        }
+        if (!blocked) {
+          return 'M ' + round1(sx) + ' ' + round1(sy) + ' C ' + round1(c1.x) + ' ' + round1(c1.y) + ' ' +
+            round1(c2.x) + ' ' + round1(c2.y) + ' ' + round1(ex) + ' ' + round1(ey);
+        }
       }
-      return 'M ' + round1(sx) + ' ' + round1(sy) + ' C ' + round1(middle) + ' ' + round1(sy) + ' ' +
-        round1(middle) + ' ' + round1(ey) + ' ' + round1(ex) + ' ' + round1(ey);
+      return null;
     }
 
     const edges = links.map(function (link) {
@@ -1499,13 +1514,20 @@
           const summary = doc.summary
             ? '<span class="rd-doc-summary">' + esc(doc.summary) + '</span>'
             : '';
-          const meta = (doc.number ? '教程 ' + doc.number + ' · ' : '') + 'GitHub 原文 ↗';
+          const meta = doc.number ? '教程 ' + doc.number : '教程';
+          const localLink = doc.localUrl
+            ? '<a class="rd-doc-link" href="' + esc('../' + doc.localUrl) + '">站内阅读 →</a>'
+            : '';
+          const sourceLink = doc.url
+            ? '<a class="rd-doc-link rd-doc-link--source" href="' + esc(doc.url) + '" target="_blank" rel="noopener">GitHub 原文 ↗</a>'
+            : '';
           return (
-            '<a class="rd-doc" href="' + esc(doc.url || '#') + '" target="_blank" rel="noopener">' +
+            '<div class="rd-doc">' +
               '<span class="rd-doc-title">' + esc(doc.title || doc.name || doc.doc) + '</span>' +
               summary +
               '<span class="rd-doc-meta">' + esc(meta) + '</span>' +
-            '</a>'
+              '<span class="rd-doc-actions">' + localLink + sourceLink + '</span>' +
+            '</div>'
           );
         })
         .join('') +
@@ -2385,8 +2407,12 @@
 
   function clearDraft(id) {
     if (!hasDraft(id)) return false;
+    const old = drafts[id];
     delete drafts[id];
-    persistDrafts();
+    if (!persistDrafts()) {
+      drafts[id] = old;
+      return false;
+    }
     renderRoleMenu();
     if (!state.editorOpen && state.roleId === id) renderAll({ fit: true });
     return true;

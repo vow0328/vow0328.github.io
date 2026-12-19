@@ -511,7 +511,10 @@
       `<h3>${esc(doc.name || doc.title)}</h3>` +
       (doc.summary ? `<p class="doc-summary">${esc(doc.summary)}</p>` : '') +
       meta.join('') +
-      `<a class="doc-link" href="${esc(doc.url)}" target="_blank" rel="noopener">阅读原文 <span aria-hidden="true">↗</span></a>` +
+      (doc.localUrl
+        ? `<a class="doc-link" href="${esc(doc.localUrl)}">站内阅读 <span aria-hidden="true">→</span></a>`
+        : '') +
+      `<a class="doc-link doc-link--source" href="${esc(doc.url)}" target="_blank" rel="noopener">GitHub 原文 <span aria-hidden="true">↗</span></a>` +
       '</article>'
     );
   }

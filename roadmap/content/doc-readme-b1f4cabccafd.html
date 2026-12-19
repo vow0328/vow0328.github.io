@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>9. FPGA 与数字逻辑 · 嵌入式学习指南</title>
+  <meta name="description" content="9. FPGA 与数字逻辑 · 嵌入式学习指南教程">
+  <link rel="stylesheet" href="../reader.css?v=20261219-1">
+</head>
+<body class="reader-page">
+  <header class="reader-topbar">
+    <a class="reader-brand" href="../">← 返回学习地图</a>
+    <span class="reader-kicker">教程</span>
+    <a class="reader-source" href="https://github.com/vow0328/embedded-learning-guide/blob/master/docs/09-FPGA%E4%B8%8E%E6%95%B0%E5%AD%97%E9%80%BB%E8%BE%91/README.md" target="_blank" rel="noopener">GitHub 原文 ↗</a>
+  </header>
+  <main class="reader-main">
+    <article class="reader-article" data-doc="docs/09-FPGA与数字逻辑/README.md">
+      <p class="reader-eyebrow">Embedded Learning Guide · Tutorial</p>
+      <h1>9. FPGA 与数字逻辑</h1>
+<p><strong>这是一门思维方式完全不同的技术。软件是"一条指令一条指令地顺序执行"，FPGA 是"所有逻辑同时工作"。</strong></p>
+<p>FPGA（现场可编程门阵列）的本质是用可编程的逻辑单元搭出真实的数字电路。你写的不是"程序"，而是<strong>电路的连接方式</strong>。所以它没有"执行时间"的概念，只有"信号传播延迟"——这个区别决定了设计方法、调试方法都和写软件完全不同。</p>
+<p><strong>为什么嵌入式的人要了解 FPGA</strong>：现在很多系统采用"ARM 负责逻辑与通信、FPGA 负责高速实时处理"的异构架构，两者通过 AXI 总线协同。懂一点 FPGA 的嵌入式工程师，在这类系统里非常吃香。</p>
+<div class="md-table-wrap"><table><thead><tr>
+<th>篇目</th>
+<th>内容</th>
+<th>难度</th>
+</tr></thead><tbody>
+<tr>
+<td><a href="./doc-01-verilog-rtl-f676c13a0e96.html">9.1 Verilog 与 RTL 设计</a></td>
+<td>Verilog/RTL 是什么、HDL 与软件思维的差异、组合逻辑与时序逻辑、状态机写法、资源占用怎么省、先画波形再写代码、仿真与综合流程、Vivado/Quartus 工作流</td>
+<td>★★★★</td>
+</tr>
+<tr>
+<td><a href="./doc-02-4d5aa919b7e0.html">9.2 时序分析与跨时钟域</a></td>
+<td>建立/保持时间、时钟约束与 STA、亚稳态、两级同步器、异步 FIFO、握手协议</td>
+<td>★★★★★</td>
+</tr>
+<tr>
+<td><a href="./doc-03-ip-197dfe9d2b0e.html">9.3 接口 IP 与软硬协同</a></td>
+<td>AXI/AHB/APB 总线、DDR 控制器、SPI/I2C/MIPI/PCIe IP、ARM+FPGA 异构架构与任务划分、国产 FPGA 生态</td>
+<td>★★★★</td>
+</tr>
+</tbody></table></div>
+<h2>适合谁</h2>
+<ul><li><strong>FPGA 方向</strong>：全章必读。</li><li><strong>高端仪器、通信设备、医疗影像、雷达行业</strong>：这是核心技能。</li><li><strong>其他嵌入式方向</strong>：建议至少读 9.3 的"软硬协同"部分。上面那 3 篇是<strong>方向章</strong>，不做这个方向的话不需要通读。</li></ul>
+<h2>通读顺序建议</h2>
+<pre class="md-code"><code class="language-text">9.1 Verilog 与 RTL 设计
+      ↓
+动手：点亮 LED → 按键消抖 → 分频与计数 → 串口收发 → 状态机做协议 → VGA/HDMI 显示
+      ↓
+9.2 时序分析与跨时钟域  ← 这一篇决定你的设计能不能真正跑起来
+      ↓
+9.3 接口 IP 与软硬协同</code></pre>
+<h2>入门 FPGA 的硬件门槛</h2>
+<p>FPGA 方向对装备的要求比单片机高：</p>
+<ul><li><strong>开发板</strong>：建议入门选 Xilinx（Vivado）或 Altera/Intel（Quartus）两大平台的板子，生态和资料最全，入门教学板价格量级在几百到一千多元，低端板一两百元也能起步。国产 FPGA（紫光同创、安路等）也在快速发展，国产替代方向可以考虑，但入门资料相对少。</li><li><strong>仿真工具</strong>：ModelSim 或 Vivado 自带的仿真器，前期绝大部分时间是在仿真里度过的。</li><li><strong>示波器/逻辑分析仪</strong>：验证实际信号时会用到。</li></ul>
+<h2>一个常见误区</h2>
+<p><strong>不要把 Verilog 当 C 语言写。</strong></p>
+<p>初学者最容易犯的错误是用"顺序思维"写 HDL：想着"先做 A，再做 B"，写出大量本可以并行、却被串行化的逻辑。结果就是资源占用高、时序跑不上去。</p>
+<p>正确的思维是：<strong>描述电路的结构和信号之间的连接关系，让所有该并行的逻辑真正并行</strong>。这个思维转变通常需要几周时间，而且是学 FPGA 最难跨过的一道坎。</p>
+<hr class="md-rule">
+<p>本章目录：你在本章 ｜ 总目录：<a href="../">返回首页</a> 上一篇：<a href="./doc-06-b2ead88c3dc5.html">8.6 视觉与多媒体</a> ｜ 下一篇：<a href="./doc-01-verilog-rtl-f676c13a0e96.html">9.1 Verilog 与 RTL 设计</a></p>
+      <footer class="reader-footer">
+        <a href="https://github.com/vow0328/embedded-learning-guide/blob/master/docs/09-FPGA%E4%B8%8E%E6%95%B0%E5%AD%97%E9%80%BB%E8%BE%91/README.md" target="_blank" rel="noopener">在 GitHub 查看 Markdown 原文 ↗</a>
+      </footer>
+    </article>
+  </main>
+</body>
+</html>

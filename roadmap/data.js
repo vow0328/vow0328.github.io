@@ -65,51 +65,51 @@ window.ROADMAP_DATA = {
       "label": "MCU 软件工程师",
       "summary": "岗位数量最多的主流方向：用 C 写裸机或 RTOS 固件，把外设、通信协议和产品逻辑连起来。",
       "weights": {
-        "c-lang": 3,
-        "pointers": 3,
-        "gpio": 3,
-        "interrupts": 3,
-        "timers": 3,
-        "uart": 3,
-        "debugging": 3,
-        "memory-layout": 2,
-        "data-structures": 2,
-        "computer-org": 2,
-        "git": 2,
-        "build-system": 2,
-        "mcu-selection": 2,
-        "cortex-m": 2,
-        "i2c": 2,
-        "spi": 2,
         "adc": 2,
-        "dma": 2,
-        "flash": 2,
         "bootloader": 2,
-        "rtos-basics": 2,
-        "freertos": 2,
+        "build-system": 2,
+        "c-lang": 3,
+        "can": 1,
         "code-architecture": 2,
-        "testing": 2,
-        "debugger": 2,
-        "datasheet": 2,
-        "project-ladder": 2,
-        "job-prep": 2,
-        "role-map": 1,
-        "learning-path": 1,
-        "glossary": 1,
         "code-quality": 1,
-        "rtos-sync": 2,
+        "computer-org": 2,
+        "cortex-m": 2,
+        "data-structures": 2,
+        "datasheet": 2,
+        "debugger": 2,
+        "debugging": 3,
+        "dma": 2,
+        "docs-review": 1,
+        "flash": 2,
+        "freertos": 2,
+        "git": 2,
+        "glossary": 1,
+        "gpio": 3,
+        "i2c": 2,
+        "interfaces": 3,
+        "interrupts": 3,
+        "job-prep": 2,
+        "learning-path": 1,
+        "mcu-peripherals": 3,
+        "mcu-selection": 2,
+        "measurement": 1,
+        "memory-layout": 2,
+        "pointers": 3,
+        "project-ladder": 2,
+        "requirements": 1,
+        "resource-map": 1,
+        "role-map": 1,
+        "rs485": 1,
+        "rtos-basics": 2,
         "rtos-pitfalls": 1,
         "rtos-selection": 1,
-        "can": 1,
-        "rs485": 1,
+        "rtos-sync": 2,
+        "spi": 2,
         "tcpip": 1,
-        "wireless": 1,
-        "measurement": 1,
-        "requirements": 1,
-        "docs-review": 1,
-        "resource-map": 1,
-        "interfaces": 3,
-        "mcu-peripherals": 3
+        "testing": 2,
+        "timers": 3,
+        "uart": 3,
+        "wireless": 1
       },
       "nodes": [
         "c-lang",
@@ -169,10 +169,6 @@ window.ROADMAP_DATA = {
           "to": "interrupts"
         },
         {
-          "from": "pointers",
-          "to": "rtos-basics"
-        },
-        {
           "from": "debugger",
           "to": "debugging"
         },
@@ -187,6 +183,26 @@ window.ROADMAP_DATA = {
         {
           "from": "testing",
           "to": "project-ladder"
+        },
+        {
+          "from": "mcu-peripherals",
+          "to": "rtos-basics"
+        },
+        {
+          "from": "interrupts",
+          "to": "rtos-basics"
+        },
+        {
+          "from": "interfaces",
+          "to": "rtos-basics"
+        },
+        {
+          "from": "memory-layout",
+          "to": "rtos-basics"
+        },
+        {
+          "from": "git",
+          "to": "project-ladder"
         }
       ],
       "positions": {},
@@ -197,59 +213,59 @@ window.ROADMAP_DATA = {
       "label": "MCU 驱动 / BSP 工程师",
       "summary": "比应用软件更靠近硬件：读数据手册、操作寄存器、适配芯片与外设，用波形和寄存器定位问题。",
       "weights": {
-        "c-lang": 3,
-        "pointers": 3,
-        "memory-layout": 3,
-        "datasheet": 3,
-        "cortex-m": 3,
-        "gpio": 3,
-        "interrupts": 3,
-        "uart": 3,
-        "i2c": 3,
-        "spi": 3,
-        "measurement": 3,
-        "debugger": 3,
-        "debugging": 3,
-        "mcu-selection": 2,
-        "computer-org": 2,
-        "build-system": 2,
-        "git": 2,
-        "dma": 2,
-        "timers": 2,
         "adc": 2,
-        "flash": 2,
         "bootloader": 2,
+        "build-system": 2,
+        "c-lang": 3,
+        "can": 1,
+        "circuit-basics": 2,
         "code-architecture": 2,
         "code-quality": 2,
-        "testing": 2,
-        "circuit-basics": 2,
-        "schematic-pcb": 2,
-        "project-ladder": 2,
-        "job-prep": 2,
-        "role-map": 1,
-        "learning-path": 1,
-        "glossary": 1,
+        "computer-org": 2,
+        "cortex-m": 3,
         "data-structures": 1,
-        "can": 1,
-        "rs485": 1,
-        "tcpip": 1,
-        "wireless": 1,
-        "rtos-basics": 1,
-        "freertos": 1,
-        "rtos-sync": 1,
-        "rtos-pitfalls": 1,
-        "security": 1,
-        "protocol-stack": 1,
-        "power-design": 1,
-        "emc": 1,
-        "simulation": 1,
-        "host-tool": 1,
-        "requirements": 1,
+        "datasheet": 3,
+        "debugger": 3,
+        "debugging": 3,
+        "dma": 2,
         "docs-review": 1,
+        "emc": 1,
+        "flash": 2,
+        "freertos": 1,
         "functional-safety": 1,
-        "resource-map": 1,
+        "git": 2,
+        "glossary": 1,
+        "gpio": 3,
+        "host-tool": 1,
+        "i2c": 3,
         "interfaces": 3,
-        "mcu-peripherals": 3
+        "interrupts": 3,
+        "job-prep": 2,
+        "learning-path": 1,
+        "mcu-peripherals": 3,
+        "mcu-selection": 2,
+        "measurement": 3,
+        "memory-layout": 3,
+        "pointers": 3,
+        "power-design": 1,
+        "project-ladder": 2,
+        "protocol-stack": 1,
+        "requirements": 1,
+        "resource-map": 1,
+        "role-map": 1,
+        "rs485": 1,
+        "rtos-basics": 1,
+        "rtos-pitfalls": 1,
+        "rtos-sync": 1,
+        "schematic-pcb": 2,
+        "security": 1,
+        "simulation": 1,
+        "spi": 3,
+        "tcpip": 1,
+        "testing": 2,
+        "timers": 2,
+        "uart": 3,
+        "wireless": 1
       },
       "nodes": [
         "c-lang",
@@ -332,6 +348,10 @@ window.ROADMAP_DATA = {
         {
           "from": "testing",
           "to": "project-ladder"
+        },
+        {
+          "from": "git",
+          "to": "project-ladder"
         }
       ],
       "positions": {},
@@ -342,66 +362,67 @@ window.ROADMAP_DATA = {
       "label": "电机控制工程师",
       "summary": "软硬通吃：从电机原理、功率驱动、位置/电流检测到 PID、FOC 与闭环调试。",
       "weights": {
-        "c-lang": 3,
-        "motor-basics": 3,
-        "motor-driver": 3,
-        "motor-control": 2,
-        "position-sensing": 3,
-        "timers": 3,
         "adc": 3,
-        "pid": 3,
-        "debugging": 3,
-        "measurement": 3,
-        "pointers": 2,
-        "interrupts": 2,
-        "dma": 2,
-        "circuit-basics": 2,
-        "datasheet": 2,
-        "power-design": 2,
-        "schematic-pcb": 2,
-        "algorithms-overview": 2,
-        "filtering": 2,
-        "motion": 2,
         "advanced-algorithms": 2,
-        "modular-actuator": 2,
-        "rtos-basics": 2,
-        "freertos": 2,
-        "code-architecture": 2,
-        "testing": 2,
-        "debugger": 2,
-        "simulation": 2,
-        "project-ladder": 2,
-        "job-prep": 2,
-        "role-map": 1,
-        "learning-path": 1,
-        "glossary": 1,
-        "memory-layout": 1,
-        "data-structures": 1,
-        "computer-org": 1,
-        "git": 1,
-        "build-system": 1,
-        "code-quality": 1,
-        "mcu-selection": 1,
-        "cortex-m": 1,
-        "gpio": 1,
-        "flash": 1,
+        "algorithms-overview": 2,
         "bootloader": 1,
-        "uart": 1,
-        "i2c": 1,
-        "spi": 1,
+        "build-system": 1,
+        "c-lang": 3,
         "can": 1,
-        "rs485": 1,
-        "protocol-stack": 1,
-        "rtos-sync": 1,
-        "rtos-pitfalls": 1,
-        "emc": 1,
-        "production": 1,
-        "requirements": 1,
+        "circuit-basics": 2,
+        "code-architecture": 2,
+        "code-quality": 1,
+        "computer-org": 1,
+        "cortex-m": 1,
+        "data-structures": 1,
+        "datasheet": 2,
+        "debugger": 2,
+        "debugging": 3,
+        "dma": 2,
         "docs-review": 1,
+        "emc": 1,
+        "filtering": 2,
+        "flash": 1,
+        "freertos": 2,
         "functional-safety": 1,
+        "git": 1,
+        "glossary": 1,
+        "gpio": 1,
         "host-tool": 1,
+        "i2c": 1,
+        "interfaces": 2,
+        "interrupts": 2,
+        "job-prep": 2,
+        "learning-path": 1,
+        "mcu-peripherals": 3,
+        "mcu-selection": 1,
+        "measurement": 3,
+        "memory-layout": 1,
+        "modular-actuator": 2,
+        "motion": 2,
+        "motor-basics": 3,
+        "motor-control": 2,
+        "motor-driver": 3,
+        "pid": 3,
+        "pointers": 2,
+        "position-sensing": 3,
+        "power-design": 2,
+        "production": 1,
+        "project-ladder": 2,
+        "protocol-stack": 1,
+        "requirements": 1,
         "resource-map": 1,
-        "mcu-peripherals": 3
+        "role-map": 1,
+        "rs485": 1,
+        "rtos-basics": 2,
+        "rtos-pitfalls": 1,
+        "rtos-sync": 1,
+        "schematic-pcb": 2,
+        "simulation": 2,
+        "spi": 1,
+        "testing": 2,
+        "timers": 3,
+        "uart": 1
       },
       "nodes": [
         "c-lang",
@@ -422,7 +443,8 @@ window.ROADMAP_DATA = {
         "testing",
         "simulation",
         "project-ladder",
-        "job-prep"
+        "job-prep",
+        "interfaces"
       ],
       "links": [
         {
@@ -484,6 +506,42 @@ window.ROADMAP_DATA = {
         {
           "from": "testing",
           "to": "project-ladder"
+        },
+        {
+          "from": "circuit-basics",
+          "to": "simulation"
+        },
+        {
+          "from": "interfaces",
+          "to": "motor-control"
+        },
+        {
+          "from": "position-sensing",
+          "to": "motor-control"
+        },
+        {
+          "from": "motor-driver",
+          "to": "motor-control"
+        },
+        {
+          "from": "filtering",
+          "to": "motor-control"
+        },
+        {
+          "from": "motion",
+          "to": "motor-control"
+        },
+        {
+          "from": "c-lang",
+          "to": "mcu-peripherals"
+        },
+        {
+          "from": "c-lang",
+          "to": "interfaces"
+        },
+        {
+          "from": "c-lang",
+          "to": "algorithms-overview"
         }
       ],
       "positions": {},
@@ -494,64 +552,64 @@ window.ROADMAP_DATA = {
       "label": "通信与物联网工程师",
       "summary": "让设备通过有线/无线连上云：串口与总线、TCP/IP、MQTT、低功耗、安全与 OTA。",
       "weights": {
-        "c-lang": 3,
-        "uart": 3,
-        "tcpip": 3,
-        "wireless": 3,
-        "mqtt": 3,
-        "debugging": 3,
-        "pointers": 2,
-        "gpio": 2,
-        "interrupts": 2,
-        "dma": 2,
-        "i2c": 2,
-        "spi": 2,
-        "can": 2,
-        "rs485": 2,
-        "security": 2,
-        "protocol-stack": 2,
-        "data-processing": 2,
-        "host-tool": 2,
-        "rtos-basics": 2,
-        "freertos": 2,
-        "code-architecture": 2,
-        "testing": 2,
-        "flash": 2,
+        "adc": 1,
         "bootloader": 2,
         "build-system": 2,
-        "git": 2,
-        "project-ladder": 2,
-        "job-prep": 2,
-        "role-map": 1,
-        "learning-path": 1,
-        "glossary": 1,
-        "memory-layout": 1,
-        "data-structures": 1,
-        "computer-org": 1,
+        "c-lang": 3,
+        "can": 2,
+        "circuit-basics": 1,
+        "code-architecture": 2,
         "code-quality": 1,
-        "mcu-selection": 1,
+        "computer-org": 1,
         "cortex-m": 1,
-        "timers": 1,
-        "adc": 1,
-        "rtos-sync": 1,
+        "data-processing": 2,
+        "data-structures": 1,
+        "datasheet": 1,
+        "debugger": 1,
+        "debugging": 3,
+        "dma": 2,
+        "docs-review": 1,
+        "emc": 1,
+        "flash": 2,
+        "freertos": 2,
+        "functional-safety": 1,
+        "git": 2,
+        "glossary": 1,
+        "gpio": 2,
+        "host-tool": 2,
+        "i2c": 2,
+        "interfaces": 3,
+        "interrupts": 2,
+        "job-prep": 2,
+        "learning-path": 1,
+        "linux-app": 1,
+        "linux-env": 1,
+        "mcu-peripherals": 2,
+        "mcu-selection": 1,
+        "measurement": 1,
+        "memory-layout": 1,
+        "mqtt": 3,
+        "pointers": 2,
+        "power-design": 1,
+        "project-ladder": 2,
+        "protocol-stack": 2,
+        "requirements": 1,
+        "resource-map": 1,
+        "role-map": 1,
+        "rs485": 2,
+        "rtos-basics": 2,
         "rtos-pitfalls": 1,
         "rtos-selection": 1,
-        "power-design": 1,
-        "circuit-basics": 1,
+        "rtos-sync": 1,
         "schematic-pcb": 1,
-        "emc": 1,
-        "measurement": 1,
-        "debugger": 1,
-        "datasheet": 1,
+        "security": 2,
         "simulation": 1,
-        "requirements": 1,
-        "docs-review": 1,
-        "functional-safety": 1,
-        "resource-map": 1,
-        "linux-env": 1,
-        "linux-app": 1,
-        "interfaces": 3,
-        "mcu-peripherals": 2
+        "spi": 2,
+        "tcpip": 3,
+        "testing": 2,
+        "timers": 1,
+        "uart": 3,
+        "wireless": 3
       },
       "nodes": [
         "c-lang",
@@ -564,7 +622,6 @@ window.ROADMAP_DATA = {
         "mqtt",
         "protocol-stack",
         "security",
-        "rtos-basics",
         "data-processing",
         "debugging",
         "testing",
@@ -572,7 +629,8 @@ window.ROADMAP_DATA = {
         "build-system",
         "code-architecture",
         "project-ladder",
-        "job-prep"
+        "job-prep",
+        "rtos-basics"
       ],
       "links": [
         {
@@ -589,10 +647,6 @@ window.ROADMAP_DATA = {
         },
         {
           "from": "c-lang",
-          "to": "rtos-basics"
-        },
-        {
-          "from": "c-lang",
           "to": "mcu-peripherals"
         },
         {
@@ -602,10 +656,6 @@ window.ROADMAP_DATA = {
         {
           "from": "tcpip",
           "to": "mqtt"
-        },
-        {
-          "from": "interrupts",
-          "to": "rtos-basics"
         },
         {
           "from": "data-processing",
@@ -622,6 +672,42 @@ window.ROADMAP_DATA = {
         {
           "from": "testing",
           "to": "project-ladder"
+        },
+        {
+          "from": "mcu-peripherals",
+          "to": "interfaces"
+        },
+        {
+          "from": "wireless",
+          "to": "tcpip"
+        },
+        {
+          "from": "c-lang",
+          "to": "interrupts"
+        },
+        {
+          "from": "git",
+          "to": "project-ladder"
+        },
+        {
+          "from": "mcu-peripherals",
+          "to": "wireless"
+        },
+        {
+          "from": "data-processing",
+          "to": "tcpip"
+        },
+        {
+          "from": "security",
+          "to": "project-ladder"
+        },
+        {
+          "from": "interrupts",
+          "to": "rtos-basics"
+        },
+        {
+          "from": "rtos-basics",
+          "to": "project-ladder"
         }
       ],
       "positions": {},
@@ -632,52 +718,52 @@ window.ROADMAP_DATA = {
       "label": "嵌入式 Linux 应用工程师",
       "summary": "在 Linux 单板或主控上写应用：系统编程、进程线程、Socket、交叉编译与服务部署。",
       "weights": {
-        "c-lang": 3,
-        "pointers": 3,
-        "linux-env": 3,
-        "linux-app": 3,
-        "git": 3,
+        "bootloader": 1,
         "build-system": 3,
-        "tcpip": 3,
-        "debugging": 3,
-        "memory-layout": 2,
-        "data-structures": 2,
-        "computer-org": 2,
+        "c-lang": 3,
         "code-architecture": 2,
         "code-quality": 2,
-        "testing": 2,
+        "computer-org": 2,
+        "data-structures": 2,
+        "datasheet": 1,
+        "debugger": 1,
+        "debugging": 3,
+        "docs-review": 1,
+        "flash": 1,
+        "functional-safety": 1,
+        "git": 3,
+        "glossary": 1,
+        "gpio": 1,
+        "host-tool": 2,
+        "i2c": 2,
+        "job-prep": 2,
+        "learning-path": 1,
+        "linux-app": 3,
         "linux-driver": 2,
+        "linux-env": 3,
+        "linux-media": 1,
         "linux-port": 2,
         "linux-realtime": 2,
-        "protocol-stack": 2,
+        "measurement": 1,
+        "memory-layout": 2,
         "mqtt": 2,
-        "wireless": 2,
-        "security": 2,
-        "host-tool": 2,
-        "uart": 2,
-        "i2c": 2,
-        "spi": 2,
+        "pointers": 3,
         "project-ladder": 2,
-        "job-prep": 2,
+        "protocol-stack": 2,
+        "requirements": 1,
+        "resource-map": 1,
         "role-map": 1,
-        "learning-path": 1,
-        "glossary": 1,
-        "datasheet": 1,
-        "gpio": 1,
-        "flash": 1,
-        "bootloader": 1,
         "rtos-basics": 1,
-        "rtos-sync": 1,
         "rtos-pitfalls": 1,
         "rtos-selection": 1,
-        "linux-media": 1,
-        "measurement": 1,
-        "debugger": 1,
+        "rtos-sync": 1,
+        "security": 2,
         "simulation": 1,
-        "requirements": 1,
-        "docs-review": 1,
-        "functional-safety": 1,
-        "resource-map": 1
+        "spi": 2,
+        "tcpip": 3,
+        "testing": 2,
+        "uart": 2,
+        "wireless": 2
       },
       "nodes": [
         "c-lang",
@@ -751,6 +837,18 @@ window.ROADMAP_DATA = {
         {
           "from": "testing",
           "to": "project-ladder"
+        },
+        {
+          "from": "git",
+          "to": "project-ladder"
+        },
+        {
+          "from": "security",
+          "to": "project-ladder"
+        },
+        {
+          "from": "c-lang",
+          "to": "computer-org"
         }
       ],
       "positions": {},
@@ -761,59 +859,60 @@ window.ROADMAP_DATA = {
       "label": "嵌入式 Linux 驱动 / 内核工程师",
       "summary": "写内核模块、适配设备树与硬件总线，理解启动链、移植构建和内核调试。",
       "weights": {
-        "c-lang": 3,
-        "pointers": 3,
-        "memory-layout": 3,
-        "build-system": 3,
-        "linux-env": 3,
-        "linux-app": 2,
-        "linux-driver": 3,
-        "linux-port": 2,
-        "linux-kernel-context": 3,
-        "interrupts": 1,
-        "uart": 2,
-        "i2c": 2,
-        "spi": 2,
-        "debugging": 3,
-        "computer-org": 2,
-        "data-structures": 2,
-        "git": 2,
-        "gpio": 2,
-        "dma": 2,
-        "timers": 2,
         "adc": 2,
-        "flash": 2,
         "bootloader": 2,
-        "datasheet": 2,
+        "build-system": 3,
+        "c-lang": 3,
+        "can": 1,
+        "circuit-basics": 1,
         "code-architecture": 2,
         "code-quality": 2,
-        "testing": 2,
-        "measurement": 2,
+        "computer-org": 2,
+        "data-structures": 2,
+        "datasheet": 2,
         "debugger": 2,
-        "linux-realtime": 2,
-        "linux-media": 2,
-        "host-tool": 2,
-        "project-ladder": 2,
-        "job-prep": 2,
-        "role-map": 1,
-        "learning-path": 1,
+        "debugging": 3,
+        "dma": 2,
+        "docs-review": 1,
+        "flash": 2,
+        "functional-safety": 1,
+        "git": 2,
         "glossary": 1,
-        "can": 1,
-        "rs485": 1,
-        "tcpip": 1,
-        "wireless": 1,
-        "security": 1,
+        "gpio": 2,
+        "host-tool": 2,
+        "i2c": 2,
+        "interfaces": 2,
+        "interrupts": 1,
+        "job-prep": 2,
+        "learning-path": 1,
+        "linux-app": 2,
+        "linux-driver": 3,
+        "linux-env": 3,
+        "linux-kernel-context": 3,
+        "linux-media": 2,
+        "linux-port": 2,
+        "linux-realtime": 2,
+        "mcu-peripherals": 2,
+        "measurement": 2,
+        "memory-layout": 3,
+        "pointers": 3,
+        "project-ladder": 2,
         "protocol-stack": 1,
+        "requirements": 1,
+        "resource-map": 1,
+        "role-map": 1,
+        "rs485": 1,
         "rtos-basics": 1,
         "rtos-pitfalls": 1,
-        "circuit-basics": 1,
         "schematic-pcb": 1,
+        "security": 1,
         "simulation": 1,
-        "functional-safety": 1,
-        "requirements": 1,
-        "docs-review": 1,
-        "resource-map": 1,
-        "interfaces": 2
+        "spi": 2,
+        "tcpip": 1,
+        "testing": 2,
+        "timers": 2,
+        "uart": 2,
+        "wireless": 1
       },
       "nodes": [
         "c-lang",
@@ -823,7 +922,6 @@ window.ROADMAP_DATA = {
         "build-system",
         "linux-env",
         "linux-app",
-        "gpio",
         "linux-kernel-context",
         "interfaces",
         "linux-driver",
@@ -835,7 +933,9 @@ window.ROADMAP_DATA = {
         "debugger",
         "testing",
         "project-ladder",
-        "job-prep"
+        "job-prep",
+        "mcu-peripherals",
+        "bootloader"
       ],
       "links": [
         {
@@ -879,18 +979,6 @@ window.ROADMAP_DATA = {
           "to": "linux-realtime"
         },
         {
-          "from": "datasheet",
-          "to": "gpio"
-        },
-        {
-          "from": "gpio",
-          "to": "linux-driver"
-        },
-        {
-          "from": "interfaces",
-          "to": "linux-driver"
-        },
-        {
           "from": "debugger",
           "to": "debugging"
         },
@@ -905,6 +993,42 @@ window.ROADMAP_DATA = {
         {
           "from": "testing",
           "to": "project-ladder"
+        },
+        {
+          "from": "datasheet",
+          "to": "mcu-peripherals"
+        },
+        {
+          "from": "git",
+          "to": "project-ladder"
+        },
+        {
+          "from": "c-lang",
+          "to": "mcu-peripherals"
+        },
+        {
+          "from": "c-lang",
+          "to": "computer-org"
+        },
+        {
+          "from": "c-lang",
+          "to": "interfaces"
+        },
+        {
+          "from": "interfaces",
+          "to": "linux-env"
+        },
+        {
+          "from": "build-system",
+          "to": "linux-env"
+        },
+        {
+          "from": "linux-env",
+          "to": "bootloader"
+        },
+        {
+          "from": "bootloader",
+          "to": "linux-driver"
         }
       ],
       "positions": {},
@@ -915,59 +1039,59 @@ window.ROADMAP_DATA = {
       "label": "FPGA / 数字逻辑工程师",
       "summary": "用 Verilog 描述并行硬件逻辑：仿真、时序约束、跨时钟域、接口 IP 与软硬协同。",
       "weights": {
-        "verilog": 3,
-        "timing": 3,
-        "fpga-ip": 2,
-        "fpga-simulation": 3,
-        "simulation": 1,
-        "debugging": 3,
-        "measurement": 3,
-        "circuit-basics": 2,
+        "build-system": 2,
         "c-lang": 2,
+        "can": 1,
+        "circuit-basics": 2,
         "computer-org": 2,
+        "data-structures": 1,
         "datasheet": 2,
         "debugger": 2,
-        "uart": 2,
-        "i2c": 2,
-        "spi": 2,
-        "linux-driver": 2,
-        "testing": 2,
-        "git": 2,
-        "build-system": 2,
-        "project-ladder": 2,
-        "job-prep": 2,
-        "role-map": 1,
-        "learning-path": 1,
-        "glossary": 1,
-        "pointers": 1,
-        "memory-layout": 1,
-        "data-structures": 1,
-        "gpio": 1,
-        "interrupts": 1,
+        "debugging": 3,
         "dma": 1,
-        "timers": 1,
-        "can": 1,
-        "rs485": 1,
-        "tcpip": 1,
-        "wireless": 1,
-        "security": 1,
-        "protocol-stack": 1,
-        "rtos-basics": 1,
-        "linux-env": 1,
-        "linux-app": 1,
-        "linux-port": 1,
-        "linux-media": 1,
-        "schematic-pcb": 1,
-        "power-design": 1,
-        "soldering": 1,
-        "production": 1,
-        "emc": 1,
-        "host-tool": 1,
-        "requirements": 1,
         "docs-review": 1,
+        "emc": 1,
+        "fpga-ip": 2,
+        "fpga-simulation": 3,
         "functional-safety": 1,
+        "git": 2,
+        "glossary": 1,
+        "gpio": 1,
+        "host-tool": 1,
+        "i2c": 2,
+        "interfaces": 2,
+        "interrupts": 1,
+        "job-prep": 2,
+        "learning-path": 1,
+        "linux-app": 1,
+        "linux-driver": 2,
+        "linux-env": 1,
+        "linux-media": 1,
+        "linux-port": 1,
+        "measurement": 3,
+        "memory-layout": 1,
+        "pointers": 1,
+        "power-design": 1,
+        "production": 1,
+        "project-ladder": 2,
+        "protocol-stack": 1,
+        "requirements": 1,
         "resource-map": 1,
-        "interfaces": 2
+        "role-map": 1,
+        "rs485": 1,
+        "rtos-basics": 1,
+        "schematic-pcb": 1,
+        "security": 1,
+        "simulation": 1,
+        "soldering": 1,
+        "spi": 2,
+        "tcpip": 1,
+        "testing": 2,
+        "timers": 1,
+        "timing": 3,
+        "uart": 2,
+        "verilog": 3,
+        "wireless": 1
       },
       "nodes": [
         "c-lang",
@@ -1025,6 +1149,14 @@ window.ROADMAP_DATA = {
         {
           "from": "testing",
           "to": "project-ladder"
+        },
+        {
+          "from": "git",
+          "to": "project-ladder"
+        },
+        {
+          "from": "c-lang",
+          "to": "interfaces"
         }
       ],
       "positions": {},
@@ -1035,70 +1167,70 @@ window.ROADMAP_DATA = {
       "label": "汽车电子工程师",
       "summary": "车载 ECU 软件与测试：CAN/CAN FD、UDS、AUTOSAR、功能安全与规范化工程流程。",
       "weights": {
+        "adc": 2,
+        "bootloader": 2,
+        "build-system": 2,
         "c-lang": 3,
         "can": 3,
-        "protocol-stack": 3,
-        "functional-safety": 3,
-        "debugging": 3,
-        "testing": 3,
-        "pointers": 2,
-        "memory-layout": 2,
-        "data-structures": 2,
-        "computer-org": 2,
-        "git": 2,
-        "build-system": 2,
         "code-architecture": 2,
         "code-quality": 2,
-        "mcu-selection": 2,
+        "computer-org": 2,
         "cortex-m": 2,
-        "gpio": 2,
-        "interrupts": 2,
-        "dma": 2,
-        "timers": 2,
-        "adc": 2,
-        "flash": 2,
-        "bootloader": 2,
-        "uart": 2,
-        "i2c": 2,
-        "spi": 2,
-        "security": 2,
-        "rtos-basics": 2,
-        "freertos": 2,
-        "rtos-sync": 2,
-        "rtos-pitfalls": 2,
-        "measurement": 2,
-        "debugger": 2,
-        "simulation": 2,
+        "data-structures": 2,
         "datasheet": 2,
-        "requirements": 2,
+        "debugger": 2,
+        "debugging": 3,
+        "dma": 2,
         "docs-review": 2,
-        "project-ladder": 2,
-        "job-prep": 2,
-        "role-map": 1,
-        "learning-path": 1,
-        "glossary": 1,
-        "rtos-selection": 1,
-        "rs485": 1,
-        "tcpip": 1,
-        "wireless": 1,
-        "mqtt": 1,
-        "motor-basics": 1,
-        "motor-driver": 1,
-        "motor-control": 1,
-        "position-sensing": 1,
-        "power-design": 1,
         "emc": 1,
-        "soldering": 1,
-        "production": 1,
+        "flash": 2,
+        "freertos": 2,
+        "functional-safety": 3,
+        "git": 2,
+        "glossary": 1,
+        "gpio": 2,
         "host-tool": 1,
-        "linux-env": 1,
+        "i2c": 2,
+        "interfaces": 3,
+        "interrupts": 2,
+        "job-prep": 2,
+        "learning-path": 1,
         "linux-app": 1,
         "linux-driver": 1,
+        "linux-env": 1,
         "linux-port": 1,
         "linux-realtime": 1,
+        "mcu-peripherals": 2,
+        "mcu-selection": 2,
+        "measurement": 2,
+        "memory-layout": 2,
+        "motor-basics": 1,
+        "motor-control": 1,
+        "motor-driver": 1,
+        "mqtt": 1,
+        "pointers": 2,
+        "position-sensing": 1,
+        "power-design": 1,
+        "production": 1,
+        "project-ladder": 2,
+        "protocol-stack": 3,
+        "requirements": 2,
         "resource-map": 1,
-        "interfaces": 3,
-        "mcu-peripherals": 2
+        "role-map": 1,
+        "rs485": 1,
+        "rtos-basics": 2,
+        "rtos-pitfalls": 2,
+        "rtos-selection": 1,
+        "rtos-sync": 2,
+        "security": 2,
+        "simulation": 2,
+        "soldering": 1,
+        "spi": 2,
+        "tcpip": 1,
+        "testing": 3,
+        "timers": 2,
+        "uart": 2,
+        "wireless": 1
       },
       "nodes": [
         "c-lang",
@@ -1117,7 +1249,6 @@ window.ROADMAP_DATA = {
         "testing",
         "functional-safety",
         "requirements",
-        "datasheet",
         "build-system",
         "code-architecture",
         "project-ladder",
@@ -1141,32 +1272,8 @@ window.ROADMAP_DATA = {
           "to": "cortex-m"
         },
         {
-          "from": "cortex-m",
-          "to": "interrupts"
-        },
-        {
-          "from": "mcu-selection",
-          "to": "datasheet"
-        },
-        {
-          "from": "datasheet",
-          "to": "mcu-peripherals"
-        },
-        {
-          "from": "datasheet",
-          "to": "interfaces"
-        },
-        {
           "from": "interfaces",
           "to": "protocol-stack"
-        },
-        {
-          "from": "cortex-m",
-          "to": "rtos-basics"
-        },
-        {
-          "from": "datasheet",
-          "to": "bootloader"
         },
         {
           "from": "requirements",
@@ -1183,6 +1290,50 @@ window.ROADMAP_DATA = {
         {
           "from": "debugging",
           "to": "project-ladder"
+        },
+        {
+          "from": "computer-org",
+          "to": "build-system"
+        },
+        {
+          "from": "security",
+          "to": "project-ladder"
+        },
+        {
+          "from": "functional-safety",
+          "to": "project-ladder"
+        },
+        {
+          "from": "cortex-m",
+          "to": "mcu-selection"
+        },
+        {
+          "from": "interrupts",
+          "to": "rtos-basics"
+        },
+        {
+          "from": "mcu-peripherals",
+          "to": "rtos-basics"
+        },
+        {
+          "from": "pointers",
+          "to": "rtos-basics"
+        },
+        {
+          "from": "mcu-selection",
+          "to": "mcu-peripherals"
+        },
+        {
+          "from": "mcu-selection",
+          "to": "interrupts"
+        },
+        {
+          "from": "mcu-selection",
+          "to": "interfaces"
+        },
+        {
+          "from": "mcu-selection",
+          "to": "bootloader"
         }
       ],
       "positions": {},
@@ -1193,73 +1344,72 @@ window.ROADMAP_DATA = {
       "label": "嵌入式硬件工程师",
       "summary": "画原理图和 PCB、选型、焊接、上电调试与量产交付，同时能和软件工程师对话。",
       "weights": {
-        "circuit-basics": 3,
-        "datasheet": 3,
-        "schematic-pcb": 3,
-        "power-design": 3,
-        "measurement": 3,
-        "soldering": 3,
-        "emc": 2,
-        "production": 2,
-        "simulation": 2,
-        "requirements": 2,
-        "docs-review": 2,
-        "debugging": 2,
-        "debugger": 2,
-        "gpio": 2,
         "adc": 2,
-        "uart": 2,
-        "i2c": 2,
-        "spi": 2,
-        "can": 2,
-        "rs485": 2,
-        "c-lang": 2,
-        "project-ladder": 2,
-        "job-prep": 2,
-        "role-map": 1,
-        "learning-path": 1,
-        "glossary": 1,
-        "pointers": 1,
-        "memory-layout": 1,
-        "computer-org": 1,
-        "git": 1,
+        "bootloader": 1,
         "build-system": 1,
+        "c-lang": 2,
+        "can": 2,
+        "circuit-basics": 3,
         "code-architecture": 1,
         "code-quality": 1,
-        "testing": 1,
-        "mcu-selection": 1,
+        "computer-org": 1,
         "cortex-m": 1,
-        "interrupts": 1,
+        "datasheet": 3,
+        "debugger": 2,
+        "debugging": 2,
         "dma": 1,
-        "timers": 1,
+        "docs-review": 2,
+        "emc": 2,
         "flash": 1,
-        "bootloader": 1,
-        "tcpip": 1,
-        "wireless": 1,
-        "mqtt": 1,
-        "security": 1,
-        "protocol-stack": 1,
-        "rtos-basics": 1,
-        "rtos-sync": 1,
-        "rtos-pitfalls": 1,
-        "motor-basics": 1,
-        "motor-driver": 1,
-        "motor-control": 1,
-        "position-sensing": 1,
-        "linux-driver": 1,
         "fpga-ip": 1,
-        "verilog": 1,
-        "timing": 1,
         "functional-safety": 1,
+        "git": 1,
+        "glossary": 1,
+        "gpio": 2,
         "host-tool": 1,
-        "resource-map": 1,
+        "i2c": 2,
         "interfaces": 2,
-        "mcu-peripherals": 2
+        "interrupts": 1,
+        "job-prep": 2,
+        "learning-path": 1,
+        "linux-driver": 1,
+        "mcu-peripherals": 2,
+        "mcu-selection": 1,
+        "measurement": 3,
+        "memory-layout": 1,
+        "motor-basics": 1,
+        "motor-control": 1,
+        "motor-driver": 1,
+        "mqtt": 1,
+        "pointers": 1,
+        "position-sensing": 1,
+        "power-design": 3,
+        "production": 2,
+        "project-ladder": 2,
+        "protocol-stack": 1,
+        "requirements": 2,
+        "resource-map": 1,
+        "role-map": 1,
+        "rs485": 2,
+        "rtos-basics": 1,
+        "rtos-pitfalls": 1,
+        "rtos-sync": 1,
+        "schematic-pcb": 3,
+        "security": 1,
+        "simulation": 2,
+        "soldering": 3,
+        "spi": 2,
+        "tcpip": 1,
+        "testing": 1,
+        "timers": 1,
+        "timing": 1,
+        "uart": 2,
+        "verilog": 1,
+        "wireless": 1
       },
       "nodes": [
         "circuit-basics",
         "datasheet",
-        "c-lang",
         "measurement",
         "schematic-pcb",
         "soldering",
@@ -1331,6 +1481,14 @@ window.ROADMAP_DATA = {
         {
           "from": "datasheet",
           "to": "interfaces"
+        },
+        {
+          "from": "soldering",
+          "to": "project-ladder"
+        },
+        {
+          "from": "production",
+          "to": "soldering"
         }
       ],
       "positions": {},
@@ -1341,41 +1499,41 @@ window.ROADMAP_DATA = {
       "label": "电源工程师",
       "summary": "设计 LDO / Buck / Boost 等供电方案：拓扑、器件、效率、纹波、热与环路稳定性。",
       "weights": {
+        "adc": 2,
+        "c-lang": 1,
+        "can": 1,
         "circuit-basics": 3,
         "datasheet": 3,
-        "power-design": 3,
-        "schematic-pcb": 3,
-        "measurement": 3,
-        "emc": 3,
-        "soldering": 2,
-        "simulation": 2,
-        "production": 2,
-        "functional-safety": 2,
-        "requirements": 2,
-        "docs-review": 2,
-        "debugging": 2,
         "debugger": 2,
-        "adc": 2,
-        "host-tool": 2,
-        "project-ladder": 2,
-        "job-prep": 2,
-        "role-map": 1,
-        "learning-path": 1,
+        "debugging": 2,
+        "docs-review": 2,
+        "emc": 3,
+        "functional-safety": 2,
         "glossary": 1,
-        "c-lang": 1,
         "gpio": 1,
-        "timers": 1,
-        "uart": 1,
+        "host-tool": 2,
         "i2c": 1,
-        "spi": 1,
-        "can": 1,
+        "job-prep": 2,
+        "learning-path": 1,
+        "measurement": 3,
         "motor-basics": 1,
-        "motor-driver": 1,
         "motor-control": 1,
+        "motor-driver": 1,
         "position-sensing": 1,
+        "power-design": 3,
+        "production": 2,
+        "project-ladder": 2,
+        "requirements": 2,
+        "resource-map": 1,
+        "role-map": 1,
+        "schematic-pcb": 3,
         "security": 1,
+        "simulation": 2,
+        "soldering": 2,
+        "spi": 1,
         "testing": 1,
-        "resource-map": 1
+        "timers": 1,
+        "uart": 1
       },
       "nodes": [
         "circuit-basics",
@@ -1442,6 +1600,22 @@ window.ROADMAP_DATA = {
         {
           "from": "docs-review",
           "to": "production"
+        },
+        {
+          "from": "soldering",
+          "to": "project-ladder"
+        },
+        {
+          "from": "requirements",
+          "to": "functional-safety"
+        },
+        {
+          "from": "production",
+          "to": "soldering"
+        },
+        {
+          "from": "functional-safety",
+          "to": "project-ladder"
         }
       ],
       "positions": {},
@@ -1452,71 +1626,71 @@ window.ROADMAP_DATA = {
       "label": "硬件测试 / 验证工程师",
       "summary": "用仪器和测试方案验证硬件指标：信号、纹波、EMC、环境与可靠性，并输出可复现报告。",
       "weights": {
-        "circuit-basics": 3,
-        "datasheet": 3,
-        "measurement": 3,
-        "simulation": 2,
-        "debugging": 3,
-        "testing": 3,
-        "schematic-pcb": 2,
-        "soldering": 2,
-        "power-design": 2,
-        "emc": 2,
-        "production": 2,
-        "functional-safety": 2,
-        "data-processing": 2,
-        "host-tool": 2,
-        "requirements": 2,
-        "docs-review": 2,
-        "project-ladder": 2,
-        "job-prep": 2,
-        "debugger": 2,
-        "uart": 2,
-        "i2c": 2,
-        "spi": 2,
-        "can": 2,
-        "rs485": 2,
-        "role-map": 1,
-        "learning-path": 1,
-        "glossary": 1,
-        "c-lang": 1,
-        "pointers": 1,
-        "memory-layout": 1,
-        "computer-org": 1,
-        "git": 1,
+        "adc": 1,
+        "bootloader": 1,
         "build-system": 1,
+        "c-lang": 1,
+        "can": 2,
+        "circuit-basics": 3,
         "code-architecture": 1,
         "code-quality": 1,
-        "mcu-selection": 1,
+        "computer-org": 1,
         "cortex-m": 1,
-        "gpio": 1,
-        "interrupts": 1,
+        "data-processing": 2,
+        "datasheet": 3,
+        "debugger": 2,
+        "debugging": 3,
         "dma": 1,
-        "timers": 1,
-        "adc": 1,
+        "docs-review": 2,
+        "emc": 2,
         "flash": 1,
-        "bootloader": 1,
-        "tcpip": 1,
-        "wireless": 1,
-        "mqtt": 1,
-        "security": 1,
-        "protocol-stack": 1,
-        "rtos-basics": 1,
-        "rtos-sync": 1,
-        "rtos-pitfalls": 1,
-        "rtos-selection": 1,
-        "motor-basics": 1,
-        "motor-driver": 1,
-        "motor-control": 1,
-        "position-sensing": 1,
-        "linux-env": 1,
+        "fpga-ip": 1,
+        "functional-safety": 2,
+        "git": 1,
+        "glossary": 1,
+        "gpio": 1,
+        "host-tool": 2,
+        "i2c": 2,
+        "interfaces": 2,
+        "interrupts": 1,
+        "job-prep": 2,
+        "learning-path": 1,
         "linux-app": 1,
         "linux-driver": 1,
-        "verilog": 1,
-        "timing": 1,
-        "fpga-ip": 1,
+        "linux-env": 1,
+        "mcu-selection": 1,
+        "measurement": 3,
+        "memory-layout": 1,
+        "motor-basics": 1,
+        "motor-control": 1,
+        "motor-driver": 1,
+        "mqtt": 1,
+        "pointers": 1,
+        "position-sensing": 1,
+        "power-design": 2,
+        "production": 2,
+        "project-ladder": 2,
+        "protocol-stack": 1,
+        "requirements": 2,
         "resource-map": 1,
-        "interfaces": 2
+        "role-map": 1,
+        "rs485": 2,
+        "rtos-basics": 1,
+        "rtos-pitfalls": 1,
+        "rtos-selection": 1,
+        "rtos-sync": 1,
+        "schematic-pcb": 2,
+        "security": 1,
+        "simulation": 2,
+        "soldering": 2,
+        "spi": 2,
+        "tcpip": 1,
+        "testing": 3,
+        "timers": 1,
+        "timing": 1,
+        "uart": 2,
+        "verilog": 1,
+        "wireless": 1
       },
       "nodes": [
         "circuit-basics",
@@ -1595,6 +1769,10 @@ window.ROADMAP_DATA = {
         {
           "from": "docs-review",
           "to": "production"
+        },
+        {
+          "from": "measurement",
+          "to": "debugging"
         }
       ],
       "positions": {},
@@ -1605,81 +1783,81 @@ window.ROADMAP_DATA = {
       "label": "机器人 / 无人机整机工程师",
       "summary": "小团队里横跨电控、算法与硬件：纵向有一项能做项目，横向能理解软硬交界并做方案取舍。",
       "weights": {
-        "c-lang": 3,
-        "pointers": 3,
-        "gpio": 3,
-        "interrupts": 3,
-        "timers": 3,
         "adc": 3,
-        "uart": 3,
-        "i2c": 3,
-        "spi": 3,
-        "motor-basics": 3,
-        "motor-driver": 3,
-        "motor-control": 1,
-        "position-sensing": 3,
-        "pid": 3,
-        "debugging": 3,
-        "requirements": 3,
-        "memory-layout": 2,
-        "data-structures": 2,
-        "computer-org": 2,
-        "git": 2,
-        "build-system": 2,
-        "code-architecture": 2,
-        "testing": 2,
-        "dma": 2,
-        "flash": 2,
-        "bootloader": 2,
-        "rtos-basics": 2,
-        "freertos": 2,
-        "rtos-sync": 2,
-        "rtos-pitfalls": 2,
+        "advanced-algorithms": 1,
         "algorithms-overview": 2,
-        "filtering": 2,
-        "motion": 2,
-        "data-processing": 2,
+        "bootloader": 2,
+        "build-system": 2,
+        "c-lang": 3,
         "can": 2,
-        "rs485": 2,
-        "tcpip": 2,
-        "wireless": 2,
-        "mqtt": 2,
-        "protocol-stack": 2,
         "circuit-basics": 2,
-        "datasheet": 2,
-        "schematic-pcb": 2,
-        "power-design": 2,
-        "soldering": 2,
-        "measurement": 2,
-        "debugger": 2,
-        "simulation": 2,
-        "host-tool": 2,
-        "docs-review": 2,
-        "functional-safety": 2,
-        "modular-actuator": 2,
-        "project-ladder": 2,
-        "job-prep": 2,
-        "role-map": 1,
-        "learning-path": 1,
-        "glossary": 1,
+        "code-architecture": 2,
         "code-quality": 1,
-        "security": 1,
+        "computer-org": 2,
+        "data-processing": 2,
+        "data-structures": 2,
+        "datasheet": 2,
+        "debugger": 2,
+        "debugging": 3,
+        "dma": 2,
+        "docs-review": 2,
         "emc": 1,
-        "production": 1,
-        "linux-env": 1,
+        "filtering": 2,
+        "flash": 2,
+        "fpga-ip": 1,
+        "freertos": 2,
+        "functional-safety": 2,
+        "git": 2,
+        "glossary": 1,
+        "gpio": 3,
+        "host-tool": 2,
+        "i2c": 3,
+        "interfaces": 3,
+        "interrupts": 3,
+        "job-prep": 2,
+        "learning-path": 1,
         "linux-app": 1,
         "linux-driver": 1,
+        "linux-env": 1,
+        "linux-media": 1,
         "linux-port": 1,
         "linux-realtime": 1,
-        "linux-media": 1,
-        "verilog": 1,
-        "timing": 1,
-        "fpga-ip": 1,
-        "rtos-selection": 1,
-        "advanced-algorithms": 1,
+        "mcu-peripherals": 3,
+        "measurement": 2,
+        "memory-layout": 2,
+        "modular-actuator": 2,
+        "motion": 2,
+        "motor-basics": 3,
+        "motor-control": 1,
+        "motor-driver": 3,
+        "mqtt": 2,
+        "pid": 3,
+        "pointers": 3,
+        "position-sensing": 3,
+        "power-design": 2,
+        "production": 1,
+        "project-ladder": 2,
+        "protocol-stack": 2,
+        "requirements": 3,
         "resource-map": 1,
-        "interfaces": 3,
-        "mcu-peripherals": 3
+        "role-map": 1,
+        "rs485": 2,
+        "rtos-basics": 2,
+        "rtos-pitfalls": 2,
+        "rtos-selection": 1,
+        "rtos-sync": 2,
+        "schematic-pcb": 2,
+        "security": 1,
+        "simulation": 2,
+        "soldering": 2,
+        "spi": 3,
+        "tcpip": 2,
+        "testing": 2,
+        "timers": 3,
+        "timing": 1,
+        "uart": 3,
+        "verilog": 1,
+        "wireless": 2
       },
       "nodes": [
         "c-lang",
@@ -1705,7 +1883,9 @@ window.ROADMAP_DATA = {
         "build-system",
         "testing",
         "project-ladder",
-        "job-prep"
+        "job-prep",
+        "linux-app",
+        "linux-realtime"
       ],
       "links": [
         {
@@ -1791,162 +1971,37 @@ window.ROADMAP_DATA = {
         {
           "from": "testing",
           "to": "project-ladder"
+        },
+        {
+          "from": "interrupts",
+          "to": "rtos-basics"
+        },
+        {
+          "from": "mcu-peripherals",
+          "to": "rtos-basics"
+        },
+        {
+          "from": "pointers",
+          "to": "rtos-basics"
+        },
+        {
+          "from": "rtos-basics",
+          "to": "project-ladder"
+        },
+        {
+          "from": "linux-app",
+          "to": "linux-realtime"
+        },
+        {
+          "from": "linux-realtime",
+          "to": "project-ladder"
         }
       ],
       "positions": {},
       "group": "system"
     }
   ],
-  "starter": {
-    "id": "zero-basis",
-    "label": "MCU 零基础入门",
-    "summary": "以 MCU 为例入门：认识岗位、学习基础编程，并按项目选择外设和调试工具；其他方向可直接选择相应岗位路线。",
-    "weights": {
-      "role-map": 3,
-      "learning-path": 3,
-      "c-lang": 3,
-      "pointers": 3,
-      "gpio": 3,
-      "interrupts": 3,
-      "timers": 3,
-      "uart": 3,
-      "debugging": 3,
-      "project-ladder": 3,
-      "memory-layout": 2,
-      "data-structures": 2,
-      "computer-org": 2,
-      "git": 2,
-      "build-system": 2,
-      "mcu-selection": 2,
-      "cortex-m": 2,
-      "adc": 2,
-      "i2c": 2,
-      "spi": 2,
-      "measurement": 2,
-      "debugger": 2,
-      "testing": 2,
-      "job-prep": 2,
-      "glossary": 1,
-      "code-quality": 1,
-      "code-architecture": 1,
-      "dma": 2,
-      "flash": 1,
-      "bootloader": 1,
-      "rtos-basics": 1,
-      "freertos": 1,
-      "rtos-selection": 1,
-      "can": 1,
-      "rs485": 1,
-      "tcpip": 1,
-      "wireless": 1,
-      "mqtt": 1,
-      "security": 1,
-      "protocol-stack": 1,
-      "algorithms-overview": 1,
-      "pid": 1,
-      "motor-basics": 1,
-      "motor-driver": 1,
-      "motor-control": 1,
-      "linux-env": 1,
-      "linux-app": 1,
-      "linux-driver": 1,
-      "verilog": 1,
-      "timing": 1,
-      "fpga-ip": 1,
-      "circuit-basics": 1,
-      "schematic-pcb": 1,
-      "power-design": 1,
-      "soldering": 1,
-      "emc": 1,
-      "simulation": 1,
-      "host-tool": 1,
-      "requirements": 1,
-      "docs-review": 1,
-      "functional-safety": 1,
-      "resource-map": 1,
-      "interfaces": 3,
-      "mcu-peripherals": 3
-    },
-    "nodes": [
-      "role-map",
-      "learning-path",
-      "c-lang",
-      "pointers",
-      "memory-layout",
-      "git",
-      "build-system",
-      "mcu-selection",
-      "cortex-m",
-      "mcu-peripherals",
-      "interrupts",
-      "interfaces",
-      "measurement",
-      "debugger",
-      "debugging",
-      "testing",
-      "project-ladder",
-      "job-prep"
-    ],
-    "links": [
-      {
-        "from": "role-map",
-        "to": "learning-path"
-      },
-      {
-        "from": "learning-path",
-        "to": "c-lang"
-      },
-      {
-        "from": "c-lang",
-        "to": "pointers"
-      },
-      {
-        "from": "pointers",
-        "to": "memory-layout"
-      },
-      {
-        "from": "c-lang",
-        "to": "build-system"
-      },
-      {
-        "from": "mcu-selection",
-        "to": "cortex-m"
-      },
-      {
-        "from": "cortex-m",
-        "to": "mcu-peripherals"
-      },
-      {
-        "from": "cortex-m",
-        "to": "interfaces"
-      },
-      {
-        "from": "cortex-m",
-        "to": "interrupts"
-      },
-      {
-        "from": "measurement",
-        "to": "debugging"
-      },
-      {
-        "from": "debugger",
-        "to": "debugging"
-      },
-      {
-        "from": "debugging",
-        "to": "project-ladder"
-      },
-      {
-        "from": "project-ladder",
-        "to": "job-prep"
-      },
-      {
-        "from": "testing",
-        "to": "project-ladder"
-      }
-    ],
-    "positions": {}
-  },
+  "starter": null,
   "canvas": {
     "width": 1840,
     "height": 1152
@@ -3757,7 +3812,8 @@ window.ROADMAP_DATA = {
       "summary": "能说清嵌入式行业有哪些岗位、每个岗位大致做什么、自己目前最想走哪个方向。",
       "positions": "全部（本篇即岗位地图本身）",
       "practice": "读完本篇后，去招聘网站搜索其中 2~3 个岗位，各看 10 份 JD，把反复出现的关键词抄下来，和本篇的技能表对照。",
-      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/00-%E5%AF%BC%E8%AF%BB/01-%E5%B5%8C%E5%85%A5%E5%BC%8F%E5%B2%97%E4%BD%8D%E5%9B%BE%E8%B0%B1.md"
+      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/00-%E5%AF%BC%E8%AF%BB/01-%E5%B5%8C%E5%85%A5%E5%BC%8F%E5%B2%97%E4%BD%8D%E5%9B%BE%E8%B0%B1.md",
+      "localUrl": "content/doc-01-4bb95530259f.html"
     },
     "docs/00-导读/02-三条路线与技能依赖.md": {
       "doc": "docs/00-导读/02-三条路线与技能依赖.md",
@@ -3767,7 +3823,8 @@ window.ROADMAP_DATA = {
       "summary": "能画出自己要走的那条路线的技能依赖链，并说清每一步的前置条件是什么。",
       "positions": "全部（本篇决定你的阅读顺序）",
       "practice": "把下面属于你那条路线的技能表抄到自己的笔记里，每学完一项就打个勾，并补上\"我做出了什么\"。",
-      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/00-%E5%AF%BC%E8%AF%BB/02-%E4%B8%89%E6%9D%A1%E8%B7%AF%E7%BA%BF%E4%B8%8E%E6%8A%80%E8%83%BD%E4%BE%9D%E8%B5%96.md"
+      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/00-%E5%AF%BC%E8%AF%BB/02-%E4%B8%89%E6%9D%A1%E8%B7%AF%E7%BA%BF%E4%B8%8E%E6%8A%80%E8%83%BD%E4%BE%9D%E8%B5%96.md",
+      "localUrl": "content/doc-02-d09bd691e06d.html"
     },
     "docs/00-导读/03-怎么用这份教程.md": {
       "doc": "docs/00-导读/03-怎么用这份教程.md",
@@ -3777,7 +3834,8 @@ window.ROADMAP_DATA = {
       "summary": "学完这一篇，你应该能做什么（可自检）",
       "positions": "全部",
       "practice": "读完本篇后，在笔记里写下\"三个月内我要做出来的那个东西是什么\"。写不出具体的东西，就先别往下读。",
-      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/00-%E5%AF%BC%E8%AF%BB/03-%E6%80%8E%E4%B9%88%E7%94%A8%E8%BF%99%E4%BB%BD%E6%95%99%E7%A8%8B.md"
+      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/00-%E5%AF%BC%E8%AF%BB/03-%E6%80%8E%E4%B9%88%E7%94%A8%E8%BF%99%E4%BB%BD%E6%95%99%E7%A8%8B.md",
+      "localUrl": "content/doc-03-93e06c4f352d.html"
     },
     "docs/13-学习路线与项目实战/01-方向路线图.md": {
       "doc": "docs/13-学习路线与项目实战/01-方向路线图.md",
@@ -3787,7 +3845,8 @@ window.ROADMAP_DATA = {
       "summary": "能说清嵌入式的主要方向各自需要什么能力、自己现在处在哪个阶段、下一步该做什么",
       "positions": "全部嵌入式岗位",
       "practice": "读完本篇后给自己做一次定位：写出\"我在第几阶段\"\"缺口是什么\"\"接下来三个月做什么\"，三个月后再回来看这份记录",
-      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/13-%E5%AD%A6%E4%B9%A0%E8%B7%AF%E7%BA%BF%E4%B8%8E%E9%A1%B9%E7%9B%AE%E5%AE%9E%E6%88%98/01-%E6%96%B9%E5%90%91%E8%B7%AF%E7%BA%BF%E5%9B%BE.md"
+      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/13-%E5%AD%A6%E4%B9%A0%E8%B7%AF%E7%BA%BF%E4%B8%8E%E9%A1%B9%E7%9B%AE%E5%AE%9E%E6%88%98/01-%E6%96%B9%E5%90%91%E8%B7%AF%E7%BA%BF%E5%9B%BE.md",
+      "localUrl": "content/doc-01-07f3cb8b14e0.html"
     },
     "docs/14-附录/01-术语表.md": {
       "doc": "docs/14-附录/01-术语表.md",
@@ -3797,7 +3856,8 @@ window.ROADMAP_DATA = {
       "summary": "读到不认识的缩写时知道去哪查，并理解这些术语在嵌入式语境下的准确含义",
       "positions": "全部",
       "practice": "无",
-      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/14-%E9%99%84%E5%BD%95/01-%E6%9C%AF%E8%AF%AD%E8%A1%A8.md"
+      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/14-%E9%99%84%E5%BD%95/01-%E6%9C%AF%E8%AF%AD%E8%A1%A8.md",
+      "localUrl": "content/doc-01-7d8e4437b737.html"
     },
     "docs/14-附录/02-后记.md": {
       "doc": "docs/14-附录/02-后记.md",
@@ -3807,7 +3867,8 @@ window.ROADMAP_DATA = {
       "summary": "无",
       "positions": "全部",
       "practice": "无",
-      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/14-%E9%99%84%E5%BD%95/02-%E5%90%8E%E8%AE%B0.md"
+      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/14-%E9%99%84%E5%BD%95/02-%E5%90%8E%E8%AE%B0.md",
+      "localUrl": "content/doc-02-f525db6171df.html"
     },
     "docs/14-附录/03-致谢.md": {
       "doc": "docs/14-附录/03-致谢.md",
@@ -3817,7 +3878,8 @@ window.ROADMAP_DATA = {
       "summary": "无",
       "positions": "全部",
       "practice": "无",
-      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/14-%E9%99%84%E5%BD%95/03-%E8%87%B4%E8%B0%A2.md"
+      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/14-%E9%99%84%E5%BD%95/03-%E8%87%B4%E8%B0%A2.md",
+      "localUrl": "content/doc-03-9aa0acac9e20.html"
     },
     "docs/14-附录/04-更新日志.md": {
       "doc": "docs/14-附录/04-更新日志.md",
@@ -3827,7 +3889,8 @@ window.ROADMAP_DATA = {
       "summary": "了解这份教程的版本演进，知道最近改了什么",
       "positions": "全部",
       "practice": "无",
-      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/14-%E9%99%84%E5%BD%95/04-%E6%9B%B4%E6%96%B0%E6%97%A5%E5%BF%97.md"
+      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/14-%E9%99%84%E5%BD%95/04-%E6%9B%B4%E6%96%B0%E6%97%A5%E5%BF%97.md",
+      "localUrl": "content/doc-04-740ff57dc783.html"
     },
     "docs/01-编程与软件基础/01-C语言（嵌入式视角）.md": {
       "doc": "docs/01-编程与软件基础/01-C语言（嵌入式视角）.md",
@@ -3837,7 +3900,8 @@ window.ROADMAP_DATA = {
       "summary": "能说清 C 语言里哪些特性在嵌入式里是危险源、哪些是必需工具，能报出每个变量住在哪个段，并能写出不依赖动态内存、不越界、可重入的嵌入式代码",
       "positions": "全部嵌入式软件岗位",
       "practice": "拿一段你写过的 C 代码，逐行找出所有指针解引用、数组下标、类型转换，检查每一处是否有越界或未定义行为的可能；再把工程编译一次，打开 map 文件，找出 .text、.data、.bss 各占了多少字节",
-      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/01-%E7%BC%96%E7%A8%8B%E4%B8%8E%E8%BD%AF%E4%BB%B6%E5%9F%BA%E7%A1%80/01-C%E8%AF%AD%E8%A8%80%EF%BC%88%E5%B5%8C%E5%85%A5%E5%BC%8F%E8%A7%86%E8%A7%92%EF%BC%89.md"
+      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/01-%E7%BC%96%E7%A8%8B%E4%B8%8E%E8%BD%AF%E4%BB%B6%E5%9F%BA%E7%A1%80/01-C%E8%AF%AD%E8%A8%80%EF%BC%88%E5%B5%8C%E5%85%A5%E5%BC%8F%E8%A7%86%E8%A7%92%EF%BC%89.md",
+      "localUrl": "content/doc-01-c-9defe33cd82c.html"
     },
     "docs/03-嵌入式软件工程/02-构建系统与工具链.md": {
       "doc": "docs/03-嵌入式软件工程/02-构建系统与工具链.md",
@@ -3847,7 +3911,8 @@ window.ROADMAP_DATA = {
       "summary": "能看懂 Makefile 和 CMakeLists，能脱离 IDE 用命令行编译你的工程，并说清交叉工具链的组成",
       "positions": "嵌入式软件工程师 · MCU 驱动/BSP 工程师 · 嵌入式 Linux 工程师 · 汽车电子工程师",
       "practice": "把你手上任意一个 IDE 工程改造成命令行编译（写一个能用的 Makefile），并在 VS Code 里配置出一键编译加烧录",
-      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/03-%E5%B5%8C%E5%85%A5%E5%BC%8F%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B/02-%E6%9E%84%E5%BB%BA%E7%B3%BB%E7%BB%9F%E4%B8%8E%E5%B7%A5%E5%85%B7%E9%93%BE.md"
+      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/03-%E5%B5%8C%E5%85%A5%E5%BC%8F%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B/02-%E6%9E%84%E5%BB%BA%E7%B3%BB%E7%BB%9F%E4%B8%8E%E5%B7%A5%E5%85%B7%E9%93%BE.md",
+      "localUrl": "content/doc-02-5bc48173f271.html"
     },
     "docs/01-编程与软件基础/02-数据结构与算法.md": {
       "doc": "docs/01-编程与软件基础/02-数据结构与算法.md",
@@ -3857,7 +3922,8 @@ window.ROADMAP_DATA = {
       "summary": "能说出环形缓冲区、队列、栈、静态节点池链表、查找表各自解决什么工程问题，并知道它们在本教程哪几篇里展开",
       "positions": "全部嵌入式软件岗位",
       "practice": "用二十行代码写出环形缓冲区的读写、判空、判满、剩余长度几个函数，自己写个测试函数灌数据验证一遍；等读到 2.3 通用外设 时，再把它接到你的串口接收上",
-      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/01-%E7%BC%96%E7%A8%8B%E4%B8%8E%E8%BD%AF%E4%BB%B6%E5%9F%BA%E7%A1%80/02-%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84%E4%B8%8E%E7%AE%97%E6%B3%95.md"
+      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/01-%E7%BC%96%E7%A8%8B%E4%B8%8E%E8%BD%AF%E4%BB%B6%E5%9F%BA%E7%A1%80/02-%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84%E4%B8%8E%E7%AE%97%E6%B3%95.md",
+      "localUrl": "content/doc-02-7207ab893e90.html"
     },
     "docs/01-编程与软件基础/03-计算机组成与操作系统原理.md": {
       "doc": "docs/01-编程与软件基础/03-计算机组成与操作系统原理.md",
@@ -3867,7 +3933,8 @@ window.ROADMAP_DATA = {
       "summary": "能说出总线、中断、调度、同步、死锁各自解决什么问题、在哪些现象里会撞上，并知道本教程哪几篇是它们的具体落点",
       "positions": "全部嵌入式软件岗位",
       "practice": "在 PC 上写一个小程序，开两个线程（或两个进程共享内存）各自把一个共享计数器加一千万次，看结果比两千万少了多少；再加上锁重跑一遍，对比两次的差异",
-      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/01-%E7%BC%96%E7%A8%8B%E4%B8%8E%E8%BD%AF%E4%BB%B6%E5%9F%BA%E7%A1%80/03-%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BB%84%E6%88%90%E4%B8%8E%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%8E%9F%E7%90%86.md"
+      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/01-%E7%BC%96%E7%A8%8B%E4%B8%8E%E8%BD%AF%E4%BB%B6%E5%9F%BA%E7%A1%80/03-%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BB%84%E6%88%90%E4%B8%8E%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F%E5%8E%9F%E7%90%86.md",
+      "localUrl": "content/doc-03-bd32d7dc40e7.html"
     },
     "docs/03-嵌入式软件工程/03-Git与代码托管.md": {
       "doc": "docs/03-嵌入式软件工程/03-Git与代码托管.md",
@@ -3877,7 +3944,8 @@ window.ROADMAP_DATA = {
       "summary": "能用 Git 管理你的嵌入式工程，能处理合并冲突，能写出让人看得懂的提交记录，并在代码托管平台上维护一个像样的项目主页",
       "positions": "全部嵌入式软件岗位（Git 是企业默认要求，不是加分项）",
       "practice": "把你以前的项目（哪怕是一个点灯工程）用 Git 管理起来，写一份完整的 README，推到 GitHub 或 Gitee 上",
-      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/03-%E5%B5%8C%E5%85%A5%E5%BC%8F%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B/03-Git%E4%B8%8E%E4%BB%A3%E7%A0%81%E6%89%98%E7%AE%A1.md"
+      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/03-%E5%B5%8C%E5%85%A5%E5%BC%8F%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B/03-Git%E4%B8%8E%E4%BB%A3%E7%A0%81%E6%89%98%E7%AE%A1.md",
+      "localUrl": "content/doc-03-git-fc6622af4564.html"
     },
     "docs/03-嵌入式软件工程/01-代码架构与分层设计.md": {
       "doc": "docs/03-嵌入式软件工程/01-代码架构与分层设计.md",
@@ -3887,7 +3955,8 @@ window.ROADMAP_DATA = {
       "summary": "能把一个几百行的 main 函数拆成有层次的模块，能用状态机组织复杂流程，并为自己的工程定义出清晰的接口边界",
       "positions": "嵌入式软件工程师 · MCU 驱动/BSP 工程师 · 汽车电子工程师 · 医疗设备软件工程师",
       "practice": "翻出你以前写的\"所有代码都在 main.c 里\"的工程，按本篇的分层思路重构一遍，体会改一个功能需要动几个文件的变化",
-      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/03-%E5%B5%8C%E5%85%A5%E5%BC%8F%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B/01-%E4%BB%A3%E7%A0%81%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%88%86%E5%B1%82%E8%AE%BE%E8%AE%A1.md"
+      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/03-%E5%B5%8C%E5%85%A5%E5%BC%8F%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B/01-%E4%BB%A3%E7%A0%81%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%88%86%E5%B1%82%E8%AE%BE%E8%AE%A1.md",
+      "localUrl": "content/doc-01-9d9546c36bab.html"
     },
     "docs/03-嵌入式软件工程/04-代码规范与静态分析.md": {
       "doc": "docs/03-嵌入式软件工程/04-代码规范与静态分析.md",
@@ -3897,7 +3966,8 @@ window.ROADMAP_DATA = {
       "summary": "能按一套明确的规范写代码，会用静态分析工具在编译前发现问题，并理解 MISRA 这类规范为什么存在",
       "positions": "嵌入式软件工程师 · MCU 驱动/BSP 工程师 · 汽车电子工程师 · 医疗设备软件工程师",
       "practice": "把你的工程跑一遍编译器的最高警告等级（-Wall -Wextra），把所有警告清零——这一步通常能挖出好几个潜在 bug",
-      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/03-%E5%B5%8C%E5%85%A5%E5%BC%8F%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B/04-%E4%BB%A3%E7%A0%81%E8%A7%84%E8%8C%83%E4%B8%8E%E9%9D%99%E6%80%81%E5%88%86%E6%9E%90.md"
+      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/03-%E5%B5%8C%E5%85%A5%E5%BC%8F%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B/04-%E4%BB%A3%E7%A0%81%E8%A7%84%E8%8C%83%E4%B8%8E%E9%9D%99%E6%80%81%E5%88%86%E6%9E%90.md",
+      "localUrl": "content/doc-04-70695582e51e.html"
     },
     "docs/03-嵌入式软件工程/06-调试方法论.md": {
       "doc": "docs/03-嵌入式软件工程/06-调试方法论.md",
@@ -3907,7 +3977,8 @@ window.ROADMAP_DATA = {
       "summary": "遇到死机、跑飞、偶发异常时，能有条理地收集证据、定位到根因，而不是靠改代码反复试探",
       "positions": "嵌入式软件工程师 · MCU 驱动/BSP 工程师 · 电机控制工程师 · 汽车电子工程师",
       "practice": "故意写一段会触发 HardFault 的代码（比如解引用空指针），然后用调试器定位到出错的那一行，并读出压栈的寄存器值",
-      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/03-%E5%B5%8C%E5%85%A5%E5%BC%8F%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B/06-%E8%B0%83%E8%AF%95%E6%96%B9%E6%B3%95%E8%AE%BA.md"
+      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/03-%E5%B5%8C%E5%85%A5%E5%BC%8F%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B/06-%E8%B0%83%E8%AF%95%E6%96%B9%E6%B3%95%E8%AE%BA.md",
+      "localUrl": "content/doc-06-e7b195c6fff1.html"
     },
     "docs/03-嵌入式软件工程/05-测试与验证.md": {
       "doc": "docs/03-嵌入式软件工程/05-测试与验证.md",
@@ -3917,7 +3988,8 @@ window.ROADMAP_DATA = {
       "summary": "能为嵌入式项目设计出可执行的测试方案，知道哪些能自动化、哪些必须上硬件测，并能把测试变成日常习惯而不是交付前的一次运动",
       "positions": "嵌入式软件工程师 · MCU 驱动/BSP 工程师 · 汽车电子工程师 · 医疗设备软件工程师",
       "practice": "给你的一个算法模块（比如 PID 或滤波器）写一套能在 PC 上跑的单元测试，覆盖正常值、边界值和异常输入",
-      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/03-%E5%B5%8C%E5%85%A5%E5%BC%8F%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B/05-%E6%B5%8B%E8%AF%95%E4%B8%8E%E9%AA%8C%E8%AF%81.md"
+      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/03-%E5%B5%8C%E5%85%A5%E5%BC%8F%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B/05-%E6%B5%8B%E8%AF%95%E4%B8%8E%E9%AA%8C%E8%AF%81.md",
+      "localUrl": "content/doc-05-6d90e1496152.html"
     },
     "docs/02-MCU与体系结构/01-单片机平台选型.md": {
       "doc": "docs/02-MCU与体系结构/01-单片机平台选型.md",
@@ -3927,7 +3999,8 @@ window.ROADMAP_DATA = {
       "summary": "能说清主流单片机平台各自的定位与取舍，知道国产 MCU 替代的边界在哪里，并能为自己要做的项目选出合适的平台",
       "positions": "全部嵌入式软件岗位（选型判断是嵌入式工程师的通用能力，不是某一类岗位专属）",
       "practice": "拿你手上或打算买的一块板子，对照本篇的选型维度（内核、主频、Flash/RAM、外设、封装、生态、供货）逐项查一遍数据手册，看看它适合做什么、不适合做什么",
-      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/02-MCU%E4%B8%8E%E4%BD%93%E7%B3%BB%E7%BB%93%E6%9E%84/01-%E5%8D%95%E7%89%87%E6%9C%BA%E5%B9%B3%E5%8F%B0%E9%80%89%E5%9E%8B.md"
+      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/02-MCU%E4%B8%8E%E4%BD%93%E7%B3%BB%E7%BB%93%E6%9E%84/01-%E5%8D%95%E7%89%87%E6%9C%BA%E5%B9%B3%E5%8F%B0%E9%80%89%E5%9E%8B.md",
+      "localUrl": "content/doc-01-e73db3807c55.html"
     },
     "docs/02-MCU与体系结构/02-Cortex-M内核与启动流程.md": {
       "doc": "docs/02-MCU与体系结构/02-Cortex-M内核与启动流程.md",
@@ -3937,7 +4010,8 @@ window.ROADMAP_DATA = {
       "summary": "能说清 Cortex-M 内核的特权级别、异常模型与内存映射，并能独立分析一次上电启动到 main 的完整过程",
       "positions": "嵌入式软件工程师 · MCU 驱动/BSP 工程师 · 电机控制工程师 · 汽车电子工程师",
       "practice": "打开一份厂商启动文件（startup_xxx.s），逐行读一遍，标出栈指针在哪里被设置、.data 在哪里被搬运、中断向量表的前 16 项分别是什么",
-      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/02-MCU%E4%B8%8E%E4%BD%93%E7%B3%BB%E7%BB%93%E6%9E%84/02-Cortex-M%E5%86%85%E6%A0%B8%E4%B8%8E%E5%90%AF%E5%8A%A8%E6%B5%81%E7%A8%8B.md"
+      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/02-MCU%E4%B8%8E%E4%BD%93%E7%B3%BB%E7%BB%93%E6%9E%84/02-Cortex-M%E5%86%85%E6%A0%B8%E4%B8%8E%E5%90%AF%E5%8A%A8%E6%B5%81%E7%A8%8B.md",
+      "localUrl": "content/doc-02-cortex-m-6ff6d335a493.html"
     },
     "docs/02-MCU与体系结构/03-通用外设.md": {
       "doc": "docs/02-MCU与体系结构/03-通用外设.md",
@@ -3947,7 +4021,8 @@ window.ROADMAP_DATA = {
       "summary": "能独立配置 GPIO、定时器、ADC、DMA、串口等常用外设，并能根据需求判断该用哪个外设、该怎么配置",
       "positions": "嵌入式软件工程师 · MCU 驱动/BSP 工程师 · 电机控制工程师 · 汽车电子工程师",
       "practice": "用同一个定时器分别实现三个功能——精确定时中断、PWM 输出、输入捕获测频率，体会\"一个外设的多种用法\"",
-      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/02-MCU%E4%B8%8E%E4%BD%93%E7%B3%BB%E7%BB%93%E6%9E%84/03-%E9%80%9A%E7%94%A8%E5%A4%96%E8%AE%BE.md"
+      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/02-MCU%E4%B8%8E%E4%BD%93%E7%B3%BB%E7%BB%93%E6%9E%84/03-%E9%80%9A%E7%94%A8%E5%A4%96%E8%AE%BE.md",
+      "localUrl": "content/doc-03-cfe8adc523b2.html"
     },
     "docs/02-MCU与体系结构/04-中断系统与低功耗.md": {
       "doc": "docs/02-MCU与体系结构/04-中断系统与低功耗.md",
@@ -3957,7 +4032,8 @@ window.ROADMAP_DATA = {
       "summary": "能正确设计中断服务函数、判断哪些代码必须放进中断哪些必须移出，并能为电池供电设备做出一套可行的低功耗方案",
       "positions": "嵌入式软件工程师 · MCU 驱动/BSP 工程师 · 物联网工程师 · 电机控制工程师",
       "practice": "写一个按键中断，分别在中断里和主循环里处理消抖与业务逻辑，用示波器或翻转引脚对比两者的实时性与 CPU 占用差异",
-      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/02-MCU%E4%B8%8E%E4%BD%93%E7%B3%BB%E7%BB%93%E6%9E%84/04-%E4%B8%AD%E6%96%AD%E7%B3%BB%E7%BB%9F%E4%B8%8E%E4%BD%8E%E5%8A%9F%E8%80%97.md"
+      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/02-MCU%E4%B8%8E%E4%BD%93%E7%B3%BB%E7%BB%93%E6%9E%84/04-%E4%B8%AD%E6%96%AD%E7%B3%BB%E7%BB%9F%E4%B8%8E%E4%BD%8E%E5%8A%9F%E8%80%97.md",
+      "localUrl": "content/doc-04-e1378e2f08e1.html"
     },
     "docs/02-MCU与体系结构/05-Flash存储与参数管理.md": {
       "doc": "docs/02-MCU与体系结构/05-Flash存储与参数管理.md",
@@ -3967,7 +4043,8 @@ window.ROADMAP_DATA = {
       "summary": "能设计一套掉电安全、寿命可控的参数存储方案，并说清 Flash 读写擦的约束和磨损均衡的基本做法",
       "positions": "嵌入式软件工程师 · MCU 驱动/BSP 工程师 · 物联网工程师 · 汽车电子工程师",
       "practice": "给你的项目做一个配置参数存储模块：支持写入、读取、恢复出厂设置，能通过串口修改参数，并且拔电重启后参数不丢",
-      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/02-MCU%E4%B8%8E%E4%BD%93%E7%B3%BB%E7%BB%93%E6%9E%84/05-Flash%E5%AD%98%E5%82%A8%E4%B8%8E%E5%8F%82%E6%95%B0%E7%AE%A1%E7%90%86.md"
+      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/02-MCU%E4%B8%8E%E4%BD%93%E7%B3%BB%E7%BB%93%E6%9E%84/05-Flash%E5%AD%98%E5%82%A8%E4%B8%8E%E5%8F%82%E6%95%B0%E7%AE%A1%E7%90%86.md",
+      "localUrl": "content/doc-05-flash-de9253e3e39f.html"
     },
     "docs/03-嵌入式软件工程/07-Bootloader与OTA升级.md": {
       "doc": "docs/03-嵌入式软件工程/07-Bootloader与OTA升级.md",
@@ -3977,7 +4054,8 @@ window.ROADMAP_DATA = {
       "summary": "能给自己的项目设计一套分区方案，做出一个可用的 Bootloader，并说清双区备份、升级失败回滚、掉电保护分别解决了什么问题",
       "positions": "嵌入式软件工程师 · MCU 驱动/BSP 工程师 · 物联网工程师 · 汽车电子工程师",
       "practice": "在一块你熟悉的最小系统板上实现一个最小可用的 Bootloader：上电先跑 Bootloader，通过串口接收新固件写入 APP 区，写完跳过去运行。不要求任何花哨功能，能跳转起来就算成功",
-      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/03-%E5%B5%8C%E5%85%A5%E5%BC%8F%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B/07-Bootloader%E4%B8%8EOTA%E5%8D%87%E7%BA%A7.md"
+      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/03-%E5%B5%8C%E5%85%A5%E5%BC%8F%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B/07-Bootloader%E4%B8%8EOTA%E5%8D%87%E7%BA%A7.md",
+      "localUrl": "content/doc-07-bootloader-ota-c3f059bceedf.html"
     },
     "docs/07-通信与物联网/01-总线协议.md": {
       "doc": "docs/07-通信与物联网/01-总线协议.md",
@@ -3987,7 +4065,8 @@ window.ROADMAP_DATA = {
       "summary": "能说清 UART、I2C、SPI、CAN、RS-485 的物理层与协议层差异，拿到一个新器件时能判断该用哪种总线、怎么接、怎么配",
       "positions": "嵌入式软件工程师 · MCU 驱动/BSP 工程师 · 电机控制工程师 · 汽车电子工程师 · 物联网工程师",
       "practice": "用逻辑分析仪分别抓一次 I2C 和 SPI 的通信波形，对照数据手册的时序图逐段确认——这是掌握总线最快的路径",
-      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/07-%E9%80%9A%E4%BF%A1%E4%B8%8E%E7%89%A9%E8%81%94%E7%BD%91/01-%E6%80%BB%E7%BA%BF%E5%8D%8F%E8%AE%AE.md"
+      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/07-%E9%80%9A%E4%BF%A1%E4%B8%8E%E7%89%A9%E8%81%94%E7%BD%91/01-%E6%80%BB%E7%BA%BF%E5%8D%8F%E8%AE%AE.md",
+      "localUrl": "content/doc-01-04d29b620bec.html"
     },
     "docs/07-通信与物联网/02-网络与应用层协议.md": {
       "doc": "docs/07-通信与物联网/02-网络与应用层协议.md",
@@ -3997,7 +4076,8 @@ window.ROADMAP_DATA = {
       "summary": "能说清 TCP/IP 分层和常用应用层协议的差异，能根据项目需求在 MQTT / HTTP / CoAP / Modbus TCP 之间做出选择",
       "positions": "物联网工程师 · 通信与物联网工程师 · 汽车电子工程师 · 边缘网关工程师",
       "practice": "用一块联网的开发板，把同一份传感器数据分别通过 HTTP 和 MQTT 发出去，对比代码复杂度、流量和实时性",
-      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/07-%E9%80%9A%E4%BF%A1%E4%B8%8E%E7%89%A9%E8%81%94%E7%BD%91/02-%E7%BD%91%E7%BB%9C%E4%B8%8E%E5%BA%94%E7%94%A8%E5%B1%82%E5%8D%8F%E8%AE%AE.md"
+      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/07-%E9%80%9A%E4%BF%A1%E4%B8%8E%E7%89%A9%E8%81%94%E7%BD%91/02-%E7%BD%91%E7%BB%9C%E4%B8%8E%E5%BA%94%E7%94%A8%E5%B1%82%E5%8D%8F%E8%AE%AE.md",
+      "localUrl": "content/doc-02-308b10232cbf.html"
     },
     "docs/07-通信与物联网/03-无线通信模块.md": {
       "doc": "docs/07-通信与物联网/03-无线通信模块.md",
@@ -4007,7 +4087,8 @@ window.ROADMAP_DATA = {
       "summary": "能根据项目的距离、带宽、功耗、成本需求选出合适的无线方案，并说清 AT 指令开发模式的全部流程和常见故障",
       "positions": "物联网工程师 · 嵌入式软件工程师 · 通信与物联网工程师 · 消费电子工程师",
       "practice": "用一块 ESP32 或一个 WiFi 模组，实现设备上电自动连网、断线自动重连、定时上报数据到服务器——\"能自动重连\"才算完成",
-      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/07-%E9%80%9A%E4%BF%A1%E4%B8%8E%E7%89%A9%E8%81%94%E7%BD%91/03-%E6%97%A0%E7%BA%BF%E9%80%9A%E4%BF%A1%E6%A8%A1%E5%9D%97.md"
+      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/07-%E9%80%9A%E4%BF%A1%E4%B8%8E%E7%89%A9%E8%81%94%E7%BD%91/03-%E6%97%A0%E7%BA%BF%E9%80%9A%E4%BF%A1%E6%A8%A1%E5%9D%97.md",
+      "localUrl": "content/doc-03-4d5fb9669c09.html"
     },
     "docs/07-通信与物联网/04-云平台接入.md": {
       "doc": "docs/07-通信与物联网/04-云平台接入.md",
@@ -4017,7 +4098,8 @@ window.ROADMAP_DATA = {
       "summary": "能独立把一台设备接入云平台，实现数据上报、命令下发、设备在线状态管理，并能说清设备端需要做哪些可靠性设计",
       "positions": "物联网工程师 · 通信与物联网工程师 · 嵌入式软件工程师 · 边缘网关工程师",
       "practice": "用一个 ESP32 或 4G 模组，把温湿度数据通过 MQTT 上报到一个云平台（阿里云 IoT、OneNET、EMQX 自建都行），并在平台上做出一条能自动重连、离线可缓存的数据曲线",
-      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/07-%E9%80%9A%E4%BF%A1%E4%B8%8E%E7%89%A9%E8%81%94%E7%BD%91/04-%E4%BA%91%E5%B9%B3%E5%8F%B0%E6%8E%A5%E5%85%A5.md"
+      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/07-%E9%80%9A%E4%BF%A1%E4%B8%8E%E7%89%A9%E8%81%94%E7%BD%91/04-%E4%BA%91%E5%B9%B3%E5%8F%B0%E6%8E%A5%E5%85%A5.md",
+      "localUrl": "content/doc-04-48c10125b99f.html"
     },
     "docs/07-通信与物联网/05-安全与加密.md": {
       "doc": "docs/07-通信与物联网/05-安全与加密.md",
@@ -4027,7 +4109,8 @@ window.ROADMAP_DATA = {
       "summary": "能识别嵌入式产品的主要安全风险，知道哈希、对称加密、非对称加密、签名各自解决什么问题，并能为一台设备设计出基本的安全方案",
       "positions": "物联网工程师 · 汽车电子工程师 · 通信与物联网工程师 · 嵌入式软件工程师",
       "practice": "给你的设备加上两条最基础的安全措施——固件带 CRC + 签名校验才允许升级，以及设备与服务器之间用 TLS 通信，然后思考\"这样真的够安全吗\"",
-      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/07-%E9%80%9A%E4%BF%A1%E4%B8%8E%E7%89%A9%E8%81%94%E7%BD%91/05-%E5%AE%89%E5%85%A8%E4%B8%8E%E5%8A%A0%E5%AF%86.md"
+      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/07-%E9%80%9A%E4%BF%A1%E4%B8%8E%E7%89%A9%E8%81%94%E7%BD%91/05-%E5%AE%89%E5%85%A8%E4%B8%8E%E5%8A%A0%E5%AF%86.md",
+      "localUrl": "content/doc-05-259aae512a77.html"
     },
     "docs/07-通信与物联网/06-协议栈与中间件.md": {
       "doc": "docs/07-通信与物联网/06-协议栈与中间件.md",
@@ -4037,7 +4120,8 @@ window.ROADMAP_DATA = {
       "summary": "知道哪些轮子不该自己造、该用哪个现成协议栈，并能判断引入一个中间件会带来多少 RAM/Flash/复杂度成本",
       "positions": "物联网工程师 · 通信与物联网工程师 · 嵌入式 Linux 应用工程师 · 嵌入式软件工程师",
       "practice": "在单片机上移植 lwIP 或 FreeRTOS-Plus-TCP，跑通一个 TCP echo 服务，并记录它占用了多少 RAM 和 Flash",
-      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/07-%E9%80%9A%E4%BF%A1%E4%B8%8E%E7%89%A9%E8%81%94%E7%BD%91/06-%E5%8D%8F%E8%AE%AE%E6%A0%88%E4%B8%8E%E4%B8%AD%E9%97%B4%E4%BB%B6.md"
+      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/07-%E9%80%9A%E4%BF%A1%E4%B8%8E%E7%89%A9%E8%81%94%E7%BD%91/06-%E5%8D%8F%E8%AE%AE%E6%A0%88%E4%B8%8E%E4%B8%AD%E9%97%B4%E4%BB%B6.md",
+      "localUrl": "content/doc-06-56ef7ff89706.html"
     },
     "docs/04-实时操作系统/01-RTOS概述与裸机局限.md": {
       "doc": "docs/04-实时操作系统/01-RTOS概述与裸机局限.md",
@@ -4047,7 +4131,8 @@ window.ROADMAP_DATA = {
       "summary": "能判断一个项目该用裸机还是 RTOS，能说清 RTOS 到底解决了什么问题、又带来了什么代价",
       "positions": "嵌入式软件工程师 · 电机控制工程师 · 物联网工程师 · 汽车电子工程师",
       "practice": "把同一个功能（按键 + 串口收发 + 定时闪灯）分别用裸机前后台和 FreeRTOS 写一遍，对比代码结构和可维护性",
-      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/04-%E5%AE%9E%E6%97%B6%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F/01-RTOS%E6%A6%82%E8%BF%B0%E4%B8%8E%E8%A3%B8%E6%9C%BA%E5%B1%80%E9%99%90.md"
+      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/04-%E5%AE%9E%E6%97%B6%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F/01-RTOS%E6%A6%82%E8%BF%B0%E4%B8%8E%E8%A3%B8%E6%9C%BA%E5%B1%80%E9%99%90.md",
+      "localUrl": "content/doc-01-rtos-0bbb26127ac2.html"
     },
     "docs/04-实时操作系统/02-FreeRTOS.md": {
       "doc": "docs/04-实时操作系统/02-FreeRTOS.md",
@@ -4057,7 +4142,8 @@ window.ROADMAP_DATA = {
       "summary": "能独立用 FreeRTOS 搭起一个多任务工程，正确使用任务、队列、信号量、互斥锁，并能说清每种的适用场景",
       "positions": "嵌入式软件工程师 · 电机控制工程师 · 物联网工程师 · 汽车电子工程师",
       "practice": "用 FreeRTOS 写一个三任务系统——一个任务采集 ADC、一个任务做数据处理、一个任务通过串口上报，三者之间用队列传递数据",
-      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/04-%E5%AE%9E%E6%97%B6%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F/02-FreeRTOS.md"
+      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/04-%E5%AE%9E%E6%97%B6%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F/02-FreeRTOS.md",
+      "localUrl": "content/doc-02-freertos-7a7f8bcdb35a.html"
     },
     "docs/04-实时操作系统/04-RTOS常见问题.md": {
       "doc": "docs/04-实时操作系统/04-RTOS常见问题.md",
@@ -4067,7 +4153,8 @@ window.ROADMAP_DATA = {
       "summary": "遇到任务卡死、系统跑飞、变量被莫名篡改时，能系统性地定位是调度、同步还是内存的问题",
       "positions": "嵌入式软件工程师 · 电机控制工程师 · 物联网工程师 · 汽车电子工程师",
       "practice": "故意在一个任务里制造死锁（两个任务各拿一把锁再去申请对方的锁），用调试器观察现象，然后用超时机制修复它",
-      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/04-%E5%AE%9E%E6%97%B6%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F/04-RTOS%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98.md"
+      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/04-%E5%AE%9E%E6%97%B6%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F/04-RTOS%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98.md",
+      "localUrl": "content/doc-04-rtos-06f849acefab.html"
     },
     "docs/04-实时操作系统/03-RT-Thread与其他RTOS.md": {
       "doc": "docs/04-实时操作系统/03-RT-Thread与其他RTOS.md",
@@ -4077,7 +4164,8 @@ window.ROADMAP_DATA = {
       "summary": "了解主流 RTOS 的定位差异，能根据项目需求（国产化、生态、许可证、资源）做出选择",
       "positions": "嵌入式软件工程师 · 物联网工程师 · 国产芯片方案工程师 · 汽车电子工程师",
       "practice": "在 RT-Thread 上跑一次官方的 finsh 命令行，通过串口输入命令查看任务状态和内存占用，体会\"带 Shell 的 RTOS\"和 FreeRTOS 的体验差异",
-      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/04-%E5%AE%9E%E6%97%B6%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F/03-RT-Thread%E4%B8%8E%E5%85%B6%E4%BB%96RTOS.md"
+      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/04-%E5%AE%9E%E6%97%B6%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F/03-RT-Thread%E4%B8%8E%E5%85%B6%E4%BB%96RTOS.md",
+      "localUrl": "content/doc-03-rt-thread-rtos-a424cfa67c80.html"
     },
     "docs/05-控制与算法/01-常见算法总览.md": {
       "doc": "docs/05-控制与算法/01-常见算法总览.md",
@@ -4087,7 +4175,8 @@ window.ROADMAP_DATA = {
       "summary": "知道嵌入式项目里会用到哪几类算法、各自解决什么问题，遇到具体问题时能判断该往哪个方向找答案",
       "positions": "电机控制工程师 · 嵌入式软件工程师 · 机器人工程师 · 无人机工程师",
       "practice": "翻一遍自己做过的项目，把用到过的算法按本篇的分类表归一下类，找出自己完全空白的类别",
-      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/05-%E6%8E%A7%E5%88%B6%E4%B8%8E%E7%AE%97%E6%B3%95/01-%E5%B8%B8%E8%A7%81%E7%AE%97%E6%B3%95%E6%80%BB%E8%A7%88.md"
+      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/05-%E6%8E%A7%E5%88%B6%E4%B8%8E%E7%AE%97%E6%B3%95/01-%E5%B8%B8%E8%A7%81%E7%AE%97%E6%B3%95%E6%80%BB%E8%A7%88.md",
+      "localUrl": "content/doc-01-9d85d13ef144.html"
     },
     "docs/05-控制与算法/02-控制算法.md": {
       "doc": "docs/05-控制与算法/02-控制算法.md",
@@ -4097,7 +4186,8 @@ window.ROADMAP_DATA = {
       "summary": "能独立实现并调好一套 PID，理解 P/I/D 各自的物理意义，知道什么时候需要串级、前馈、斜坡和死区",
       "positions": "电机控制工程师 · 机器人工程师 · 无人机工程师 · 汽车电子工程师",
       "practice": "拿一个带编码器的直流电机，先只加 P 观察响应，再加 I 消除静差，最后加 D 抑制超调，把每一步的波形都记下来",
-      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/05-%E6%8E%A7%E5%88%B6%E4%B8%8E%E7%AE%97%E6%B3%95/02-%E6%8E%A7%E5%88%B6%E7%AE%97%E6%B3%95.md"
+      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/05-%E6%8E%A7%E5%88%B6%E4%B8%8E%E7%AE%97%E6%B3%95/02-%E6%8E%A7%E5%88%B6%E7%AE%97%E6%B3%95.md",
+      "localUrl": "content/doc-02-8db615d3a2e0.html"
     },
     "docs/05-控制与算法/03-滤波与姿态解算.md": {
       "doc": "docs/05-控制与算法/03-滤波与姿态解算.md",
@@ -4107,7 +4197,8 @@ window.ROADMAP_DATA = {
       "summary": "能根据噪声类型和延迟要求选出合适的滤波方案，并能说清互补滤波和卡尔曼滤波各自解决什么问题",
       "positions": "电机控制工程师 · 无人机工程师 · 机器人工程师 · 嵌入式软件工程师",
       "practice": "给同一个带噪声的传感器信号分别用滑动均值、中值、一阶低通、互补滤波处理，把输出曲线画在一起对比平滑度与延迟",
-      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/05-%E6%8E%A7%E5%88%B6%E4%B8%8E%E7%AE%97%E6%B3%95/03-%E6%BB%A4%E6%B3%A2%E4%B8%8E%E5%A7%BF%E6%80%81%E8%A7%A3%E7%AE%97.md"
+      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/05-%E6%8E%A7%E5%88%B6%E4%B8%8E%E7%AE%97%E6%B3%95/03-%E6%BB%A4%E6%B3%A2%E4%B8%8E%E5%A7%BF%E6%80%81%E8%A7%A3%E7%AE%97.md",
+      "localUrl": "content/doc-03-e1d7ba8344ea.html"
     },
     "docs/05-控制与算法/04-运动规划与运动学.md": {
       "doc": "docs/05-控制与算法/04-运动规划与运动学.md",
@@ -4117,7 +4208,8 @@ window.ROADMAP_DATA = {
       "summary": "能实现梯形和 S 曲线速度规划，能写出差速底盘和麦轮底盘的正逆运动学，并知道阿克曼和机械臂模型解决什么问题",
       "positions": "机器人工程师 · 无人机工程师 · 电机控制工程师 · 运动控制工程师",
       "practice": "给一个差速小车写一条\"边走直线边转弯\"的路径，用梯形曲线规划速度，观察实际轨迹和算法仿真结果的差异",
-      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/05-%E6%8E%A7%E5%88%B6%E4%B8%8E%E7%AE%97%E6%B3%95/04-%E8%BF%90%E5%8A%A8%E8%A7%84%E5%88%92%E4%B8%8E%E8%BF%90%E5%8A%A8%E5%AD%A6.md"
+      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/05-%E6%8E%A7%E5%88%B6%E4%B8%8E%E7%AE%97%E6%B3%95/04-%E8%BF%90%E5%8A%A8%E8%A7%84%E5%88%92%E4%B8%8E%E8%BF%90%E5%8A%A8%E5%AD%A6.md",
+      "localUrl": "content/doc-04-e2bfa3088a69.html"
     },
     "docs/05-控制与算法/05-数据处理与校验.md": {
       "doc": "docs/05-控制与算法/05-数据处理与校验.md",
@@ -4127,7 +4219,8 @@ window.ROADMAP_DATA = {
       "summary": "能写出一个稳定的串口/网络收包解析器，能正确使用 CRC，并能把原始采样值准确地换算成物理量",
       "positions": "嵌入式软件工程师 · 物联网工程师 · MCU 驱动/BSP 工程师 · 汽车电子工程师",
       "practice": "写一个接收框架，能正确处理\"帧头+长度+数据+CRC\"格式的帧，并用压测验证它能不能扛住粘包、半包、错包、乱码",
-      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/05-%E6%8E%A7%E5%88%B6%E4%B8%8E%E7%AE%97%E6%B3%95/05-%E6%95%B0%E6%8D%AE%E5%A4%84%E7%90%86%E4%B8%8E%E6%A0%A1%E9%AA%8C.md"
+      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/05-%E6%8E%A7%E5%88%B6%E4%B8%8E%E7%AE%97%E6%B3%95/05-%E6%95%B0%E6%8D%AE%E5%A4%84%E7%90%86%E4%B8%8E%E6%A0%A1%E9%AA%8C.md",
+      "localUrl": "content/doc-05-df554464b36d.html"
     },
     "docs/05-控制与算法/06-进阶算法索引.md": {
       "doc": "docs/05-控制与算法/06-进阶算法索引.md",
@@ -4137,7 +4230,8 @@ window.ROADMAP_DATA = {
       "summary": "知道进阶算法有哪些、各自解决什么问题、想深入时该往哪个方向找，不会因为\"看不懂\"而焦虑",
       "positions": "算法工程师 · 电机控制工程师 · 机器人工程师 · 无人机工程师 · 信号处理工程师",
       "practice": "从本篇七类里挑一类你方向相关的，只挑其中最简单的一个算法（比如观测与估计里的龙伯格观测器），花一周把它实现一遍",
-      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/05-%E6%8E%A7%E5%88%B6%E4%B8%8E%E7%AE%97%E6%B3%95/06-%E8%BF%9B%E9%98%B6%E7%AE%97%E6%B3%95%E7%B4%A2%E5%BC%95.md"
+      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/05-%E6%8E%A7%E5%88%B6%E4%B8%8E%E7%AE%97%E6%B3%95/06-%E8%BF%9B%E9%98%B6%E7%AE%97%E6%B3%95%E7%B4%A2%E5%BC%95.md",
+      "localUrl": "content/doc-06-2ffaa7e67412.html"
     },
     "docs/06-电机与执行器/01-电机基础与选型.md": {
       "doc": "docs/06-电机与执行器/01-电机基础与选型.md",
@@ -4147,7 +4241,8 @@ window.ROADMAP_DATA = {
       "summary": "能说清常见电机的工作原理与差异，拿到一个需求时能判断该选哪种电机、该关注哪些参数",
       "positions": "电机控制工程师 · 机器人工程师 · 无人机工程师 · 汽车电子工程师 · 硬件工程师",
       "practice": "找一份你手边电机的数据手册，把额定电压、额定电流、额定转速、额定转矩、堵转转矩、KV 值这些参数读出来，算出它的功率和效率",
-      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/06-%E7%94%B5%E6%9C%BA%E4%B8%8E%E6%89%A7%E8%A1%8C%E5%99%A8/01-%E7%94%B5%E6%9C%BA%E5%9F%BA%E7%A1%80%E4%B8%8E%E9%80%89%E5%9E%8B.md"
+      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/06-%E7%94%B5%E6%9C%BA%E4%B8%8E%E6%89%A7%E8%A1%8C%E5%99%A8/01-%E7%94%B5%E6%9C%BA%E5%9F%BA%E7%A1%80%E4%B8%8E%E9%80%89%E5%9E%8B.md",
+      "localUrl": "content/doc-01-8e51d3079e20.html"
     },
     "docs/06-电机与执行器/02-电机驱动电路.md": {
       "doc": "docs/06-电机与执行器/02-电机驱动电路.md",
@@ -4157,7 +4252,8 @@ window.ROADMAP_DATA = {
       "summary": "能看懂一张电机驱动原理图，能根据电机的电压电流选出合适的驱动方案，并说清自举、死区、续流这几个关键机制",
       "positions": "电机控制工程师 · 硬件工程师 · 机器人工程师 · 汽车电子工程师",
       "practice": "用一块常见的电机驱动模块（如 DRV8313、TB6612 或 L298N）驱动一个小电机，用示波器观察 PWM 波形和电流波形，再用手堵住电机看电流怎么变",
-      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/06-%E7%94%B5%E6%9C%BA%E4%B8%8E%E6%89%A7%E8%A1%8C%E5%99%A8/02-%E7%94%B5%E6%9C%BA%E9%A9%B1%E5%8A%A8%E7%94%B5%E8%B7%AF.md"
+      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/06-%E7%94%B5%E6%9C%BA%E4%B8%8E%E6%89%A7%E8%A1%8C%E5%99%A8/02-%E7%94%B5%E6%9C%BA%E9%A9%B1%E5%8A%A8%E7%94%B5%E8%B7%AF.md",
+      "localUrl": "content/doc-02-3b7ff3b3fccc.html"
     },
     "docs/06-电机与执行器/03-电机控制算法.md": {
       "doc": "docs/06-电机与执行器/03-电机控制算法.md",
@@ -4167,7 +4263,8 @@ window.ROADMAP_DATA = {
       "summary": "能说清六步换相和 FOC 的区别与各自适用场景，能解释坐标变换在做什么，能独立搭起一套电流环加速度环的 FOC 并调通",
       "positions": "电机控制工程师 · 机器人工程师 · 无人机工程师 · 汽车电子工程师 · 工业伺服工程师",
       "practice": "找一块带 FOC 支持的驱动板，先只跑通速度环，再逐步加电流环、位置环——每加一环都记录电流和速度波形，对比效果差异",
-      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/06-%E7%94%B5%E6%9C%BA%E4%B8%8E%E6%89%A7%E8%A1%8C%E5%99%A8/03-%E7%94%B5%E6%9C%BA%E6%8E%A7%E5%88%B6%E7%AE%97%E6%B3%95.md"
+      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/06-%E7%94%B5%E6%9C%BA%E4%B8%8E%E6%89%A7%E8%A1%8C%E5%99%A8/03-%E7%94%B5%E6%9C%BA%E6%8E%A7%E5%88%B6%E7%AE%97%E6%B3%95.md",
+      "localUrl": "content/doc-03-ae719c8bb1cd.html"
     },
     "docs/06-电机与执行器/04-位置与电流检测.md": {
       "doc": "docs/06-电机与执行器/04-位置与电流检测.md",
@@ -4177,7 +4274,8 @@ window.ROADMAP_DATA = {
       "summary": "能正确接入编码器和电流采样电路，能根据转速范围选对测速方法，并说清采样值从原始数据到可用物理量中间要经过哪些处理",
       "positions": "电机控制工程师 · 机器人工程师 · 无人机工程师 · MCU 驱动/BSP 工程师 · 汽车电子工程师",
       "practice": "把编码器接到你的板子上，用 M 法和 T 法各测一次速度，在低速和高速下对比两种方法的精度差异",
-      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/06-%E7%94%B5%E6%9C%BA%E4%B8%8E%E6%89%A7%E8%A1%8C%E5%99%A8/04-%E4%BD%8D%E7%BD%AE%E4%B8%8E%E7%94%B5%E6%B5%81%E6%A3%80%E6%B5%8B.md"
+      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/06-%E7%94%B5%E6%9C%BA%E4%B8%8E%E6%89%A7%E8%A1%8C%E5%99%A8/04-%E4%BD%8D%E7%BD%AE%E4%B8%8E%E7%94%B5%E6%B5%81%E6%A3%80%E6%B5%8B.md",
+      "localUrl": "content/doc-04-3522352175b6.html"
     },
     "docs/06-电机与执行器/05-模块化的执行器.md": {
       "doc": "docs/06-电机与执行器/05-模块化的执行器.md",
@@ -4187,7 +4285,8 @@ window.ROADMAP_DATA = {
       "summary": "能正确驱动舵机和步进电机，并说清它们各自的控制精度、速度限制和失效模式",
       "positions": "机器人工程师 · 无人机工程师 · 嵌入式软件工程师 · 3D 打印机/自动化设备工程师",
       "practice": "用定时器输出 PWM 控制一个舵机做平滑扫动，再用另一个定时器配合驱动器让步进电机走固定的步数，用肉眼或标记确认它有没有丢步",
-      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/06-%E7%94%B5%E6%9C%BA%E4%B8%8E%E6%89%A7%E8%A1%8C%E5%99%A8/05-%E6%A8%A1%E5%9D%97%E5%8C%96%E7%9A%84%E6%89%A7%E8%A1%8C%E5%99%A8.md"
+      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/06-%E7%94%B5%E6%9C%BA%E4%B8%8E%E6%89%A7%E8%A1%8C%E5%99%A8/05-%E6%A8%A1%E5%9D%97%E5%8C%96%E7%9A%84%E6%89%A7%E8%A1%8C%E5%99%A8.md",
+      "localUrl": "content/doc-05-f58d0fd000e2.html"
     },
     "docs/08-嵌入式Linux/01-学习路线与环境.md": {
       "doc": "docs/08-嵌入式Linux/01-学习路线与环境.md",
@@ -4197,7 +4296,8 @@ window.ROADMAP_DATA = {
       "summary": "能说清楚嵌入式 Linux 和单片机开发的本质差别，装好一台 Ubuntu 或 WSL 环境，命令行日常操作不用查手册，并知道后面每一阶段该学什么、不该急着学什么。",
       "positions": "嵌入式 Linux 应用开发工程师 · 嵌入式软件工程师（Linux 方向） · 物联网网关开发",
       "practice": "装一台 Ubuntu 虚拟机（或开启 WSL2），把文件管理、权限、进程管理、网络这四类命令各练 20 遍，做到不查文档也能完成\"找到一个大文件、看它属于谁、杀掉占用它的进程\"这套动作。",
-      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/08-%E5%B5%8C%E5%85%A5%E5%BC%8FLinux/01-%E5%AD%A6%E4%B9%A0%E8%B7%AF%E7%BA%BF%E4%B8%8E%E7%8E%AF%E5%A2%83.md"
+      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/08-%E5%B5%8C%E5%85%A5%E5%BC%8FLinux/01-%E5%AD%A6%E4%B9%A0%E8%B7%AF%E7%BA%BF%E4%B8%8E%E7%8E%AF%E5%A2%83.md",
+      "localUrl": "content/doc-01-5ddbb94fb22d.html"
     },
     "docs/08-嵌入式Linux/02-应用层开发.md": {
       "doc": "docs/08-嵌入式Linux/02-应用层开发.md",
@@ -4207,7 +4307,8 @@ window.ROADMAP_DATA = {
       "summary": "能独立写出一个跑在开发板上的多进程服务程序，它会读配置文件、通过 Socket 对外通信、用 epoll 管理多个连接、由 systemd 拉起来并对崩溃自动重启，日志定时轮转——并且能用 gdb 和 strace 定位它的问题。",
       "positions": "嵌入式 Linux 应用开发工程师 · 边缘计算设备软件开发 · 物联网网关开发",
       "practice": "写一个\"设备模拟服务\"：从配置文件读端口和日志路径，监听一个 TCP 端口，接受多个客户端连接，把收到的指令打印并写进日志文件，收到 quit 指令就优雅退出。用交叉编译传到开发板上，配成 systemd 服务开机自启。",
-      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/08-%E5%B5%8C%E5%85%A5%E5%BC%8FLinux/02-%E5%BA%94%E7%94%A8%E5%B1%82%E5%BC%80%E5%8F%91.md"
+      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/08-%E5%B5%8C%E5%85%A5%E5%BC%8FLinux/02-%E5%BA%94%E7%94%A8%E5%B1%82%E5%BC%80%E5%8F%91.md",
+      "localUrl": "content/doc-02-7a5ee2c80b23.html"
     },
     "docs/08-嵌入式Linux/03-驱动开发.md": {
       "doc": "docs/08-嵌入式Linux/03-驱动开发.md",
@@ -4217,7 +4318,8 @@ window.ROADMAP_DATA = {
       "summary": "能独立写出并调试一个字符设备驱动模块，用设备树描述一个新接的 I2C 或 SPI 器件，让应用层通过 /dev 节点或 sysfs 节点读到数据；驱动加载失败时，能通过 dmesg 和 Oops 信息判断是版本不匹配、设备树没匹配上、还是代码本身有问题。",
       "positions": "嵌入式 Linux 驱动开发工程师 · BSP 工程师 · 芯片原厂软件工程师",
       "practice": "在现成的开发板上挑一个已经能用但你不理解的驱动，把它的源码通读一遍，对照设备树节点和原理图，在 probe 函数里加一条打印，重新编译加载，用 dmesg 确认它确实被执行到了。",
-      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/08-%E5%B5%8C%E5%85%A5%E5%BC%8FLinux/03-%E9%A9%B1%E5%8A%A8%E5%BC%80%E5%8F%91.md"
+      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/08-%E5%B5%8C%E5%85%A5%E5%BC%8FLinux/03-%E9%A9%B1%E5%8A%A8%E5%BC%80%E5%8F%91.md",
+      "localUrl": "content/doc-03-5f9a4d1e0417.html"
     },
     "docs/08-嵌入式Linux/04-系统移植与构建.md": {
       "doc": "docs/08-嵌入式Linux/04-系统移植与构建.md",
@@ -4227,7 +4329,8 @@ window.ROADMAP_DATA = {
       "summary": "能说清楚一块开发板从上电到应用服务跑起来，中间经过了哪几个阶段、每个阶段由谁负责；能用厂商 SDK 独立完成一次\"改设备树、重编内核、重新打包镜像、烧到板子上、从串口看到启动日志\"的完整流程，并在启动卡住时判断出卡在哪一段。",
       "positions": "BSP 工程师 · 嵌入式系统工程师 · 芯片原厂软件工程师",
       "practice": "拿一块有完整 SDK 的开发板，把它的内核配置打开，试着关掉一个你确定用不到的功能（比如某类文件系统），重新编译并烧写，对比内核镜像大小和启动时间的变化。",
-      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/08-%E5%B5%8C%E5%85%A5%E5%BC%8FLinux/04-%E7%B3%BB%E7%BB%9F%E7%A7%BB%E6%A4%8D%E4%B8%8E%E6%9E%84%E5%BB%BA.md"
+      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/08-%E5%B5%8C%E5%85%A5%E5%BC%8FLinux/04-%E7%B3%BB%E7%BB%9F%E7%A7%BB%E6%A4%8D%E4%B8%8E%E6%9E%84%E5%BB%BA.md",
+      "localUrl": "content/doc-04-57e0c40793e4.html"
     },
     "docs/08-嵌入式Linux/05-实时Linux与性能调优.md": {
       "doc": "docs/08-嵌入式Linux/05-实时Linux与性能调优.md",
@@ -4237,7 +4340,8 @@ window.ROADMAP_DATA = {
       "summary": "能说清楚标准 Linux 为什么不是硬实时、延迟从哪里来；能在板子上用工具测出实际的最坏延迟，判断它是否满足你的控制周期要求；如果不能满足，能给出三种可选方案并说明各自的代价。",
       "positions": "机器人软件工程师 · 运动控制算法工程师 · 边缘计算系统工程师",
       "practice": "在开发板上跑一个周期性任务，用高精度时钟记录每次循环的抖动，跑十分钟，看最坏值和平均值差多少。这个数字就是你这块板子的真实实时能力，比任何规格书都可信。",
-      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/08-%E5%B5%8C%E5%85%A5%E5%BC%8FLinux/05-%E5%AE%9E%E6%97%B6Linux%E4%B8%8E%E6%80%A7%E8%83%BD%E8%B0%83%E4%BC%98.md"
+      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/08-%E5%B5%8C%E5%85%A5%E5%BC%8FLinux/05-%E5%AE%9E%E6%97%B6Linux%E4%B8%8E%E6%80%A7%E8%83%BD%E8%B0%83%E4%BC%98.md",
+      "localUrl": "content/doc-05-linux-a6ab4ec5833e.html"
     },
     "docs/08-嵌入式Linux/06-视觉与多媒体.md": {
       "doc": "docs/08-嵌入式Linux/06-视觉与多媒体.md",
@@ -4247,7 +4351,8 @@ window.ROADMAP_DATA = {
       "summary": "能在开发板上用摄像头采集到图像并存成文件，能说清楚采集链路（摄像头接口 → 驱动 → V4L2 → 应用）每一段由谁负责；能判断一个视觉方案里 GPU、VPU、NPU 各自要做什么，并给出一个不吹牛的算力估算。",
       "positions": "机器视觉工程师 · 边缘 AI 部署工程师 · 视频设备软件开发",
       "practice": "在开发板上接一个摄像头，写一个程序把采集到的每帧画面做一次简单处理（比如转灰度、或者调用一个轻量模型做目标检测），统计从采集到出结果的端到端延迟和 CPU 占用。这两个数字会彻底改变你对\"性能\"的理解。",
-      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/08-%E5%B5%8C%E5%85%A5%E5%BC%8FLinux/06-%E8%A7%86%E8%A7%89%E4%B8%8E%E5%A4%9A%E5%AA%92%E4%BD%93.md"
+      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/08-%E5%B5%8C%E5%85%A5%E5%BC%8FLinux/06-%E8%A7%86%E8%A7%89%E4%B8%8E%E5%A4%9A%E5%AA%92%E4%BD%93.md",
+      "localUrl": "content/doc-06-b2ead88c3dc5.html"
     },
     "docs/09-FPGA与数字逻辑/01-Verilog与RTL设计.md": {
       "doc": "docs/09-FPGA与数字逻辑/01-Verilog与RTL设计.md",
@@ -4257,7 +4362,8 @@ window.ROADMAP_DATA = {
       "summary": "能说清\"描述电路\"和\"写程序\"的区别，拿到一段 Verilog 能判断它是组合逻辑还是时序逻辑，并能按三段式写出一条状态机。",
       "positions": "FPGA 开发工程师 · 数字 IC 设计工程师 · 硬件工程师（数字方向）",
       "practice": "先别急着写代码，用厂商自带的示例工程跑通\"改一行逻辑 → 综合 → 实现 → 下载 → 看 LED 变化\"这条完整链路，再回头看本篇。",
-      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/09-FPGA%E4%B8%8E%E6%95%B0%E5%AD%97%E9%80%BB%E8%BE%91/01-Verilog%E4%B8%8ERTL%E8%AE%BE%E8%AE%A1.md"
+      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/09-FPGA%E4%B8%8E%E6%95%B0%E5%AD%97%E9%80%BB%E8%BE%91/01-Verilog%E4%B8%8ERTL%E8%AE%BE%E8%AE%A1.md",
+      "localUrl": "content/doc-01-verilog-rtl-f676c13a0e96.html"
     },
     "docs/09-FPGA与数字逻辑/02-时序分析与跨时钟域.md": {
       "doc": "docs/09-FPGA与数字逻辑/02-时序分析与跨时钟域.md",
@@ -4267,7 +4373,8 @@ window.ROADMAP_DATA = {
       "summary": "能看懂时序报告里 slack 的正负分别意味着什么，能给单比特信号写出两级同步器，能说清多比特信号为什么不能直接打两拍，并会用内嵌逻辑分析仪抓出真实波形。",
       "positions": "FPGA 开发 · 数字 IC 前端与验证 · 嵌入式软硬协同 · 高端仪器与通信设备开发",
       "practice": "在开发板上做一次\"按键跨时钟域\"实验。按键是慢速外部信号，系统时钟假设 50 MHz，先用两级同步器采它，再用内嵌逻辑分析仪同时观察第一级和第二级的输出，抓几十次按键，看看第一级有没有出现过非 0 非 1 的中间态。",
-      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/09-FPGA%E4%B8%8E%E6%95%B0%E5%AD%97%E9%80%BB%E8%BE%91/02-%E6%97%B6%E5%BA%8F%E5%88%86%E6%9E%90%E4%B8%8E%E8%B7%A8%E6%97%B6%E9%92%9F%E5%9F%9F.md"
+      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/09-FPGA%E4%B8%8E%E6%95%B0%E5%AD%97%E9%80%BB%E8%BE%91/02-%E6%97%B6%E5%BA%8F%E5%88%86%E6%9E%90%E4%B8%8E%E8%B7%A8%E6%97%B6%E9%92%9F%E5%9F%9F.md",
+      "localUrl": "content/doc-02-4d5aa919b7e0.html"
     },
     "docs/09-FPGA与数字逻辑/03-接口IP与软硬协同.md": {
       "doc": "docs/09-FPGA与数字逻辑/03-接口IP与软硬协同.md",
@@ -4277,7 +4384,8 @@ window.ROADMAP_DATA = {
       "summary": "知道 FPGA 项目里哪些部分该自己写、哪些该用 IP 核，能说清 AXI 总线的作用和 ARM+FPGA 异构架构的分工",
       "positions": "FPGA 工程师 · 数字逻辑工程师 · 芯片验证工程师 · 异构计算工程师 · 高端仪器工程师",
       "practice": "在一个 FPGA 工程里调用一个厂商提供的 IP 核（比如 FIFO 或 BRAM），再把它的接口接到你自己写的模块上，体会\"接口不匹配\"是怎么调试的",
-      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/09-FPGA%E4%B8%8E%E6%95%B0%E5%AD%97%E9%80%BB%E8%BE%91/03-%E6%8E%A5%E5%8F%A3IP%E4%B8%8E%E8%BD%AF%E7%A1%AC%E5%8D%8F%E5%90%8C.md"
+      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/09-FPGA%E4%B8%8E%E6%95%B0%E5%AD%97%E9%80%BB%E8%BE%91/03-%E6%8E%A5%E5%8F%A3IP%E4%B8%8E%E8%BD%AF%E7%A1%AC%E5%8D%8F%E5%90%8C.md",
+      "localUrl": "content/doc-03-ip-197dfe9d2b0e.html"
     },
     "docs/10-硬件电路与PCB/01-电路与电子技术基础.md": {
       "doc": "docs/10-硬件电路与PCB/01-电路与电子技术基础.md",
@@ -4287,7 +4395,8 @@ window.ROADMAP_DATA = {
       "summary": "能看懂一张常见的 MCU 最小系统原理图，说清每个元件为什么在那里；面对一个异常波形，能判断问题出在供电、驱动还是信号链上。",
       "positions": "嵌入式硬件 · 硬件测试与验证 · 电源 · 全栈（软硬协同）",
       "practice": "找一份开源开发板的原理图（比如 STM32 最小系统板），逐个元件问自己\"能不能删掉\"。删不掉的，写清楚它防的是什么问题。",
-      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/10-%E7%A1%AC%E4%BB%B6%E7%94%B5%E8%B7%AF%E4%B8%8EPCB/01-%E7%94%B5%E8%B7%AF%E4%B8%8E%E7%94%B5%E5%AD%90%E6%8A%80%E6%9C%AF%E5%9F%BA%E7%A1%80.md"
+      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/10-%E7%A1%AC%E4%BB%B6%E7%94%B5%E8%B7%AF%E4%B8%8EPCB/01-%E7%94%B5%E8%B7%AF%E4%B8%8E%E7%94%B5%E5%AD%90%E6%8A%80%E6%9C%AF%E5%9F%BA%E7%A1%80.md",
+      "localUrl": "content/doc-01-cf326f10b748.html"
     },
     "docs/12-工程素养与交付/02-数据手册阅读方法.md": {
       "doc": "docs/12-工程素养与交付/02-数据手册阅读方法.md",
@@ -4297,7 +4406,8 @@ window.ROADMAP_DATA = {
       "summary": "拿到一颗没接触过的芯片，能在一小时内找到你需要的信息并着手写驱动，而不是从头读到尾",
       "positions": "MCU 驱动/BSP 工程师 · 硬件工程师 · 嵌入式软件工程师 · 全部硬件相关岗位",
       "practice": "随便挑一颗你没用过的传感器芯片，只读数据手册（不看任何例程），把它的初始化序列、读数据的流程和地址写出来，然后再去对照官方例程验证",
-      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/12-%E5%B7%A5%E7%A8%8B%E7%B4%A0%E5%85%BB%E4%B8%8E%E4%BA%A4%E4%BB%98/02-%E6%95%B0%E6%8D%AE%E6%89%8B%E5%86%8C%E9%98%85%E8%AF%BB%E6%96%B9%E6%B3%95.md"
+      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/12-%E5%B7%A5%E7%A8%8B%E7%B4%A0%E5%85%BB%E4%B8%8E%E4%BA%A4%E4%BB%98/02-%E6%95%B0%E6%8D%AE%E6%89%8B%E5%86%8C%E9%98%85%E8%AF%BB%E6%96%B9%E6%B3%95.md",
+      "localUrl": "content/doc-02-9a7876602a02.html"
     },
     "docs/10-硬件电路与PCB/02-原理图与PCB设计.md": {
       "doc": "docs/10-硬件电路与PCB/02-原理图与PCB设计.md",
@@ -4307,7 +4417,8 @@ window.ROADMAP_DATA = {
       "summary": "能独立完成一块两层板的原理图和 PCB 设计，知道布局布线的基本规则和常见错误",
       "positions": "硬件工程师 · 嵌入式软件工程师（需要自己做板时）· 电源工程师",
       "practice": "把你做过的某个模块（比如一块最小系统板或一个传感器转接板）从原理图开始画一遍，导出 Gerber 打样，焊出来点亮",
-      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/10-%E7%A1%AC%E4%BB%B6%E7%94%B5%E8%B7%AF%E4%B8%8EPCB/02-%E5%8E%9F%E7%90%86%E5%9B%BE%E4%B8%8EPCB%E8%AE%BE%E8%AE%A1.md"
+      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/10-%E7%A1%AC%E4%BB%B6%E7%94%B5%E8%B7%AF%E4%B8%8EPCB/02-%E5%8E%9F%E7%90%86%E5%9B%BE%E4%B8%8EPCB%E8%AE%BE%E8%AE%A1.md",
+      "localUrl": "content/doc-02-pcb-76a01320981c.html"
     },
     "docs/10-硬件电路与PCB/03-电源设计.md": {
       "doc": "docs/10-硬件电路与PCB/03-电源设计.md",
@@ -4317,7 +4428,8 @@ window.ROADMAP_DATA = {
       "summary": "能判断一块板子的供电方案为什么这么选，能算出一个稳压器的功耗和温升，能用示波器正确测出纹波。",
       "positions": "嵌入式硬件 · 电源 · 硬件测试与验证",
       "practice": "拿一块现成的开发板，把它的供电链路从输入到每一路输出画成一张框图，标出每级的拓扑、输入输出电压和估计电流，再找出哪一级最热。",
-      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/10-%E7%A1%AC%E4%BB%B6%E7%94%B5%E8%B7%AF%E4%B8%8EPCB/03-%E7%94%B5%E6%BA%90%E8%AE%BE%E8%AE%A1.md"
+      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/10-%E7%A1%AC%E4%BB%B6%E7%94%B5%E8%B7%AF%E4%B8%8EPCB/03-%E7%94%B5%E6%BA%90%E8%AE%BE%E8%AE%A1.md",
+      "localUrl": "content/doc-03-8f54fbd06b3a.html"
     },
     "docs/10-硬件电路与PCB/04-焊接与返修.md": {
       "doc": "docs/10-硬件电路与PCB/04-焊接与返修.md",
@@ -4327,7 +4439,8 @@ window.ROADMAP_DATA = {
       "summary": "能手工焊接常见的贴片和插件元件，能判断并处理虚焊、短路、立碑这些常见焊接缺陷",
       "positions": "硬件工程师 · 嵌入式软件工程师（开发阶段要自己改板）",
       "practice": "找一块废板和一堆元件，练三种封装：0805 电阻、LQFP 芯片、QFN 芯片（QFN 用钢网印锡膏加风枪，不是拿烙铁逐个引脚焊）。练到能焊 QFN 不连锡，你的手工能力就够用了",
-      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/10-%E7%A1%AC%E4%BB%B6%E7%94%B5%E8%B7%AF%E4%B8%8EPCB/04-%E7%84%8A%E6%8E%A5%E4%B8%8E%E8%BF%94%E4%BF%AE.md"
+      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/10-%E7%A1%AC%E4%BB%B6%E7%94%B5%E8%B7%AF%E4%B8%8EPCB/04-%E7%84%8A%E6%8E%A5%E4%B8%8E%E8%BF%94%E4%BF%AE.md",
+      "localUrl": "content/doc-04-d31612e56fb8.html"
     },
     "docs/10-硬件电路与PCB/05-信号完整性与EMC.md": {
       "doc": "docs/10-硬件电路与PCB/05-信号完整性与EMC.md",
@@ -4337,7 +4450,8 @@ window.ROADMAP_DATA = {
       "summary": "拿到一块出问题的板子，能按\"电源 — 地 — 回流路径 — 耦合路径\"的顺序排查，而不是换元件碰运气；能判断某个接口在什么条件下必须按传输线处理。",
       "positions": "嵌入式硬件工程师 · 硬件测试与验证工程师 · 电源工程师 · 电机控制工程师",
       "practice": "用手上的开发板，用示波器测一路 SPI 时钟或晶振的上升时间和过冲量，量出这条走线的长度，算一算它算不算传输线，再对照本篇判断这条线有没有风险。",
-      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/10-%E7%A1%AC%E4%BB%B6%E7%94%B5%E8%B7%AF%E4%B8%8EPCB/05-%E4%BF%A1%E5%8F%B7%E5%AE%8C%E6%95%B4%E6%80%A7%E4%B8%8EEMC.md"
+      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/10-%E7%A1%AC%E4%BB%B6%E7%94%B5%E8%B7%AF%E4%B8%8EPCB/05-%E4%BF%A1%E5%8F%B7%E5%AE%8C%E6%95%B4%E6%80%A7%E4%B8%8EEMC.md",
+      "localUrl": "content/doc-05-emc-7f5e9ea3235d.html"
     },
     "docs/10-硬件电路与PCB/06-打样量产与国产替代.md": {
       "doc": "docs/10-硬件电路与PCB/06-打样量产与国产替代.md",
@@ -4347,7 +4461,8 @@ window.ROADMAP_DATA = {
       "summary": "能说清一块板从\"打样\"走到\"量产\"中间要过哪些关，能整理出一份可以直接交给贴片厂的 BOM，并能对一个国产替代型号给出有依据、标明了不确定项的评估结论。",
       "positions": "嵌入式硬件 · 硬件测试与验证 · 全栈/小团队技术负责人 · 需要对接供应链的研发岗",
       "practice": "挑一块你熟悉的板子，把它的 BOM 按\"位号—料号—封装—关键参数—替代料—供货状态\"六个字段整理成一张表，再挑其中一颗芯片，找出一个国产同类并列出迁移需要重新验证的清单。",
-      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/10-%E7%A1%AC%E4%BB%B6%E7%94%B5%E8%B7%AF%E4%B8%8EPCB/06-%E6%89%93%E6%A0%B7%E9%87%8F%E4%BA%A7%E4%B8%8E%E5%9B%BD%E4%BA%A7%E6%9B%BF%E4%BB%A3.md"
+      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/10-%E7%A1%AC%E4%BB%B6%E7%94%B5%E8%B7%AF%E4%B8%8EPCB/06-%E6%89%93%E6%A0%B7%E9%87%8F%E4%BA%A7%E4%B8%8E%E5%9B%BD%E4%BA%A7%E6%9B%BF%E4%BB%A3.md",
+      "localUrl": "content/doc-06-b3a748cb854d.html"
     },
     "docs/12-工程素养与交付/05-生产交付与BOM管理.md": {
       "doc": "docs/12-工程素养与交付/05-生产交付与BOM管理.md",
@@ -4357,7 +4472,8 @@ window.ROADMAP_DATA = {
       "summary": "知道一个产品从\"我桌上这块能跑的板子\"到\"一千台出货\"之间要经过哪些环节，以及软件工程师在其中要配合做什么",
       "positions": "嵌入式软件工程师 · 硬件工程师 · 产品工程师 · 测试工程师 · 项目负责人",
       "practice": "给你的项目整理一份 BOM 表（型号、封装、数量、单价、供应商、是否常用料），并把所有需要写入的\"一机一参数\"（序列号、密钥、校准值）列出来，设计一个写入方案",
-      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/12-%E5%B7%A5%E7%A8%8B%E7%B4%A0%E5%85%BB%E4%B8%8E%E4%BA%A4%E4%BB%98/05-%E7%94%9F%E4%BA%A7%E4%BA%A4%E4%BB%98%E4%B8%8EBOM%E7%AE%A1%E7%90%86.md"
+      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/12-%E5%B7%A5%E7%A8%8B%E7%B4%A0%E5%85%BB%E4%B8%8E%E4%BA%A4%E4%BB%98/05-%E7%94%9F%E4%BA%A7%E4%BA%A4%E4%BB%98%E4%B8%8EBOM%E7%AE%A1%E7%90%86.md",
+      "localUrl": "content/doc-05-bom-3821ed268e5d.html"
     },
     "docs/11-工具仪器与仿真/01-测量仪器.md": {
       "doc": "docs/11-工具仪器与仿真/01-测量仪器.md",
@@ -4367,7 +4483,8 @@ window.ROADMAP_DATA = {
       "summary": "能独立用万用表判断通断与短路，用逻辑分析仪抓出一段串口/I2C 数据并指出时序错在哪，用示波器正确测出电源纹波。",
       "positions": "嵌入式硬件 · 嵌入式软件（MCU 方向） · 硬件测试与验证 · 电机控制",
       "practice": "拿一块现成的开发板，用逻辑分析仪抓一次串口输出，把波特率、数据位、校验位都读出来，再故意把波特率改成不匹配的值，看波形变成什么样。",
-      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/11-%E5%B7%A5%E5%85%B7%E4%BB%AA%E5%99%A8%E4%B8%8E%E4%BB%BF%E7%9C%9F/01-%E6%B5%8B%E9%87%8F%E4%BB%AA%E5%99%A8.md"
+      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/11-%E5%B7%A5%E5%85%B7%E4%BB%AA%E5%99%A8%E4%B8%8E%E4%BB%BF%E7%9C%9F/01-%E6%B5%8B%E9%87%8F%E4%BB%AA%E5%99%A8.md",
+      "localUrl": "content/doc-01-994fbbc92d0c.html"
     },
     "docs/11-工具仪器与仿真/02-调试器与烧录工具.md": {
       "doc": "docs/11-工具仪器与仿真/02-调试器与烧录工具.md",
@@ -4377,7 +4494,8 @@ window.ROADMAP_DATA = {
       "summary": "能独立接好一个调试器完成断点、单步、变量监视和调用栈回溯，遇到\"连不上芯片\"能按清单把原因定位出来。",
       "positions": "MCU 软件 · 嵌入式硬件 · 驱动/BSP · 硬件测试与验证 · 全栈/机器人",
       "practice": "用 ST-Link 或 DAP-Link 连上一块开发板，故意把 SWD 两个引脚配置成普通 GPIO 输出，亲身体会一次\"连不上\"，再按本篇的清单把它救回来。",
-      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/11-%E5%B7%A5%E5%85%B7%E4%BB%AA%E5%99%A8%E4%B8%8E%E4%BB%BF%E7%9C%9F/02-%E8%B0%83%E8%AF%95%E5%99%A8%E4%B8%8E%E7%83%A7%E5%BD%95%E5%B7%A5%E5%85%B7.md"
+      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/11-%E5%B7%A5%E5%85%B7%E4%BB%AA%E5%99%A8%E4%B8%8E%E4%BB%BF%E7%9C%9F/02-%E8%B0%83%E8%AF%95%E5%99%A8%E4%B8%8E%E7%83%A7%E5%BD%95%E5%B7%A5%E5%85%B7.md",
+      "localUrl": "content/doc-02-4684cea62710.html"
     },
     "docs/11-工具仪器与仿真/03-电路与系统仿真.md": {
       "doc": "docs/11-工具仪器与仿真/03-电路与系统仿真.md",
@@ -4387,7 +4505,8 @@ window.ROADMAP_DATA = {
       "summary": "能用仿真工具验证电路和算法，并知道仿真的结论在什么情况下可信、什么情况下不可信",
       "positions": "硬件工程师 · 电源工程师 · 电机控制工程师 · 嵌入式软件工程师",
       "practice": "用 LTspice 或类似工具仿真一个 RC 低通滤波器，扫一遍频响曲线，再实际搭出来用示波器测一次，对比两者的差异",
-      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/11-%E5%B7%A5%E5%85%B7%E4%BB%AA%E5%99%A8%E4%B8%8E%E4%BB%BF%E7%9C%9F/03-%E7%94%B5%E8%B7%AF%E4%B8%8E%E7%B3%BB%E7%BB%9F%E4%BB%BF%E7%9C%9F.md"
+      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/11-%E5%B7%A5%E5%85%B7%E4%BB%AA%E5%99%A8%E4%B8%8E%E4%BB%BF%E7%9C%9F/03-%E7%94%B5%E8%B7%AF%E4%B8%8E%E7%B3%BB%E7%BB%9F%E4%BB%BF%E7%9C%9F.md",
+      "localUrl": "content/doc-03-d4124220519e.html"
     },
     "docs/11-工具仪器与仿真/04-上位机与工具开发.md": {
       "doc": "docs/11-工具仪器与仿真/04-上位机与工具开发.md",
@@ -4397,7 +4516,8 @@ window.ROADMAP_DATA = {
       "summary": "能独立写一个上位机工具（串口调试、数据可视化、参数配置），知道什么时候该自己写工具、什么时候用现成的",
       "positions": "嵌入式软件工程师（MCU 方向） · 通信与物联网工程师 · 硬件测试/验证工程师 · 电机控制工程师",
       "practice": "给你自己的项目写一个上位机：通过串口收数据、画成曲线、能下发参数，界面丑一点没关系，能用就行",
-      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/11-%E5%B7%A5%E5%85%B7%E4%BB%AA%E5%99%A8%E4%B8%8E%E4%BB%BF%E7%9C%9F/04-%E4%B8%8A%E4%BD%8D%E6%9C%BA%E4%B8%8E%E5%B7%A5%E5%85%B7%E5%BC%80%E5%8F%91.md"
+      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/11-%E5%B7%A5%E5%85%B7%E4%BB%AA%E5%99%A8%E4%B8%8E%E4%BB%BF%E7%9C%9F/04-%E4%B8%8A%E4%BD%8D%E6%9C%BA%E4%B8%8E%E5%B7%A5%E5%85%B7%E5%BC%80%E5%8F%91.md",
+      "localUrl": "content/doc-04-3c2c34a3bff3.html"
     },
     "docs/12-工程素养与交付/01-需求分析与方案选型.md": {
       "doc": "docs/12-工程素养与交付/01-需求分析与方案选型.md",
@@ -4407,7 +4527,8 @@ window.ROADMAP_DATA = {
       "summary": "拿到一个模糊的需求时，能把它拆成可执行的技术指标，并据此做出有理有据的方案选择（而不是\"我会什么就用什么\"）",
       "positions": "嵌入式软件工程师 · 系统工程师 · 硬件工程师 · 项目负责人 · 方案公司工程师",
       "practice": "把你手上正在做或想做的项目，写一份一页纸的需求文档：功能清单、性能指标、成本上限、时间约束，然后列出至少两个可选方案并说明你选哪个、为什么",
-      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/12-%E5%B7%A5%E7%A8%8B%E7%B4%A0%E5%85%BB%E4%B8%8E%E4%BA%A4%E4%BB%98/01-%E9%9C%80%E6%B1%82%E5%88%86%E6%9E%90%E4%B8%8E%E6%96%B9%E6%A1%88%E9%80%89%E5%9E%8B.md"
+      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/12-%E5%B7%A5%E7%A8%8B%E7%B4%A0%E5%85%BB%E4%B8%8E%E4%BA%A4%E4%BB%98/01-%E9%9C%80%E6%B1%82%E5%88%86%E6%9E%90%E4%B8%8E%E6%96%B9%E6%A1%88%E9%80%89%E5%9E%8B.md",
+      "localUrl": "content/doc-01-2f50c1a351af.html"
     },
     "docs/12-工程素养与交付/03-文档·评审·版本发布.md": {
       "doc": "docs/12-工程素养与交付/03-文档·评审·版本发布.md",
@@ -4417,7 +4538,8 @@ window.ROADMAP_DATA = {
       "summary": "知道一个嵌入式项目该产出哪些文档、评审该怎么开、版本该怎么发，并能说清\"没有文档的项目\"会付出什么代价",
       "positions": "嵌入式软件工程师 · 系统工程师 · 项目负责人 · 汽车电子工程师 · 医疗设备软件工程师",
       "practice": "给你的项目补三份文档：一份接口说明（模块对外提供什么）、一份版本记录（每个版本改了什么）、一份问题清单（发现的问题和解决状态）",
-      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/12-%E5%B7%A5%E7%A8%8B%E7%B4%A0%E5%85%BB%E4%B8%8E%E4%BA%A4%E4%BB%98/03-%E6%96%87%E6%A1%A3%C2%B7%E8%AF%84%E5%AE%A1%C2%B7%E7%89%88%E6%9C%AC%E5%8F%91%E5%B8%83.md"
+      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/12-%E5%B7%A5%E7%A8%8B%E7%B4%A0%E5%85%BB%E4%B8%8E%E4%BA%A4%E4%BB%98/03-%E6%96%87%E6%A1%A3%C2%B7%E8%AF%84%E5%AE%A1%C2%B7%E7%89%88%E6%9C%AC%E5%8F%91%E5%B8%83.md",
+      "localUrl": "content/doc-03-0651408bd273.html"
     },
     "docs/12-工程素养与交付/04-功能安全与可靠性.md": {
       "doc": "docs/12-工程素养与交付/04-功能安全与可靠性.md",
@@ -4427,7 +4549,8 @@ window.ROADMAP_DATA = {
       "summary": "知道功能安全解决什么问题、ISO 26262 与 IEC 61508 的大致框架，能说出让你的产品更可靠的几类具体手段",
       "positions": "汽车电子工程师 · 医疗设备软件工程师 · 工业控制工程师 · 功能安全工程师",
       "practice": "给你的项目做一份简易 FMEA 表：列出 5 个可能的失效模式、各自的后果、严重程度、现有措施和补救措施",
-      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/12-%E5%B7%A5%E7%A8%8B%E7%B4%A0%E5%85%BB%E4%B8%8E%E4%BA%A4%E4%BB%98/04-%E5%8A%9F%E8%83%BD%E5%AE%89%E5%85%A8%E4%B8%8E%E5%8F%AF%E9%9D%A0%E6%80%A7.md"
+      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/12-%E5%B7%A5%E7%A8%8B%E7%B4%A0%E5%85%BB%E4%B8%8E%E4%BA%A4%E4%BB%98/04-%E5%8A%9F%E8%83%BD%E5%AE%89%E5%85%A8%E4%B8%8E%E5%8F%AF%E9%9D%A0%E6%80%A7.md",
+      "localUrl": "content/doc-04-a6aa12388ac3.html"
     },
     "docs/13-学习路线与项目实战/02-项目实战阶梯.md": {
       "doc": "docs/13-学习路线与项目实战/02-项目实战阶梯.md",
@@ -4437,7 +4560,8 @@ window.ROADMAP_DATA = {
       "summary": "知道该做什么项目、按什么顺序做、每个项目要练到什么程度才算过关",
       "positions": "全部（项目经历是所有岗位的共同硬通货）",
       "practice": "从本篇挑选一个高于你当前水平一级的项目立刻开始，不要等到\"学完再做\"",
-      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/13-%E5%AD%A6%E4%B9%A0%E8%B7%AF%E7%BA%BF%E4%B8%8E%E9%A1%B9%E7%9B%AE%E5%AE%9E%E6%88%98/02-%E9%A1%B9%E7%9B%AE%E5%AE%9E%E6%88%98%E9%98%B6%E6%A2%AF.md"
+      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/13-%E5%AD%A6%E4%B9%A0%E8%B7%AF%E7%BA%BF%E4%B8%8E%E9%A1%B9%E7%9B%AE%E5%AE%9E%E6%88%98/02-%E9%A1%B9%E7%9B%AE%E5%AE%9E%E6%88%98%E9%98%B6%E6%A2%AF.md",
+      "localUrl": "content/doc-02-0c626553614f.html"
     },
     "docs/13-学习路线与项目实战/03-资源地图.md": {
       "doc": "docs/13-学习路线与项目实战/03-资源地图.md",
@@ -4447,7 +4571,8 @@ window.ROADMAP_DATA = {
       "summary": "知道遇到问题时该去哪里找答案，不再只会\"百度一下\"",
       "positions": "全部",
       "practice": "从本篇里挑两个你还没用过的资源（比如某个芯片厂商的官方论坛和某个开源项目），注册并实际翻阅一次",
-      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/13-%E5%AD%A6%E4%B9%A0%E8%B7%AF%E7%BA%BF%E4%B8%8E%E9%A1%B9%E7%9B%AE%E5%AE%9E%E6%88%98/03-%E8%B5%84%E6%BA%90%E5%9C%B0%E5%9B%BE.md"
+      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/13-%E5%AD%A6%E4%B9%A0%E8%B7%AF%E7%BA%BF%E4%B8%8E%E9%A1%B9%E7%9B%AE%E5%AE%9E%E6%88%98/03-%E8%B5%84%E6%BA%90%E5%9C%B0%E5%9B%BE.md",
+      "localUrl": "content/doc-03-46e372250e0d.html"
     },
     "docs/13-学习路线与项目实战/04-求职准备.md": {
       "doc": "docs/13-学习路线与项目实战/04-求职准备.md",
@@ -4457,7 +4582,8 @@ window.ROADMAP_DATA = {
       "summary": "清楚自己该投哪些岗位、简历该怎么写、面试会被问什么、以及怎么回答才显得\"做过\"而不是\"背过\"",
       "positions": "全部",
       "practice": "按本篇的模板重写你的简历，把每一条项目经历都改写成\"做了什么 + 用了什么技术 + 遇到什么问题 + 怎么解决 + 结果如何\"",
-      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/13-%E5%AD%A6%E4%B9%A0%E8%B7%AF%E7%BA%BF%E4%B8%8E%E9%A1%B9%E7%9B%AE%E5%AE%9E%E6%88%98/04-%E6%B1%82%E8%81%8C%E5%87%86%E5%A4%87.md"
+      "url": "https://github.com/vow0328/embedded-learning-guide/blob/master/docs/13-%E5%AD%A6%E4%B9%A0%E8%B7%AF%E7%BA%BF%E4%B8%8E%E9%A1%B9%E7%9B%AE%E5%AE%9E%E6%88%98/04-%E6%B1%82%E8%81%8C%E5%87%86%E5%A4%87.md",
+      "localUrl": "content/doc-04-e3cc1633991a.html"
     }
   },
   "edges": [

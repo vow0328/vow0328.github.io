@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>11. 工具、仪器与仿真 · 嵌入式学习指南</title>
+  <meta name="description" content="11. 工具、仪器与仿真 · 嵌入式学习指南教程">
+  <link rel="stylesheet" href="../reader.css?v=20261219-1">
+</head>
+<body class="reader-page">
+  <header class="reader-topbar">
+    <a class="reader-brand" href="../">← 返回学习地图</a>
+    <span class="reader-kicker">教程</span>
+    <a class="reader-source" href="https://github.com/vow0328/embedded-learning-guide/blob/master/docs/11-%E5%B7%A5%E5%85%B7%E4%BB%AA%E5%99%A8%E4%B8%8E%E4%BB%BF%E7%9C%9F/README.md" target="_blank" rel="noopener">GitHub 原文 ↗</a>
+  </header>
+  <main class="reader-main">
+    <article class="reader-article" data-doc="docs/11-工具仪器与仿真/README.md">
+      <p class="reader-eyebrow">Embedded Learning Guide · Tutorial</p>
+      <h1>11. 工具、仪器与仿真</h1>
+<p><strong>这一章是工具书，不是教程。用到的时候回来查，不需要通读。</strong></p>
+<p>但有一句话值得放在最前面：<strong>会不会用仪器，是嵌入式工程师"靠猜"和"靠证据"的分界线。</strong></p>
+<p>一个逻辑分析仪抓到的波形，比盯着代码看半小时有用得多。很多"代码看着没问题、就是跑不起来"的情况，用仪器一看就能定位到是起始位错了、应答位没收到、还是时钟频率不对。</p>
+<div class="md-table-wrap"><table><thead><tr>
+<th>篇目</th>
+<th>内容</th>
+<th>难度</th>
+</tr></thead><tbody>
+<tr>
+<td><a href="./doc-01-994fbbc92d0c.html">11.1 测量仪器</a></td>
+<td>万用表、示波器（触发/波形测量/纹波噪声）、逻辑分析仪（I2C/SPI/UART 解码）、频谱分析仪、信号发生器、可调电源</td>
+<td>★★</td>
+</tr>
+<tr>
+<td><a href="./doc-02-4684cea62710.html">11.2 调试器与烧录工具</a></td>
+<td>J-Link/ST-Link/DAP-Link 的选择与使用、SWD 与 JTAG、GDB/OpenOCD、在线调试与断点、量产烧录</td>
+<td>★★</td>
+</tr>
+<tr>
+<td><a href="./doc-03-d4124220519e.html">11.3 电路与系统仿真</a></td>
+<td>SPICE、控制模型、处理器和协议仿真的用途与边界、无硬件学习路径、自动代码生成与 HIL</td>
+<td>★★★</td>
+</tr>
+<tr>
+<td><a href="./doc-04-3c2c34a3bff3.html">11.4 上位机与工具开发</a></td>
+<td>Qt、串口屏、LVGL、Web 上位机、Python 快速工具，各自适用场景</td>
+<td>★★</td>
+</tr>
+</tbody></table></div>
+<p><strong>11.4 和前三篇性质略有不同</strong>：前三篇讲的是"怎么用一个现成的工具"，11.4 讲的是一样动手能力——自己写工具。但它同样遵循这一章的规矩：<strong>等你手上有项目、真的需要它了再回来读。</strong> 没有需求驱动的工具开发，学完就忘。</p>
+<h2>适合谁</h2>
+<p>所有人。这一章的价值不在"读完"，而在"用的时候知道有这个东西"。</p>
+<h2>应该先买什么</h2>
+<p>如果预算有限，按这个优先级买：</p>
+<p><strong>顺序是：万用表 → 逻辑分析仪 → 调试器（ST-Link / DAP-Link）→ 可调限流电源 → 示波器。</strong> 前两件加起来不到一百块，却能解决绝大多数问题；示波器价格跳一个量级，留到真的需要看波形时再买——到那时候你也更清楚自己需要多少带宽、多少通道。<strong>理由、价格量级和取舍见 <a href="./doc-01-994fbbc92d0c.html">11.1 测量仪器</a> 的"预算有限，先买哪个"。</strong></p>
+<p><strong>注意：逻辑分析仪和示波器不能互相替代。</strong></p>
+<ul><li>逻辑分析仪只能看高低电平（数字信号），但通道多、能自动解码协议 → 查串口/I2C/SPI 时序用它</li><li>示波器能看真实电压波形（模拟信号），但通道少 → 查电源纹波、信号完整性、电机电流波形用它</li></ul>
+<h2>关于仿真</h2>
+<p>仿真在嵌入式学习里是最被忽视、实际价值又很高的一块。</p>
+<p><strong>它的价值不是替代实物，而是把"上硬件才能发现的问题"提前到电脑上发现。</strong> 比如调 PID 时，"改一个参数、烧一次板、看一次现象"是极其低效的循环；而在 Simulink 里你可以直接观察阶跃响应、超调量、调节时间，在真正上板之前心里就有数了。</p>
+<p><strong>但要记住仿真的边界</strong>：真实系统里还有噪声、延时、量化误差、参数漂移、摩擦、饱和、死区等非理想因素。仿真的作用是<strong>缩小排错范围</strong>，不是给出最终答案。怎么仿真、哪些量值得看、什么时候必须实测，<a href="./doc-03-d4124220519e.html">11.3 电路与系统仿真</a> 里逐条讲，这里不重复。</p>
+<hr class="md-rule">
+<p>本章目录：你在本章 ｜ 总目录：<a href="../">返回首页</a> 上一篇：<a href="./doc-06-b3a748cb854d.html">10.6 打样量产与国产替代</a> ｜ 下一篇：<a href="./doc-01-994fbbc92d0c.html">11.1 测量仪器</a></p>
+      <footer class="reader-footer">
+        <a href="https://github.com/vow0328/embedded-learning-guide/blob/master/docs/11-%E5%B7%A5%E5%85%B7%E4%BB%AA%E5%99%A8%E4%B8%8E%E4%BB%BF%E7%9C%9F/README.md" target="_blank" rel="noopener">在 GitHub 查看 Markdown 原文 ↗</a>
+      </footer>
+    </article>
+  </main>
+</body>
+</html>

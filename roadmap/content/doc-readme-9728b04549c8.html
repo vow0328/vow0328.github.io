@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>4. 实时操作系统 · 嵌入式学习指南</title>
+  <meta name="description" content="4. 实时操作系统 · 嵌入式学习指南教程">
+  <link rel="stylesheet" href="../reader.css?v=20261219-1">
+</head>
+<body class="reader-page">
+  <header class="reader-topbar">
+    <a class="reader-brand" href="../">← 返回学习地图</a>
+    <span class="reader-kicker">教程</span>
+    <a class="reader-source" href="https://github.com/vow0328/embedded-learning-guide/blob/master/docs/04-%E5%AE%9E%E6%97%B6%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F/README.md" target="_blank" rel="noopener">GitHub 原文 ↗</a>
+  </header>
+  <main class="reader-main">
+    <article class="reader-article" data-doc="docs/04-实时操作系统/README.md">
+      <p class="reader-eyebrow">Embedded Learning Guide · Tutorial</p>
+      <h1>4. 实时操作系统</h1>
+<p><strong>裸机开发在项目简单时非常高效，但当任务变多、时序变复杂、模块之间需要协调时，它的局限会越来越明显。</strong></p>
+<p>RTOS 存在的意义不是"让代码更高级"，而是解决三个具体问题：<strong>多任务怎么调度、共享资源怎么保护、模块之间怎么通信</strong>。学 RTOS 的重点不是背会多少个 API，而是理解"任务为什么这样划分、资源为什么要这样保护"。</p>
+<div class="md-table-wrap"><table><thead><tr>
+<th>篇目</th>
+<th>内容</th>
+<th>难度</th>
+</tr></thead><tbody>
+<tr>
+<td><a href="./doc-01-rtos-0bbb26127ac2.html">4.1 RTOS 概述与裸机局限</a></td>
+<td>裸机开发的三个硬伤、RTOS 能解决什么、实时性的真实含义、什么时候不该上 RTOS</td>
+<td>★★</td>
+</tr>
+<tr>
+<td><a href="./doc-02-freertos-7a7f8bcdb35a.html">4.2 FreeRTOS</a></td>
+<td>任务管理与调度机制、信号量/互斥量/队列/事件组/任务通知、时间管理、五种内存方案、中断与 RTOS 配合</td>
+<td>★★★</td>
+</tr>
+<tr>
+<td><a href="./doc-03-rt-thread-rtos-a424cfa67c80.html">4.3 RT-Thread 与其他 RTOS</a></td>
+<td>RT-Thread 的设备驱动框架、软件包生态、FinSH 命令行；Zephyr、uC/OS 简介；怎么选</td>
+<td>★★★</td>
+</tr>
+<tr>
+<td><a href="./doc-04-rtos-06f849acefab.html">4.4 RTOS 常见问题</a></td>
+<td>优先级反转与优先级继承、死锁、栈溢出的表现与检测、临界区与 <code>FromISR</code> API、tick 精度与低功耗冲突、多核 MCU</td>
+<td>★★★★</td>
+</tr>
+</tbody></table></div>
+<h2>适合谁</h2>
+<ul><li><strong>软件方向</strong>：全章必读。</li><li><strong>电机/控制方向</strong>：4.2 和 4.4 必读——控制任务被意外阻塞是电机项目最常见的诡异故障之一。</li><li><strong>硬件方向</strong>：可略过，但建议读 4.1 了解软件在忙什么。</li></ul>
+<h2>通读顺序建议</h2>
+<pre class="md-code"><code class="language-text">4.1 概述  →  4.2 FreeRTOS  →  动手把裸机项目改成多任务
+                                    ↓
+                          4.4 常见问题（出问题时反复回看）
+                                    ↓
+                          4.3 RT-Thread（项目变大后再看）</code></pre>
+<p><strong>4.4 建议不要一次读完，而是在你的 RTOS 项目出现诡异现象时回来查。</strong> 那里面每一条都是真实踩过的坑。</p>
+<p><strong>关于"要不要上 RTOS"</strong>：能不用的地方就别用。任务数少于 3 个、没有复杂时序协调的项目，裸机结构更简单、更好调试。RTOS 是解决问题的手段，不是能力的象征。</p>
+<hr class="md-rule">
+<p>本章目录：你在本章 ｜ 总目录：<a href="../">返回首页</a> 上一篇：<a href="./doc-07-bootloader-ota-c3f059bceedf.html">3.7 Bootloader 与 OTA 升级</a> ｜ 下一篇：<a href="./doc-01-rtos-0bbb26127ac2.html">4.1 RTOS 概述与裸机局限</a></p>
+      <footer class="reader-footer">
+        <a href="https://github.com/vow0328/embedded-learning-guide/blob/master/docs/04-%E5%AE%9E%E6%97%B6%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F/README.md" target="_blank" rel="noopener">在 GitHub 查看 Markdown 原文 ↗</a>
+      </footer>
+    </article>
+  </main>
+</body>
+</html>

@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>0.2 三条路线与技能依赖 · 嵌入式学习指南</title>
+  <meta name="description" content="0.2 三条路线与技能依赖 · 嵌入式学习指南教程">
+  <link rel="stylesheet" href="../reader.css?v=20261219-1">
+</head>
+<body class="reader-page">
+  <header class="reader-topbar">
+    <a class="reader-brand" href="../">← 返回学习地图</a>
+    <span class="reader-kicker">0.2</span>
+    <a class="reader-source" href="https://github.com/vow0328/embedded-learning-guide/blob/master/docs/00-%E5%AF%BC%E8%AF%BB/02-%E4%B8%89%E6%9D%A1%E8%B7%AF%E7%BA%BF%E4%B8%8E%E6%8A%80%E8%83%BD%E4%BE%9D%E8%B5%96.md" target="_blank" rel="noopener">GitHub 原文 ↗</a>
+  </header>
+  <main class="reader-main">
+    <article class="reader-article" data-doc="docs/00-导读/02-三条路线与技能依赖.md">
+      <p class="reader-eyebrow">Embedded Learning Guide · Tutorial</p>
+      <h1>0.2 三条路线与技能依赖</h1>
+<blockquote><p><strong>前置知识</strong>：<a href="./doc-01-4bb95530259f.html">0.1 嵌入式岗位图谱</a></p>
+<p><strong>掌握标准</strong>：能画出自己要走的那条路线的技能依赖链，并说清每一步的前置条件是什么。</p>
+<p><strong>对应岗位</strong>：全部（本篇决定你的阅读顺序）</p>
+<p><strong>练手建议</strong>：把下面属于你那条路线的技能表抄到自己的笔记里，每学完一项就打个勾，并补上"我做出了什么"。</p></blockquote>
+<h2>路线不是身份，是可随时切换的路径</h2>
+<p>先纠正一个很常见的心理负担：<strong>不要觉得"选了软件路线就永远是软件的人"。</strong></p>
+<p>嵌入式行业里，软件背景转硬件、硬件背景转软件、两边都做的人非常多。真实的职业路径通常不是"一开始就选对，然后一路走到底"，而是"先走一段，发现更感兴趣的分支，横向切过去"。</p>
+<p>所以这一篇的目标不是让你现在就做一个不可更改的决定，而是让你知道：<strong>每一条路线的第一步是什么、第二步依赖第一步的什么</strong>。各方向有共同的系统概念和工程方法，但所需深度不同；转方向时应保留已有积累，同时补齐新方向的专门基础。</p>
+<h2>三条路线的定义</h2>
+<div class="md-table-wrap"><table><thead><tr>
+<th>路线</th>
+<th>覆盖岗位</th>
+<th>特点</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>软件路线</strong></td>
+<td>MCU 软件、驱动/BSP、电机控制、物联网、Linux 应用/驱动、汽车电子</td>
+<td>岗位最多、门槛相对友好、对计算机基础要求高</td>
+</tr>
+<tr>
+<td><strong>硬件路线</strong></td>
+<td>嵌入式硬件、电源、硬件测试/验证</td>
+<td>岗位数量少一些但更稀缺、依赖动手条件和仪器、成长周期长</td>
+</tr>
+<tr>
+<td><strong>全栈路线</strong></td>
+<td>机器人/无人机整机、小团队技术负责人、创业型岗位</td>
+<td>软硬通吃、系统能力强、但每一样都不容易到顶尖</td>
+</tr>
+</tbody></table></div>
+<p>三条路线共享一些基础概念和工程方法，具体学习深度随岗位而变。FPGA 的数字逻辑也是一条独立专业方向，不必先完成 MCU 软件路线。</p>
+<h2>先学什么：所有方向共享的基础层</h2>
+<p>这份路线图容易被误读成“软件、硬件、全栈三选一”。更准确的理解是：不同岗位在同一组底层能力上分叉，先把公共能力补齐，换方向时才不会重新从零开始。</p>
+<div class="md-table-wrap"><table><thead><tr>
+<th>共同主题</th>
+<th>根据职责需要理解什么</th>
+<th>在本教程中的落点</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>内存与数据</strong></td>
+<td>能区分栈、堆、静态区和外设寄存器，知道缓冲区、队列和数据布局为什么影响可靠性</td>
+<td><a href="./doc-01-c-9defe33cd82c.html">1.1 C 语言</a> · <a href="./doc-02-7207ab893e90.html">1.2 数据结构与算法</a></td>
+</tr>
+<tr>
+<td><strong>并发与时间</strong></td>
+<td>能说明中断、DMA、任务和线程谁在什么时候运行，能识别竞态、阻塞和最坏延迟</td>
+<td><a href="./doc-04-e1378e2f08e1.html">2.4 中断系统与低功耗</a> · <a href="./doc-01-rtos-0bbb26127ac2.html">4.1 RTOS 概述</a></td>
+</tr>
+<tr>
+<td><strong>接口与时序</strong></td>
+<td>能读懂引脚、电平、供电、时序图和协议帧，知道软件配置与真实信号之间的边界</td>
+<td><a href="./doc-03-cfe8adc523b2.html">2.3 通用外设</a> · <a href="./doc-01-04d29b620bec.html">7.1 总线协议</a> · <a href="./doc-02-9a7876602a02.html">12.2 数据手册阅读方法</a></td>
+</tr>
+<tr>
+<td><strong>构建与依赖</strong></td>
+<td>能从命令行构建，知道工具链、SDK、库和链接脚本各自负责什么</td>
+<td><a href="./doc-02-5bc48173f271.html">3.2 构建系统与工具链</a></td>
+</tr>
+<tr>
+<td><strong>调试与测试</strong></td>
+<td>能用日志、断点、波形、测试用例和版本记录形成证据链，而不是只靠重刷代码</td>
+<td><a href="./doc-05-6d90e1496152.html">3.5 测试与验证</a> · <a href="./doc-06-e7b195c6fff1.html">3.6 调试方法论</a> · <a href="./doc-01-994fbbc92d0c.html">11.1 测量仪器</a></td>
+</tr>
+<tr>
+<td><strong>软硬件边界判断</strong></td>
+<td>能先判断问题属于代码、配置、连接、电气条件还是器件限制，再选择排查工具</td>
+<td><a href="./doc-01-cf326f10b748.html">10.1 电路与电子技术基础</a> · <a href="./doc-03-d4124220519e.html">11.3 电路与系统仿真</a></td>
+</tr>
+</tbody></table></div>
+<p>这些主题是各方向协作时的共同语言，并非所有岗位都要操作其中的每项工具。例如硬件设计者应理解固件和 DMA 对接口的要求，但不必以写任务调度器为入门目标；Linux 应用开发者需要理解进程与设备边界，不必先掌握 MCU 中断配置。</p>
+<h3>把共同主题连成一次数据传递</h3>
+<p>一个设备从接口接收数据，再交给程序处理时，数据可能经过外设寄存器、DMA、内存缓冲区和处理任务。不同方向关心的侧重点不同，却在同一条链路上相遇：</p>
+<ol><li><strong>接口先约定清楚。</strong> 从数据手册确认供电、电平、引脚复用、时钟边沿与数据格式；软件设置正确不代表线上的电压和时序正确。</li><li><strong>明确数据由谁写、谁读。</strong> 中断、DMA 和任务可能在不同时间访问同一缓冲区；规定数据所有权和交接时机，避免读取到尚未写完的数据。有缓存的平台还要核对 DMA 与 CPU 的缓存一致性要求。</li><li><strong>明确时间约束。</strong> 中断只负责紧急的采集或通知，后续处理何时完成取决于任务调度、占用时间和缓冲容量。平均速度够用不代表峰值到来时不会溢出。</li><li><strong>用不同证据缩小问题。</strong> 先确认电源和信号，再看外设状态、缓冲数据、任务日志和构建版本。硬件波形正常而缓冲区异常，就把排查范围收窄到外设配置、DMA 和内存交接。</li></ol>
+<p>这里的<strong>并发</strong>指多个执行活动在时间上交错或同时推进；它不仅存在于 RTOS，也存在于主循环与中断、Linux 进程与驱动、FPGA 的并行逻辑之间。<code>volatile</code> 不能代替原子操作、同步或缓存维护：要根据平台和访问者选择临界区、队列、锁、内存屏障或 DMA 同步接口，具体机制见 <a href="./doc-01-rtos-0bbb26127ac2.html">4.1 RTOS 概述</a> 和 <a href="./doc-03-ip-197dfe9d2b0e.html">9.3 软硬协同</a>。</p>
+<h2>各方向的最小起点</h2>
+<p>开始学习前，先按目标方向准备最小条件。<strong>“没有东西就先买一块 MCU 开发板”只适用于 MCU/固件入门，不适用于所有读者。</strong></p>
+<div class="md-table-wrap"><table><thead><tr>
+<th>方向</th>
+<th>可以先用什么开始</th>
+<th>什么时候必须接触实物</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>MCU / 固件</strong></td>
+<td>开发板、调试器、USB 转串口、万用表；先完成 GPIO、串口和一个采集链路</td>
+<td>验证真实电平、复位、时序、功耗和外设容差时</td>
+</tr>
+<tr>
+<td><strong>嵌入式 Linux</strong></td>
+<td>PC、Linux 或 WSL、交叉编译器、QEMU；先练命令行、应用、设备模型和构建</td>
+<td>验证设备树与真实外设、启动介质、驱动时序和板级电气条件时</td>
+</tr>
+<tr>
+<td><strong>物联网</strong></td>
+<td>PC、串口工具、网络抓包工具、本地 MQTT/HTTP 服务或模拟设备</td>
+<td>验证无线覆盖、低功耗、断网恢复、射频和真实传感器时</td>
+</tr>
+<tr>
+<td><strong>FPGA / 数字逻辑</strong></td>
+<td>RTL 编辑器、仿真器和波形查看器；先写时序图、状态机；选定器件后用综合与实现工具检查资源和时序约束</td>
+<td>验证实际引脚连接、时钟质量、板级接口和环境影响时</td>
+</tr>
+<tr>
+<td><strong>硬件 / PCB</strong></td>
+<td>原理图工具、SPICE 仿真、数据手册和开源封装库</td>
+<td>验证上电时序、纹波、信号完整性、焊接和 EMC 时</td>
+</tr>
+<tr>
+<td><strong>控制 / 运动</strong></td>
+<td>MATLAB/Octave 或其他数据分析工具，先用模型和离线数据调算法</td>
+<td>验证摩擦、负载、饱和、温升、机械间隙和最终控制性能时</td>
+</tr>
+</tbody></table></div>
+<p>先在电脑上建立模型、编译环境或仿真闭环，可以减少等待硬件的空档；但涉及电气、时序、功耗和物理负载的结论，最终都要回到真实系统验证。</p>
+<h2>技能依赖关系图</h2>
+<h3>软件路线的依赖链</h3>
+<pre class="md-code"><code class="language-mermaid">flowchart TD
+    C[&quot;C 语言&lt;br/&gt;指针 · 内存 · 位操作&quot;] --&gt; MCU[&quot;MCU 与外设&lt;br/&gt;GPIO/UART/SPI/I2C/TIM/ADC/DMA&quot;]
+    C --&gt; DS[&quot;数据结构与算法&lt;br/&gt;环形缓冲区 · 状态机 · 查表&quot;]
+    CS[&quot;计算机组成原理&lt;br/&gt;存储层次 · 总线 · 中断机制&quot;] --&gt; MCU
+    MCU --&gt; INT[&quot;中断与 DMA&lt;br/&gt;优先级 · 抢占 · 零拷贝搬运&quot;]
+    MCU --&gt; COMM[&quot;通信协议&lt;br/&gt;时序图 · 帧格式 · 校验&quot;]
+    INT --&gt; RTOS[&quot;RTOS&lt;br/&gt;任务 · 同步 · 通信&quot;]
+    OS[&quot;操作系统原理&lt;br/&gt;调度 · 同步 · 死锁&quot;] --&gt; RTOS
+    COMM --&gt; IOT[&quot;通信与物联网&lt;br/&gt;CAN · 无线 · MQTT · 云平台&quot;]
+    C --&gt; ARCH[&quot;代码架构与分层&lt;br/&gt;应用/设备/驱动/硬件 · 模块解耦&quot;]
+    MCU --&gt; BOOT[&quot;Bootloader 与 OTA&lt;br/&gt;按产品需要学习&quot;]
+    MCU --&gt; DBG[&quot;调试与故障定位&lt;br/&gt;HardFault · 栈溢出 · 死机&quot;]
+    DBG --&gt; BOOT
+    INT --&gt; MOTOR[&quot;电机控制&lt;br/&gt;电机原理 · 驱动 · 反馈与控制&quot;]
+    CTRL[&quot;控制与算法&lt;br/&gt;PID · 滤波 · 状态估计&quot;] --&gt; MOTOR
+    HW[&quot;电路与硬件基础&lt;br/&gt;看得懂原理图 · 会用示波器&quot;] --&gt; MOTOR
+    CS --&gt; LINUX[&quot;Linux 基础&lt;br/&gt;命令行 · 系统编程 · 构建&quot;]
+    OS --&gt; LINUX
+    LINUX --&gt; LAPP[&quot;Linux 应用&lt;br/&gt;进程线程 · IPC · 网络&quot;]
+    LINUX --&gt; LDRIVER[&quot;Linux 驱动&lt;br/&gt;设备树 · 内核驱动 · 调试&quot;]
+    LINUX --&gt; LPORT[&quot;Linux 系统移植&lt;br/&gt;启动链 · 内核配置 · 根文件系统&quot;]</code></pre>
+<p>图中展示常见学习依赖，不要求走遍每条分支：代码分层也适用于裸机和 Linux 项目；RTOS 和 OTA 按项目需要学习。Linux 应用、驱动和系统移植可按岗位选择，实际工作中也可能交叉。电机控制的 FOC、SVPWM 与无感观测器属于特定方案的深入内容。</p>
+<p><strong>几个关键的依赖关系，值得单独强调：</strong></p>
+<ol><li><strong>不学调试方法论，项目永远停在"能跑就行"。</strong> 大部分人的技术停滞不是因为不会新技术，而是因为遇到问题只会"改代码试试"。能定位 HardFault、能查栈溢出，是水平的分水岭。</li><li><strong>不同方向对硬件深度的要求不同，但所有嵌入式软件方向都需要基本的软硬件边界判断。</strong> 电机控制需要进一步看懂功率级、采样链路和波形；MCU、物联网和 Linux 方向至少要能读懂接口、电平、供电和时序，并能用仪器排除接线与电气问题。</li><li><strong>Linux 和 RTOS 是两条平行的分支，不是先后关系。</strong> 有人先学 RTOS，有人直接做 Linux，都可以。它们背后的操作系统原理是共用的，先把原理学了，两边都会快。</li></ol>
+<h3>硬件路线的依赖链</h3>
+<pre class="md-code"><code class="language-mermaid">flowchart TD
+    ELEC[&quot;电路与电子技术&lt;br/&gt;欧姆定律 · 运放 · 三极管/MOS · 数字逻辑&quot;] --&gt; DS[&quot;数据手册阅读&lt;br/&gt;引脚 · 电气参数 · 推荐电路 · 时序图&quot;]
+    ELEC --&gt; EDA[&quot;EDA 工具&lt;br/&gt;立创EDA / AD / KiCad&quot;]
+    DS --&gt; EDA
+    EDA --&gt; SCH[&quot;原理图设计&lt;br/&gt;电源优先 · 去耦 · 网络标号&quot;]
+    SCH --&gt; PCB[&quot;PCB 设计&lt;br/&gt;布局 · 布线 · 铺铜 · 接地 · DRC&quot;]
+    PCB --&gt; WELD[&quot;焊接与返修&lt;br/&gt;直插 · 贴片 · 密脚芯片&quot;]
+    WELD --&gt; MEAS[&quot;仪器与测量&lt;br/&gt;万用表 · 示波器 · 逻辑分析仪&quot;]
+    MEAS --&gt; HWDBG[&quot;硬件调试&lt;br/&gt;上电时序 · 纹波 · 信号质量&quot;]
+    ELEC --&gt; POWER[&quot;电源设计&lt;br/&gt;LDO · Buck/Boost · 环路 · 保护&quot;]
+    POWER --&gt; SI[&quot;信号完整性与 EMC&lt;br/&gt;反射 · 串扰 · 回流 · 整改&quot;]
+    PCB --&gt; SI
+    HWDBG --&gt; DELIVER[&quot;打样量产与交付&lt;br/&gt;Gerber · BOM · 测试工装&quot;]
+    SI --&gt; DELIVER
+    POWER --&gt; DELIVER</code></pre>
+<p><strong>几个关键的依赖关系：</strong></p>
+<ol><li><strong>数据手册阅读是硬件路线的第一道分水岭。</strong> 不会看数据手册，画原理图只能抄参考设计，出了问题无从下手。这一项在软件路线里同样重要（见 <a href="./doc-02-9a7876602a02.html">12.2</a>）。</li><li><strong>焊接和测量是"动手前提"，不是可选项。</strong> 硬件的问题大部分要靠"测"出来，而不是"想"出来。没有仪器和焊接能力，学了再多理论也只能纸上谈兵。</li><li><strong>电源设计是硬件里相对独立的一支。</strong> 数字电路做得好不等于会做电源，两者的知识几乎不重叠。想走电源方向，需要单独投入。</li><li><strong>EMC 是经验学科。</strong> 它的理论并不复杂，但整改靠的是经验和案例积累，通常需要在真实项目里踩过坑才学得会。</li></ol>
+<h3>全栈路线</h3>
+<p>全栈不是"前面两条路的并集"，而是<strong>在两条路各掌握一个足够的子集，重点是理解交界处</strong>：</p>
+<pre class="md-code"><code class="language-text">软件侧：编程 + 目标平台和接口 + 调试方法论；RTOS 按项目需要学习
+硬件侧：看得懂原理图 + 会用仪器 + 能画简单板 + 焊接        （够用即可，不必会做电源）
+交界处：软硬件联合调试 · 系统方案选型 · 性能与成本权衡      ← 这才是全栈的核心竞争力</code></pre>
+<p><strong>全栈路线的陷阱</strong>：很多人把它理解成"什么都要学到精通"，结果三年过去每一样都停在入门。正确的做法是——<strong>纵向至少有一项要到能做项目的深度，横向的其他项到"能对话"的深度</strong>。没有纵向深度的人，在任何一个岗位上都不占优势。</p>
+<h2>三条路线的阅读顺序</h2>
+<p>下面的“软件路线”以 MCU 固件为例；Linux、FPGA 等可从对应章节起步。<strong>带 ★ 的是这一示例路线的重点，其余按方向选读；RTOS、Bootloader 与 OTA 也应根据目标项目选择，不是所有 MCU 项目的前提。</strong></p>
+<h3>软件路线</h3>
+<div class="md-table-wrap"><table><thead><tr>
+<th>阶段</th>
+<th>读什么</th>
+<th>学完能做什么</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>打地基</strong></td>
+<td><a href="./doc-01-c-9defe33cd82c.html">1.1 C 语言</a> ★ · <a href="./doc-02-7207ab893e90.html">1.2 数据结构与算法</a> ★ · <a href="./doc-03-bd32d7dc40e7.html">1.3 计算机组成与操作系统原理</a> ★</td>
+<td>写得出规范的 C 代码，说得清程序从源码到运行发生了什么；1.2 和 1.3 是定位篇，告诉你这三门课在本教程哪几篇展开</td>
+</tr>
+<tr>
+<td><strong>入门 MCU</strong></td>
+<td><a href="./doc-01-e73db3807c55.html">2.1 单片机平台选型</a> ★ · <a href="./doc-02-cortex-m-6ff6d335a493.html">2.2 Cortex-M 内核与启动流程</a> ★ · <a href="./doc-03-cfe8adc523b2.html">2.3 通用外设</a> ★ · <a href="./doc-04-e1378e2f08e1.html">2.4 中断系统与低功耗</a> ★</td>
+<td>能独立用 HAL 库驱动常用外设，做出第一个小项目</td>
+</tr>
+<tr>
+<td><strong>学会说话</strong></td>
+<td><a href="./doc-01-04d29b620bec.html">7.1 总线协议</a> ★ · <a href="./doc-01-994fbbc92d0c.html">11.1 测量仪器</a> ★</td>
+<td>能打通 MCU 与传感器/模块/上位机的通信，并验证时序</td>
+</tr>
+<tr>
+<td><strong>学会工程</strong></td>
+<td><a href="./doc-01-9d9546c36bab.html">3.1 代码架构与分层</a> ★ · <a href="./doc-02-5bc48173f271.html">3.2 构建系统与工具链</a> ★ · <a href="./doc-03-git-fc6622af4564.html">3.3 Git</a> ★ · <a href="./doc-06-e7b195c6fff1.html">3.6 调试方法论</a> ★；按需求选读 <a href="./doc-07-bootloader-ota-c3f059bceedf.html">3.7 Bootloader 与 OTA</a> · <a href="./doc-05-flash-de9253e3e39f.html">2.5 Flash 存储与参数管理</a></td>
+<td>代码能维护、能协作、能定位故障；有升级需求时再学习相应方案</td>
+</tr>
+<tr>
+<td><strong>按需学习 RTOS</strong></td>
+<td><a href="./doc-01-rtos-0bbb26127ac2.html">4.1 RTOS 概述</a> · <a href="./doc-02-freertos-7a7f8bcdb35a.html">4.2 FreeRTOS</a> · <a href="./doc-04-rtos-06f849acefab.html">4.4 RTOS 常见问题</a></td>
+<td>使用 RTOS 时能设计多任务系统，识别优先级反转和栈溢出等问题</td>
+</tr>
+<tr>
+<td><strong>按方向补算法</strong></td>
+<td><a href="./doc-01-9d85d13ef144.html">5.1 常见算法总览</a> · <a href="./doc-05-df554464b36d.html">5.5 数据处理与校验</a>；控制方向再读 <a href="./doc-02-8db615d3a2e0.html">5.2 控制算法</a>、<a href="./doc-03-e1d7ba8344ea.html">5.3 滤波与姿态解算</a>、<a href="./doc-04-e2bfa3088a69.html">5.4 运动规划与运动学</a></td>
+<td>能按项目需求选用数据处理方法；控制方向进一步分析和调试闭环</td>
+</tr>
+<tr>
+<td><strong>选方向</strong></td>
+<td>电机 → <a href="./doc-readme-7dfe587fe130.html">第 6 章</a> ｜ 物联网 → <a href="./doc-readme-fe1f673dcc6e.html">第 7 章</a> ｜ Linux → <a href="./doc-readme-c333f99529f2.html">第 8 章</a></td>
+<td>在某个具体方向上有可讲的项目</td>
+</tr>
+<tr>
+<td><strong>找工作</strong></td>
+<td><a href="./doc-02-0c626553614f.html">13.2 项目实战阶梯</a> · <a href="./doc-04-e3cc1633991a.html">13.4 求职准备</a></td>
+<td>简历上有项目，面试能讲清楚</td>
+</tr>
+</tbody></table></div>
+<h3>硬件路线</h3>
+<div class="md-table-wrap"><table><thead><tr>
+<th>阶段</th>
+<th>读什么</th>
+<th>学完能做什么</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>懂理论</strong></td>
+<td><a href="./doc-01-cf326f10b748.html">10.1 电路与电子技术基础</a> ★ · <a href="./doc-02-9a7876602a02.html">12.2 数据手册阅读方法</a> ★</td>
+<td>能看懂原理图和数据手册，理解每个模块在干什么</td>
+</tr>
+<tr>
+<td><strong>会画板</strong></td>
+<td><a href="./doc-02-pcb-76a01320981c.html">10.2 原理图与 PCB 设计</a> ★</td>
+<td>能独立画出一块能用的两层板并下单打样</td>
+</tr>
+<tr>
+<td><strong>动手</strong></td>
+<td><a href="./doc-04-d31612e56fb8.html">10.4 焊接与返修</a> ★ · <a href="./doc-01-994fbbc92d0c.html">11.1 测量仪器</a> ★</td>
+<td>能把板子焊出来、上电、用仪器测出问题</td>
+</tr>
+<tr>
+<td><strong>进阶层</strong></td>
+<td><a href="./doc-03-8f54fbd06b3a.html">10.3 电源设计</a> · <a href="./doc-05-emc-7f5e9ea3235d.html">10.5 信号完整性与 EMC</a> · <a href="./doc-06-b3a748cb854d.html">10.6 打样量产与国产替代</a></td>
+<td>能设计电源方案、处理 EMC 问题、支撑量产</td>
+</tr>
+<tr>
+<td><strong>补软件</strong></td>
+<td><a href="./doc-03-cfe8adc523b2.html">2.3 通用外设</a> · <a href="./doc-06-e7b195c6fff1.html">3.6 调试方法论</a></td>
+<td>能和软件工程师对话，联合定位软硬件交界的问题</td>
+</tr>
+</tbody></table></div>
+<h3>全栈路线</h3>
+<p>按软件路线的<strong>第 1~3 阶段</strong>走完，然后：</p>
+<ul><li>硬件侧补：<a href="./doc-01-cf326f10b748.html">10.1</a> · <a href="./doc-02-pcb-76a01320981c.html">10.2</a> · <a href="./doc-04-d31612e56fb8.html">10.4</a> · <a href="./doc-01-994fbbc92d0c.html">11.1</a></li><li>交界处：<a href="./doc-06-e7b195c6fff1.html">3.6 调试方法论</a> ★ ★ · <a href="./doc-02-3b7ff3b3fccc.html">6.2 电机驱动电路</a> · <a href="./doc-01-2f50c1a351af.html">12.1 需求分析与方案选型</a></li><li>系统视角：<a href="./doc-02-0c626553614f.html">13.2 项目实战阶梯</a> ★</li></ul>
+<h2>什么时候该切换路线</h2>
+<p>路线切换的信号通常不是"我学不会了"，而是下面这几种：</p>
+<div class="md-table-wrap"><table><thead><tr>
+<th>信号</th>
+<th>说明</th>
+<th>建议</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>做项目时只对某一环特别来劲</strong></td>
+<td>比如调试电路时特别有耐心，写业务逻辑就犯困</td>
+<td>往那个方向切，兴趣是可持续性最强的驱动力</td>
+</tr>
+<tr>
+<td><strong>卡在同一个地方反复受挫</strong></td>
+<td>比如总是搞不定时序问题，查了资料也没用</td>
+<td>退回上一层的依赖项补课（多半是基础层缺了东西），而不是硬啃</td>
+</tr>
+<tr>
+<td><strong>发现自己的岗位天花板到了</strong></td>
+<td>比如做应用很多年，想往内核走</td>
+<td>横向扩展，补齐依赖链上的缺口再跳</td>
+</tr>
+<tr>
+<td><strong>方向本身在收缩</strong></td>
+<td>某些技术方向会随产业周期冷热</td>
+<td>观察招聘市场的关键词变化，提前 1~2 年做准备</td>
+</tr>
+</tbody></table></div>
+<p><strong>不建议切换的情况</strong>：因为"听说另一个方向工资高"而切。薪资差异通常来自<strong>你在某个方向的深度</strong>，而不是方向本身。一个方向做到前 20% 的人，收入普遍高于另一个方向的中位数。</p>
+<h2>学习建议</h2>
+<ol><li><strong>不要按目录顺序读。</strong> 本篇给出的顺序是依赖顺序，不是阅读顺序。每个阶段都可以只读你当下用得到的那几篇。</li><li><strong>每个阶段都要有产出。</strong> 没有产出的学习等于没学。每一篇的篇头都有"练手建议"，照着做。</li><li><strong>基础层不要跳。</strong> 第 1 章看着最枯燥、最不"嵌入式"，但它决定了你后面能走多远。一个 C 语言和内存布局扎实的人，学任何 MCU 都是几天的事。</li><li><strong>读不懂就是这一篇的问题。</strong> 前置知识列的是读懂本篇<strong>必须</strong>先会的东西——不是"建议也读读"，照它补完就应该能读懂本篇；跳着读进来也一样，照着补即可。如果前置满足了、也按顺序读了，某一段还是卡住，那是这一段没写清楚，<strong>请直接提 Issue</strong>，别记成"暂时不懂，以后再回来看"——那等于把这一篇的表述缺口当成了你的进度问题。</li><li><strong>一年一次复盘。</strong> 对照本篇的路线表，看看自己走到了哪、哪些技能是"以为会了其实不会"。这个动作比多学一个技术点有用。</li></ol>
+<h2>小节总结</h2>
+<p>三条路线共享同一个基础层，从核心层开始分叉。软件路线岗位最多、依赖计算机基础；硬件路线门槛在动手条件和仪器；全栈路线的价值不在"什么都会"，而在<strong>理解软硬件交界处</strong>——那正是这个行业最缺的能力。</p>
+<p>依赖图里最重要的两条信息：<strong>调试方法论是水平分水岭</strong>、<strong>硬件基础的深度要按方向递进，但软硬件边界判断是所有嵌入式岗位的共同能力</strong>。</p>
+<p>路线可以随时切换，嵌入式各方向的基础层高度共用，换方向的成本远低于你的想象。真正该避免的不是"选错方向"，而是"在没有方向的时候原地纠结"。</p>
+<hr class="md-rule">
+<p>本章目录：<a href="./doc-readme-5cbe10112cee.html">0. 导读</a> ｜ 总目录：<a href="../">返回首页</a> 上一篇：<a href="./doc-01-4bb95530259f.html">0.1 嵌入式岗位图谱</a> ｜ 下一篇：<a href="./doc-03-93e06c4f352d.html">0.3 怎么用这份教程</a></p>
+      <footer class="reader-footer">
+        <a href="https://github.com/vow0328/embedded-learning-guide/blob/master/docs/00-%E5%AF%BC%E8%AF%BB/02-%E4%B8%89%E6%9D%A1%E8%B7%AF%E7%BA%BF%E4%B8%8E%E6%8A%80%E8%83%BD%E4%BE%9D%E8%B5%96.md" target="_blank" rel="noopener">在 GitHub 查看 Markdown 原文 ↗</a>
+      </footer>
+    </article>
+  </main>
+</body>
+</html>

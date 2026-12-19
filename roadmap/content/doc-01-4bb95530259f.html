@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>0.1 嵌入式岗位图谱 · 嵌入式学习指南</title>
+  <meta name="description" content="0.1 嵌入式岗位图谱 · 嵌入式学习指南教程">
+  <link rel="stylesheet" href="../reader.css?v=20261219-1">
+</head>
+<body class="reader-page">
+  <header class="reader-topbar">
+    <a class="reader-brand" href="../">← 返回学习地图</a>
+    <span class="reader-kicker">0.1</span>
+    <a class="reader-source" href="https://github.com/vow0328/embedded-learning-guide/blob/master/docs/00-%E5%AF%BC%E8%AF%BB/01-%E5%B5%8C%E5%85%A5%E5%BC%8F%E5%B2%97%E4%BD%8D%E5%9B%BE%E8%B0%B1.md" target="_blank" rel="noopener">GitHub 原文 ↗</a>
+  </header>
+  <main class="reader-main">
+    <article class="reader-article" data-doc="docs/00-导读/01-嵌入式岗位图谱.md">
+      <p class="reader-eyebrow">Embedded Learning Guide · Tutorial</p>
+      <h1>0.1 嵌入式岗位图谱</h1>
+<blockquote><p><strong>前置知识</strong>：无。本篇是全篇导读的起点，建议先读这一篇再决定往下看什么。</p>
+<p><strong>掌握标准</strong>：能说清嵌入式行业有哪些岗位、每个岗位大致做什么、自己目前最想走哪个方向。</p>
+<p><strong>对应岗位</strong>：全部（本篇即岗位地图本身）</p>
+<p><strong>练手建议</strong>：读完本篇后，去招聘网站搜索其中 2~3 个岗位，各看 10 份 JD，把反复出现的关键词抄下来，和本篇的技能表对照。</p></blockquote>
+<h2>嵌入式到底是一个什么行业</h2>
+<p>很多人对嵌入式的第一印象是"写单片机的"，这个印象不算错，但远远不够。</p>
+<p>嵌入式系统的定义是：<strong>嵌入到某个设备内部、为特定功能服务的计算机系统</strong>。它和 PC、服务器最大的区别在于——它不是通用计算机，它只干一件事，但要把这件事干得足够可靠、足够便宜、足够省电。你身边的每一个带电的东西几乎都包含嵌入式系统：空调、洗衣机、电动车、路由器、扫地机器人、无人机、血压计、电梯、光伏逆变器、汽车的每一个 ECU。</p>
+<p>这个"什么设备都要用"的特性，决定了嵌入式行业的岗位分布非常分散。同样叫"嵌入式工程师"，做空调主控的和做汽车域控制器的，日常用的技术栈可能只有一半重合。所以<strong>先搞清楚岗位地图，比急着学某个具体技术点重要得多</strong>——因为不同岗位的学习路径差别很大，走错方向的成本是几个月。</p>
+<blockquote><p><strong>说明</strong>：下面的岗位划分是行业常见形态的归纳，不是标准分类。不同公司（尤其是大厂和中小厂）的岗位边界差别很大，很多小公司一个人要干三个岗位的活。这里给出的是"典型画像"，用来帮你建立方向感，不要当成教条。</p></blockquote>
+<h2>技术体系的三层结构</h2>
+<p>在讲岗位之前，先看技术本身是怎么分层的。图中列的是各方向可能用到的知识，并非每个岗位都要学完所有方框；具体深度和学习顺序要看目标岗位。</p>
+<pre class="md-code"><code class="language-mermaid">flowchart TD
+    subgraph L3[&quot;方向层 · 决定你去哪个岗位&quot;]
+        D1[电机与运动控制]
+        D2[通信与物联网]
+        D3[嵌入式 Linux]
+        D4[FPGA 与数字逻辑]
+        D5[汽车电子]
+        D6[电源与功率电子]
+        D7[边缘 AI 与视觉]
+    end
+    subgraph L2[&quot;核心层 · 按方向选择的工程能力&quot;]
+        C1[MCU 与外设]
+        C2[RTOS 与并发]
+        C3[通信协议]
+        C4[控制与算法]
+        C5[调试与故障定位]
+        C6[PCB 设计与焊接]
+    end
+    subgraph L1[&quot;基础层 · 决定你的天花板&quot;]
+        B1[C 语言与数据结构]
+        B2[计算机体系结构]
+        B3[电路与电子技术]
+        B4[操作系统原理]
+    end
+    L1 --&gt; L2 --&gt; L3</code></pre>
+<p>这张图表达的是<strong>基础支撑实践</strong>，不是每个方框都要按顺序学完。MCU 软件可能重点学习外设和并发，Linux 应用更侧重系统编程，硬件岗位则更侧重电路与测量；调试能力贯穿各方向。</p>
+<p>如果直接学习某个方向的进阶技术（比如 FOC、Linux 驱动、深度学习部署），却跳过它需要的基础和工程能力，就容易遇到"看得懂教程，自己做不出来"的问题。遇到困难时，回过头补对应的前置知识即可。</p>
+<h2>岗位图谱</h2>
+<p>嵌入式岗位大致分成软件、硬件两大块，外加几个横跨两边的角色。</p>
+<blockquote><p><strong>说明</strong>：下面列出各岗位常用的技能和对应章节，不同公司与产品的要求会有差别。软件方向可根据岗位选读 <a href="./doc-readme-9d856c00db82.html">第 1 章</a> ~ <a href="./doc-readme-9728b04549c8.html">第 4 章</a> 与 <a href="./doc-readme-fe1f673dcc6e.html">第 7 章</a>；例如 RTOS 是 MCU 多任务系统的重要知识，但不是 Linux 应用或所有裸机项目的必修前置。硬件方向可从 <a href="./doc-readme-b1014121c9a6.html">第 10 章</a> 和 <a href="./doc-01-994fbbc92d0c.html">11.1 测量仪器</a> 中选择所需内容。</p></blockquote>
+<h3>一、嵌入式软件工程师（MCU 方向）</h3>
+<p><strong>最主流、岗位数量最多的方向。</strong></p>
+<ul><li><strong>做什么</strong>：基于 STM32、GD32、ESP32 这类单片机，写外设驱动、业务逻辑、通信协议、控制算法，把硬件和产品功能连起来。典型工作内容可能是"用 SPI 读一颗传感器，处理后通过 CAN 发给上位机"。</li><li><strong>核心技能</strong>：C 语言、指针与内存 → MCU 常用外设、中断与 DMA → 按产品选择通信接口 → 状态机、调试与基础测试；理解编译链接流程并能用 Git 管理代码。</li><li><strong>按项目深入</strong>：RTOS 与并发、Bootloader/OTA、低功耗设计、代码架构分层、Flash 存储管理；简单产品也可能使用裸机事件循环。</li><li><strong>常见行业</strong>：消费电子、家电、工控、医疗设备、机器人、无人机。</li><li><strong>本教程对应章节</strong>：<a href="./doc-readme-9d856c00db82.html">第 1 章</a>、<a href="./doc-readme-17fc523de6ed.html">第 2 章</a>、<a href="./doc-readme-ec4ac5ca641d.html">第 3 章</a>、<a href="./doc-readme-9728b04549c8.html">第 4 章</a>、<a href="./doc-readme-fe1f673dcc6e.html">第 7 章</a>。</li></ul>
+<h3>二、MCU 驱动 / BSP 工程师</h3>
+<p><strong>比上面更靠近硬件一层。</strong></p>
+<ul><li><strong>做什么</strong>：写和芯片、外设芯片（传感器、存储、WiFi 模组、显示屏）打交道的底层代码，包括寄存器操作、驱动框架、BSP 移植。别人调 <code>sensor_read()</code> 的时候，写这个函数的人是你。</li><li><strong>核心技能</strong>：在软件工程师的基础上，掌握数据手册与时序图阅读、寄存器操作、时钟与复位、启动流程和板级初始化；结合链接脚本理解程序的存储布局，会用示波器和逻辑分析仪验证接口。</li><li><strong>进阶技能</strong>：驱动接口与框架设计、多芯片平台移植；有兴趣时可拓展到 Linux 驱动，但它不是 MCU BSP 的必经步骤。</li><li><strong>常见行业</strong>：芯片原厂、方案公司、模组厂、汽车电子。</li><li><strong>和软件工程师的区别</strong>：软件岗看现象写逻辑，驱动岗看波形找原因。<strong>能不能把"数据手册 + 示波器波形 + 寄存器值"这三样东西串起来定位问题，是这个岗位的真正门槛。</strong></li><li><strong>本教程对应章节</strong>：<a href="./doc-03-cfe8adc523b2.html">2.3 通用外设</a>、<a href="./doc-06-e7b195c6fff1.html">3.6 调试方法论</a>、<a href="./doc-02-9a7876602a02.html">12.2 数据手册阅读方法</a>、<a href="./doc-01-994fbbc92d0c.html">11.1 测量仪器</a>。</li></ul>
+<h3>三、电机控制工程师</h3>
+<p><strong>嵌入式领域薪资天花板较高的方向之一。</strong></p>
+<ul><li><strong>做什么</strong>：让电机按预期转起来、转得准、转得稳、转得省电。小到云台、云台相机，大到电动车主驱、工业伺服、机器人关节。</li><li><strong>核心技能</strong>：按电机类型理解原理与选型、驱动电路、所需的电流或位置检测、控制策略，以及实时性和调试。</li><li><strong>按方案深入</strong>：闭环方案学习反馈与 PID；部分交流电机矢量控制方案学习 FOC、SVPWM；无位置传感器方案再学习相应的状态估计或观测方法。有刷电机、步进电机和不同无刷电机方案不必套用同一套算法。</li><li><strong>难点在哪</strong>：它是一个"软硬通吃"的方向。你得同时懂 MOSFET 为什么发热、电流采样为什么有偏置、编码器为什么丢脉冲，还要懂控制环路为什么震荡。任何一头不懂，都会卡住。</li><li><strong>常见行业</strong>：新能源汽车、工业伺服、机器人、无人机、家电（变频）。</li><li><strong>本教程对应章节</strong>：<a href="./doc-readme-7dfe587fe130.html">第 6 章 电机与执行器</a>（整章）、<a href="./doc-02-8db615d3a2e0.html">5.2 控制算法</a>、<a href="./doc-03-e1d7ba8344ea.html">5.3 滤波与姿态解算</a>、<a href="./doc-03-8f54fbd06b3a.html">10.3 电源设计</a>。</li></ul>
+<h3>四、通信与物联网工程师</h3>
+<ul><li><strong>做什么</strong>：让设备连上网、连上云、和别的设备说上话。包括有线（CAN/RS-485/以太网）、无线（WiFi/BLE/LoRa/NB-IoT/4G）、应用层协议（MQTT/Modbus/CoAP）以及云平台对接。</li><li><strong>核心技能</strong>：按设备接口学习数据收发与协议解析，理解网络基础（如 TCP/IP）、连接管理和网络排错，掌握设备身份认证、安全通信、可靠性与低功耗的基本方法。</li><li><strong>按方案深入</strong>：使用串口模组时学习 AT 指令与模组管理；有云端或远程维护需求时学习对应 SDK、设备管理和 OTA。CAN、以太网、BLE 等按产品选学。</li><li><strong>常见行业</strong>：智能家居、共享设备、工业物联网、车联网、能源监控。</li><li><strong>一个容易忽视的点</strong>：通信不仅要能连通，还要考虑丢包、模组故障、断线重连和弱网等情况；稳定性测试的场景和持续时间应由产品需求决定。</li><li><strong>本教程对应章节</strong>：<a href="./doc-readme-fe1f673dcc6e.html">第 7 章 通信与物联网</a>（整章）。</li></ul>
+<h3>五、嵌入式 Linux 应用工程师</h3>
+<ul><li><strong>做什么</strong>：在跑 Linux 的板子（树莓派、RK、全志、i.MX 等）上写应用程序：数据采集服务、网关程序、通信中间件、边缘计算任务。</li><li><strong>核心技能</strong>：Linux 命令行、C/C++ 系统编程、文件 I/O 与系统调用、进程线程与 IPC、Socket 网络编程、Shell、交叉编译与构建，以及日志和应用调试。</li><li><strong>按项目深入</strong>：理解应用如何通过设备文件或其他系统接口访问硬件；服务管理按目标系统选择，例如有些系统使用 systemd。</li><li><strong>一个重要提醒</strong>：这个岗位<strong>前期学的东西和"嵌入式"三个字关系不大</strong>，本质是 Linux 开发。不要一上来就冲着"点灯"去，那是学到中期才做的事。详见 <a href="./doc-01-5ddbb94fb22d.html">8.1 学习路线与环境</a>。</li><li><strong>常见行业</strong>：智能硬件、机器人主控、边缘网关、工业 HMI、车载娱乐。</li><li><strong>本教程对应章节</strong>：<a href="./doc-readme-c333f99529f2.html">第 8 章 嵌入式 Linux</a> 的 01~02 篇。</li></ul>
+<h3>六、嵌入式 Linux 驱动 / 内核工程师</h3>
+<ul><li><strong>做什么</strong>：写内核模块、适配设备树、调试驱动框架，把厂商提供的一堆"半成品 SDK"变成能用的东西。岗位数量比应用岗少，但稀缺度高。</li><li><strong>核心技能</strong>：内核模块机制、设备树、设备与驱动模型、中断和并发处理、内核调试（如 dmesg、ftrace）；字符设备适合入门，实际工作还需学习对应的内核子系统。</li><li><strong>按岗位深入</strong>：平台移植相关工作还会涉及启动链、U-Boot、内核配置、根文件系统与构建；具体分工视团队而定。</li><li><strong>入门建议</strong>：部分岗位要求较深的项目经验，也可关注初级岗位、实习或校招，从系统基础和驱动实践逐步深入。</li><li><strong>本教程对应章节</strong>：<a href="./doc-03-5f9a4d1e0417.html">8.3 驱动开发</a>、<a href="./doc-04-57e0c40793e4.html">8.4 系统移植与构建</a>。</li></ul>
+<h3>七、FPGA / 数字逻辑工程师</h3>
+<ul><li><strong>做什么</strong>：用 Verilog/VHDL 描述硬件电路，做高速接口、实时信号处理、并行计算。和软件岗位思维差异很大——软件是"一条指令一条指令地执行"，FPGA 是"所有逻辑同时工作"。</li><li><strong>核心技能</strong>：数字逻辑基础、Verilog/VHDL RTL 设计、仿真与验证、综合与实现、复位设计、时序约束与静态时序分析（STA）、跨时钟域同步（CDC）。</li><li><strong>按项目深入</strong>：按系统接口学习 AXI，或使用 DDR、PCIe、MIPI 等接口 IP；不要求每个方向都掌握全部接口。</li><li><strong>常见行业</strong>：通信设备、医疗影像、雷达、高端仪器、芯片验证。</li><li><strong>和嵌入式的交叉</strong>：现在很多系统是"ARM 负责逻辑、FPGA 负责实时"，两者通过 AXI 总线协同，这也叫异构架构。做嵌入式的人懂一点 FPGA 会很吃香。</li><li><strong>本教程对应章节</strong>：<a href="./doc-readme-b1f4cabccafd.html">第 9 章 FPGA 与数字逻辑</a>（整章）。</li></ul>
+<h3>八、汽车电子工程师</h3>
+<ul><li><strong>做什么</strong>：车载 ECU 的软件开发或测试。技术栈相对独立：CAN/CAN FD、LIN、车载以太网、UDS 诊断、AUTOSAR 架构，以及严格的功能安全流程。</li><li><strong>核心技能</strong>：在通用嵌入式基础上，按职责学习车载通信（如 CAN/CAN FD、LIN 或以太网）、诊断（如 UDS）、测试与功能安全（ISO 26262）。</li><li><strong>按平台深入</strong>：使用 AUTOSAR 的岗位再学习对应平台：Classic 主要面向微控制器，Adaptive 面向微处理器系统；不同项目的架构与职责并不相同。</li><li><strong>特点</strong>：流程规范程度远高于消费电子，代码要过 MISRA 检查，改动要过评审，测试要写完整报告。适合喜欢规范化工程的人。</li><li><strong>常见行业</strong>：整车厂、Tier1 供应商、芯片厂、检测机构。</li><li><strong>本教程对应章节</strong>：<a href="./doc-02-308b10232cbf.html">7.2 网络与应用层协议</a>、<a href="./doc-04-a6aa12388ac3.html">12.4 功能安全与可靠性</a>。</li></ul>
+<h3>九、嵌入式硬件工程师</h3>
+<ul><li><strong>做什么</strong>：画原理图、画 PCB、选型、打样、调试、出量产文件。做的是软件的"舞台"。</li><li><strong>核心技能</strong>：电路与电子技术、器件选型与数据手册、原理图与 PCB 设计、接口电平与时序、焊接返修、上电调试及仪器使用；考虑可制造性与测试需求。</li><li><strong>进阶技能</strong>：信号完整性（SI）、电源完整性（PI）、EMC 整改、电源设计、高速信号（DDR/HDMI/差分对）。</li><li><strong>常见行业</strong>：几乎所有硬件公司。</li><li><strong>本教程对应章节</strong>：<a href="./doc-readme-b1014121c9a6.html">第 10 章 硬件电路与 PCB</a>（整章）、<a href="./doc-01-994fbbc92d0c.html">11.1 测量仪器</a>。</li></ul>
+<h3>十、电源工程师</h3>
+<ul><li><strong>做什么</strong>：设计供电方案——LDO、Buck、Boost、反激、LLC，把 220V 或 12V 变成芯片能用的 3.3V，还要保证效率高、纹波小、不烧。</li><li><strong>核心技能</strong>：电源拓扑、开关器件与驱动、损耗与效率、环路稳定性、热设计、保护电路和 EMC；根据方案学习电感、变压器及磁性器件选型或设计，涉及隔离时还要考虑绝缘与安全要求。</li><li><strong>为什么单列</strong>：电源是硬件里最"深"的方向之一，和数字电路几乎是两门手艺。很多硬件工程师做数字板很溜，一碰电源就抓瞎。</li><li><strong>本教程对应章节</strong>：<a href="./doc-03-8f54fbd06b3a.html">10.3 电源设计</a>、<a href="./doc-05-emc-7f5e9ea3235d.html">10.5 信号完整性与 EMC</a>。</li></ul>
+<h3>十一、硬件测试 / 验证工程师</h3>
+<ul><li><strong>做什么</strong>：不是"测试软件的测试"，而是用仪器验证硬件指标：信号质量、电源纹波、EMC、ESD、高低温、振动。出测试报告、支持认证。</li><li><strong>核心技能</strong>：测试方案与用例设计、仪器使用、指标与测量误差分析、数据处理、故障定位与测试报告；按产品学习相应的认证与测试要求。</li><li><strong>按项目深入</strong>：使用脚本或工具搭建自动化测试，按产品选择射频、EMC、高低温、振动等专项验证。</li><li><strong>本教程对应章节</strong>：<a href="./doc-01-994fbbc92d0c.html">11.1 测量仪器</a>、<a href="./doc-05-emc-7f5e9ea3235d.html">10.5 信号完整性与 EMC</a>、<a href="./doc-04-a6aa12388ac3.html">12.4 功能安全与可靠性</a>。</li></ul>
+<h3>十二、其他值得知道的岗位</h3>
+<div class="md-table-wrap"><table><thead><tr>
+<th>岗位</th>
+<th>说明</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>边缘 AI / 算法部署工程师</strong></td>
+<td>将模型转换、量化或裁剪后部署到目标设备；学习推理框架、算力与内存约束，并验证精度、延迟和功耗等指标。是否使用 MCU、CPU、GPU 或 NPU 取决于设备</td>
+</tr>
+<tr>
+<td><strong>FAE 现场应用工程师</strong></td>
+<td>芯片原厂或代理商的岗位，帮客户解决技术问题。技术面广、沟通要求高、出差多</td>
+</tr>
+<tr>
+<td><strong>上位机 / 测试工具工程师</strong></td>
+<td>做 PC 端工具、产测软件、调试平台。技术栈偏 C++/Qt/Python，和嵌入式交叉但独立</td>
+</tr>
+<tr>
+<td><strong>机器人 / 无人机整机工程师</strong></td>
+<td>小团队里常见，一个人横跨电控、算法、结构沟通，最能锻炼系统能力</td>
+</tr>
+</tbody></table></div>
+<h2>技能 → 岗位 反查表</h2>
+<p>前面是"岗位需要什么技能"，这张表反过来：<strong>某项技能常用在哪些岗位或工作中</strong>。表中是典型关联，不是完整招聘条件；同名岗位的具体要求也会不同。</p>
+<div class="md-table-wrap"><table><thead><tr>
+<th>技能</th>
+<th>常见关联（◎ = 常见核心能力，○ = 按职责或项目使用）</th>
+</tr></thead><tbody>
+<tr>
+<td>C 语言 + 指针/内存</td>
+<td>MCU 软件 ◎ ｜ MCU 驱动/BSP ◎ ｜ Linux 驱动 ◎ ｜ Linux 应用 ○（也可能侧重 C++ 等语言）</td>
+</tr>
+<tr>
+<td>MCU 外设驱动</td>
+<td>MCU 驱动/BSP ◎ ｜ MCU 软件 ○ ｜ 电机控制 ○ ｜ 物联网设备 ○ ｜ 车载 MCU 软件 ○</td>
+</tr>
+<tr>
+<td>设备接口与协议</td>
+<td>MCU 驱动/BSP ◎ ｜ MCU 软件 ○ ｜ Linux 应用 ○ ｜ 汽车电子 ○（UART/SPI/I2C/CAN 等按设备选学）</td>
+</tr>
+<tr>
+<td>RTOS</td>
+<td>使用 RTOS 的 MCU 软件、物联网和车载项目 ○；裸机或 Linux 项目不一定使用</td>
+</tr>
+<tr>
+<td>控制与反馈（如 PID）</td>
+<td>电机与运动控制 ◎ ｜ 机器人控制 ○ ｜ 其他控制系统 ○；FOC 等按电机及控制方案选学</td>
+</tr>
+<tr>
+<td>嵌入式 Linux</td>
+<td>Linux 应用 ◎ ｜ Linux 驱动 ◎ ｜ 边缘网关与机器人主控 ○（按设备平台）</td>
+</tr>
+<tr>
+<td>FPGA / Verilog</td>
+<td>FPGA 逻辑设计 ◎ ｜ 芯片验证、通信设备和仪器中的相关工作 ○</td>
+</tr>
+<tr>
+<td>电路 + PCB 设计</td>
+<td>硬件设计 ◎ ｜ 电源设计 ○ ｜ 硬件测试 ○（按职责确定设计深度）</td>
+</tr>
+<tr>
+<td>电源拓扑设计</td>
+<td>电源工程师 ◎ ｜ 硬件工程师 ○</td>
+</tr>
+<tr>
+<td>仪器与测量</td>
+<td>硬件测试 ◎ ｜ 硬件工程师 ◎ ｜ 驱动/BSP ○ ｜ 电机控制 ○</td>
+</tr>
+<tr>
+<td>数据手册阅读</td>
+<td>驱动/BSP ◎ ｜ 硬件设计 ◎ ｜ 其他与器件接口相关的岗位 ○</td>
+</tr>
+<tr>
+<td>上位机 / 脚本</td>
+<td>上位机与测试工具开发 ◎ ｜ 自动化测试 ○ ｜ 其他岗位 ○（辅助调试和数据处理）</td>
+</tr>
+</tbody></table></div>
+<h2>软硬件岗位的边界与交叉</h2>
+<p>行业里有一个常见的误解：<strong>"做软件的人不用懂硬件，做硬件的人不用懂软件"</strong>。在嵌入式领域，这句话是错的。</p>
+<p>原因是嵌入式软硬件之间的耦合太紧：</p>
+<ul><li>串口收不到数据，可能是软件配置错了，也可能是 TX/RX 接反、共地没接、波特率晶振不匹配；</li><li>ADC 采出来全是噪声，可能是软件没加滤波，也可能是采样电阻布局不对、参考电压不稳；</li><li>电机一转就复位，可能是代码逻辑问题，更可能是电源扛不住浪涌。</li></ul>
+<p><strong>现实中大量"看起来像软件 bug"的问题，根因在硬件。</strong> 反过来也一样：一颗芯片不工作，可能是焊接问题，也可能是驱动里某个寄存器位没配。</p>
+<p>所以：</p>
+<div class="md-table-wrap"><table><thead><tr>
+<th>你的主方向</th>
+<th>需要了解的另一侧</th>
+</tr></thead><tbody>
+<tr>
+<td>软件</td>
+<td>能看懂原理图、会用万用表和示波器、知道电源和接地的作用、看懂数据手册的时序图和电气参数</td>
+</tr>
+<tr>
+<td>硬件</td>
+<td>能看懂基本的 C 代码、知道 MCU 怎么初始化外设、会用串口打印排查、理解中断和通信协议的基本概念</td>
+</tr>
+<tr>
+<td>想走管理/系统</td>
+<td>两边都要有判断力，能评估方案的可行性和成本</td>
+</tr>
+</tbody></table></div>
+<p>这不是要求你两边都精通——那是极少数人的事。<strong>要求的是"能和对面的人对话"</strong>：硬件工程师说"这里加个上拉"，你知道为什么；软件工程师说"分成两个任务跑"，你知道会带来什么实时性问题。</p>
+<p>这个交叉能力，恰恰是嵌入式工程师在就业市场上的核心差异点。纯软件的人做不了嵌入式，纯硬件的人也做不了——<strong>中间那层懂两边的人，才是这个行业真正缺的</strong>。</p>
+<h2>关于岗位要求的诚实说明</h2>
+<p>前面每一条都是归纳，不是绝对标准。实际情况是：</p>
+<ol><li><strong>同一个岗位名称，不同公司的要求可能差一倍。</strong> 大厂分工细，可能只要你会一个很小的领域；小公司一个人干三个岗位，要求你什么都会一点。</li><li><strong>同样的技能，不同年份的热度不同。</strong> 比如几年前很热的方向，现在可能已经饱和；国产替代、边缘 AI、汽车电子是这两年相对明确在涨的方向。</li><li><strong>学历和经验的权重往往高于技能清单本身。</strong> 校招看基础和潜力，社招看项目深度。这份图谱能帮你补技能，但补不了项目经历——项目的事在 <a href="./doc-02-0c626553614f.html">13.2 项目实战阶梯</a>。</li><li><strong>不要用这份图谱来"全都要"。</strong> 它的作用是让你知道地形，不是给你一份必须全部打完的清单。真正该做的是：<strong>选一个方向，做出一个能讲清楚的项目，然后再横向扩展。</strong></li></ol>
+<h2>学习建议</h2>
+<p>如果你现在完全没方向，建议按这个顺序缩小范围：</p>
+<ol><li><strong>先做排除法</strong>。上面 12 个岗位里，哪些是你一看就确定不感兴趣的（比如"不想画板子"、"不想写报告"）？先划掉，不用纠结。</li><li><strong>再看交叉点</strong>。剩下的岗位有哪些共同基础？先学重合且当前用得上的内容，RTOS、电路设计等再按方向选择深度。</li><li><strong>用项目验证方向感</strong>。看十篇文章不如做一个项目。做一个循迹小车能让你同时接触到传感器、电机、通信、控制、调试——很多人在这个过程里会突然发现自己真正喜欢的是哪一块。项目清单见 <a href="./doc-02-0c626553614f.html">13.2</a>。</li><li><strong>最后再决定深入哪条线</strong>。确认方向后再看 <a href="./doc-02-d09bd691e06d.html">0.2 三条路线与技能依赖</a>，那里的路线图会告诉你具体该按什么顺序读。</li></ol>
+<p><strong>不要在没有方向的时候就开始纠结选哪个方向。</strong> 嵌入式各方向的基础层是高度共用的，先动手做出点东西，方向感是"做"出来的，不是"想"出来的。</p>
+<h2>小节总结</h2>
+<p>嵌入式不是一个岗位，而是一整个行业。它的岗位分布从最底层的电源设计、PCB 布线，一直到最上层的云平台对接、算法部署，中间还有 FPGA、汽车电子这些相对独立的分支。</p>
+<p>但所有岗位共享同一套底层逻辑：<strong>用有限的资源，可靠地控制真实的物理世界</strong>。这个共同点，决定了嵌入式工程师的核心竞争力不在"会多少个技术点"，而在于<strong>能不能把软硬件串起来，定位并解决真实系统里的问题</strong>。</p>
+<p>看完这一篇，你应该已经能回答三个问题：这个行业有哪些位置、每个位置要求什么、我大概想去哪个。带着这三个答案去看下一篇的路线图，会顺畅很多。</p>
+<hr class="md-rule">
+<p>本章目录：<a href="./doc-readme-5cbe10112cee.html">0. 导读</a> ｜ 总目录：<a href="../">返回首页</a> 上一篇：<a href="./doc-readme-5cbe10112cee.html">0. 导读</a> ｜ 下一篇：<a href="./doc-02-d09bd691e06d.html">0.2 三条路线与技能依赖</a></p>
+      <footer class="reader-footer">
+        <a href="https://github.com/vow0328/embedded-learning-guide/blob/master/docs/00-%E5%AF%BC%E8%AF%BB/01-%E5%B5%8C%E5%85%A5%E5%BC%8F%E5%B2%97%E4%BD%8D%E5%9B%BE%E8%B0%B1.md" target="_blank" rel="noopener">在 GitHub 查看 Markdown 原文 ↗</a>
+      </footer>
+    </article>
+  </main>
+</body>
+</html>

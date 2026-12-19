@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>1.2 数据结构与算法 · 嵌入式学习指南</title>
+  <meta name="description" content="1.2 数据结构与算法 · 嵌入式学习指南教程">
+  <link rel="stylesheet" href="../reader.css?v=20261219-1">
+</head>
+<body class="reader-page">
+  <header class="reader-topbar">
+    <a class="reader-brand" href="../">← 返回学习地图</a>
+    <span class="reader-kicker">1.2</span>
+    <a class="reader-source" href="https://github.com/vow0328/embedded-learning-guide/blob/master/docs/01-%E7%BC%96%E7%A8%8B%E4%B8%8E%E8%BD%AF%E4%BB%B6%E5%9F%BA%E7%A1%80/02-%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84%E4%B8%8E%E7%AE%97%E6%B3%95.md" target="_blank" rel="noopener">GitHub 原文 ↗</a>
+  </header>
+  <main class="reader-main">
+    <article class="reader-article" data-doc="docs/01-编程与软件基础/02-数据结构与算法.md">
+      <p class="reader-eyebrow">Embedded Learning Guide · Tutorial</p>
+      <h1>1.2 数据结构与算法</h1>
+<blockquote><p><strong>前置知识</strong>：C 语言基础语法（不需要写过单片机程序，本篇不依赖 <a href="./doc-01-c-9defe33cd82c.html">1.1 C 语言（嵌入式视角）</a>）</p>
+<p><strong>掌握标准</strong>：能说出环形缓冲区、队列、栈、静态节点池链表、查找表各自解决什么工程问题，并知道它们在本教程哪几篇里展开</p>
+<p><strong>对应岗位</strong>：全部嵌入式软件岗位</p>
+<p><strong>练手建议</strong>：用二十行代码写出环形缓冲区的读写、判空、判满、剩余长度几个函数，自己写个测试函数灌数据验证一遍；等读到 <a href="./doc-03-cfe8adc523b2.html">2.3 通用外设</a> 时，再把它接到你的串口接收上</p></blockquote>
+<h2>这一篇只做定位，不做教材</h2>
+<p>计算机基础通常指四门课：<strong>数据结构与算法、计算机组成原理、操作系统、计算机网络</strong>。它们每一门都是几个学期的量，两千字的文章替代不了教材——<strong>这一篇和下一篇（<a href="./doc-03-bd32d7dc40e7.html">1.3 计算机组成与操作系统原理</a>）都不打算替代教材</strong>，只回答三个问题：</p>
+<ol><li>这门课在嵌入式里到底管什么</li><li>你实际会用到其中的哪一部分，哪一部分可以先放着</li><li>用到的时候，本教程哪几篇是它的具体落点</li></ol>
+<p>网络那门课不在这里，它在 <a href="./doc-02-308b10232cbf.html">7.2 网络与应用层协议</a>。</p>
+<p><strong>什么时候该去读教材，<a href="./doc-03-46e372250e0d.html">13.3 资源地图</a> 的《书籍的定位：用到再翻》一节已经给了判断</strong>：C 语言那一类建议系统读一遍，体系结构那一类建议做完一两个项目之后再读，操作系统那一类在用之前读概念、用起来之后读实现。这里只补一句：<strong>这三门课都不适合在第 1 章的位置上硬啃。</strong> 本篇给的顺序是"先知道它在哪、什么时候会遇到"，不是"现在就学会它"。</p>
+<h2>数据结构与算法管什么</h2>
+<p>一句话：<strong>它决定你的数据怎么组织、怎么被处理。</strong> 同一批数据，用数组、用链表、用环形缓冲区，代码的复杂度、占的内存、能不能在中断里安全访问，全都不同。</p>
+<p>嵌入式里高频的其实只有五种，不必背十种树：</p>
+<div class="md-table-wrap"><table><thead><tr>
+<th>结构</th>
+<th>解决什么问题</th>
+<th>典型场景</th>
+<th>本教程的落点</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>环形缓冲区</strong></td>
+<td>生产和消费的速度不匹配</td>
+<td>串口 / DMA 收数据比主循环处理快</td>
+<td><a href="./doc-05-df554464b36d.html">5.5 数据处理与校验</a>、<a href="./doc-04-e1378e2f08e1.html">2.4 中断系统与低功耗</a></td>
+</tr>
+<tr>
+<td><strong>队列</strong></td>
+<td>任务之间传递数据</td>
+<td>中断里只放一条消息，任务里慢慢处理</td>
+<td><a href="./doc-02-freertos-7a7f8bcdb35a.html">4.2 FreeRTOS</a></td>
+</tr>
+<tr>
+<td><strong>栈</strong></td>
+<td>嵌套与回退</td>
+<td>函数调用、协议里的括号匹配、菜单多级返回</td>
+<td><a href="./doc-01-9d9546c36bab.html">3.1 代码架构与分层设计</a></td>
+</tr>
+<tr>
+<td><strong>静态节点池链表</strong></td>
+<td>节点数量不定，但又不能用 malloc</td>
+<td>RTOS 的任务控制块、事件回调注册表</td>
+<td><a href="./doc-02-freertos-7a7f8bcdb35a.html">4.2 FreeRTOS</a></td>
+</tr>
+<tr>
+<td><strong>查找表</strong></td>
+<td>用空间换时间</td>
+<td>三角函数、非线性补偿、CRC 校验</td>
+<td><a href="./doc-06-2ffaa7e67412.html">5.6 进阶算法索引</a></td>
+</tr>
+</tbody></table></div>
+<p>这五种背后是同一条原则，值得现在就记住：<strong>在单片机上，确定性比聪明更重要。</strong> 静态分配优于动态分配，时间是常数优于平均很快，最坏情况可算优于跑起来飞快。理由在 <a href="./doc-01-c-9defe33cd82c.html">1.1 C 语言</a> 里讲过——RAM 只有几十 KB，堆和栈共享同一片空间，碎片化导致的失败还和运行时长相关，极难复现。</p>
+<h2>复杂度在工程上是一个时间预算</h2>
+<p>复杂度分析在课本上是给算法分类用的，在嵌入式里它是<strong>这一轮算不算得完</strong>的问题。</p>
+<p>把大 O 换算成时间预算是很粗糙但足够用的估算：MCU 主频 72MHz、一条普通指令按 1~2 个时钟周期算，1 毫秒大约能执行几万条指令。于是：</p>
+<div class="md-table-wrap"><table><thead><tr>
+<th>计算规模 n</th>
+<th>O(n) 循环耗时（量级）</th>
+<th>O(n²) 耗时（量级）</th>
+</tr></thead><tbody>
+<tr>
+<td>10</td>
+<td>几微秒</td>
+<td>几微秒</td>
+</tr>
+<tr>
+<td>100</td>
+<td>十几微秒</td>
+<td>1 毫秒上下</td>
+</tr>
+<tr>
+<td>1000</td>
+<td>上百微秒</td>
+<td>几十到上百毫秒</td>
+</tr>
+</tbody></table></div>
+<p>这张表说明一件事：<strong>O(n²) 在数据量小的时候勉强能过，在 1kHz 的控制循环里就是灾难。</strong> 1kHz 意味着每毫秒必须算完一整轮，超了就是错过控制周期。养成一个习惯就够了：写循环之前先估最坏情况跑多少次、一次多久，超过时间预算的百分之几就该换方案。</p>
+<p>空间复杂度在单片机上更直接——RAM 就那么点，一个用空间换时间的表要拿别的功能来换。<strong>嵌入式的取舍经常和教科书相反：宁可多花一点 CPU，也要省下 RAM。</strong></p>
+<h2>两个容易被归类错的东西</h2>
+<p><strong>状态机不是算法，是一种程序结构。</strong> 排序、查找、滤波是"给输入算出输出"，状态机是把一段复杂行为摊平成有限个状态和若干跳转。它解决的痛点很具体：用 if-else 硬写协议解析，长出来的是十几层嵌套、两百行的函数，改一个分支要读半小时；改成状态机之后，每个状态只管一件事，加一个状态不影响其他状态。它在嵌入式里的三个战场是<strong>协议解析、设备控制流程、界面菜单</strong>——具体写法见 <a href="./doc-01-9d9546c36bab.html">3.1 代码架构与分层设计</a>；<a href="./doc-01-verilog-rtl-f676c13a0e96.html">9.1 Verilog 与 RTL 设计</a> 里是同一套思路在硬件里的形态。</p>
+<p><strong>刷题是为面试练的，也是为边界条件练的。</strong> 嵌入式面试的算法强度通常低于互联网大厂，但在指针、内存、字节序这类题上要求更高，原因很简单——那些能力直接对应你每天写的代码。一百到两百道题是性价比最高的区间，重点在数组、字符串、链表的基础操作和栈队列的应用。"面试具体会问什么、怎么把刷题练出的习惯迁移到嵌入式"，<a href="./doc-04-e3cc1633991a.html">13.4 求职准备</a> 的《面试会问什么》一节接着讲。</p>
+<h2>学习建议</h2>
+<ol><li><strong>这一篇读完，知道有哪五种结构就够了。</strong> 真正学会是在你用它解决一个真实问题的时候，不是在这一篇里。</li><li><strong>先动手，再看结论。</strong> 用二十行代码把环形缓冲区写出来、自己灌数据验证一遍——这一步现在就能做，不需要等学完别的；等 <a href="./doc-03-cfe8adc523b2.html">2.3 通用外设</a> 之后把它接到串口上，你对"收得快处理得慢会丢数据"的理解就再也不会忘。</li><li><strong>不要一上来啃《算法导论》。</strong> 对嵌入式方向来说，那本书的广度和深度都超出收益，国产教材加一份刷题清单配合实际项目，效率高得多。</li><li><strong>触发式补课。</strong> 写通信框架时补数据结构，做滤波时补数字信号处理，写调度逻辑时补算法。带着具体问题去学，吸收率远高于从头看到尾。</li><li><strong>回来读第二遍的时机</strong>：当你在项目里第一次真的遇到"数据丢了""内存不够了"的时候。</li></ol>
+<h2>小节总结</h2>
+<p>数据结构在嵌入式里的地位，和它在面试里的地位是错位的。面试考的是你会不会做题，工程里考的是你能不能在资源受限、时序紧张、中断随时会打断你的条件下把数据管好。</p>
+<p>但这两件事都需要同一个底层判断：<strong>哪几种结构是高频的、它们各自为哪种矛盾而生。</strong> 环形缓冲区对付速率不匹配，队列对付任务间传递，栈对付嵌套与回退，静态节点池对付"数量不定又不能 malloc"，查找表对付"算不快但存得下"。记住这五条对应关系，比记住十种树的定义有用得多，剩下的等你真的需要时再回教材里去补。</p>
+<hr class="md-rule">
+<p>本章目录：<a href="./doc-readme-9d856c00db82.html">1. 编程与软件基础</a> ｜ 总目录：<a href="../">返回首页</a> 上一篇：<a href="./doc-01-c-9defe33cd82c.html">1.1 C 语言（嵌入式视角）</a> ｜ 下一篇：<a href="./doc-03-bd32d7dc40e7.html">1.3 计算机组成与操作系统原理</a></p>
+      <footer class="reader-footer">
+        <a href="https://github.com/vow0328/embedded-learning-guide/blob/master/docs/01-%E7%BC%96%E7%A8%8B%E4%B8%8E%E8%BD%AF%E4%BB%B6%E5%9F%BA%E7%A1%80/02-%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84%E4%B8%8E%E7%AE%97%E6%B3%95.md" target="_blank" rel="noopener">在 GitHub 查看 Markdown 原文 ↗</a>
+      </footer>
+    </article>
+  </main>
+</body>
+</html>
