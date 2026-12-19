@@ -1554,6 +1554,36 @@ a {
   }
 }
 
+@media (max-width: 480px) {
+  .topbar {
+    gap: 6px 8px;
+    padding: 9px 10px;
+  }
+
+  .brand {
+    gap: 8px;
+  }
+
+  .brand-title {
+    font-size: 14.5px;
+    line-height: 1.2;
+    white-space: normal;
+  }
+
+  .top-actions {
+    gap: 6px;
+  }
+
+  .top-link {
+    font-size: 10px;
+  }
+
+  .icon-btn {
+    width: 30px;
+    height: 30px;
+  }
+}
+
 @media (max-width: 420px) {
   .top-link {
     font-size: 10px;
