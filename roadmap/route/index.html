@@ -16,7 +16,7 @@
     } catch (e) {}
   </script>
   <link rel="stylesheet" href="../roadmap.css?v=20261218-5">
-  <link rel="stylesheet" href="route.css?v=20261219-4">
+  <link rel="stylesheet" href="route.css?v=20261219-10">
 </head>
 <body class="route-page">
   <div class="app route-app">
@@ -92,6 +92,7 @@
         </div>
 
         <div class="route-hud route-hud--tr">
+          <button id="draftToggle" class="route-action-btn" type="button" hidden>查看本机草稿</button>
           <button id="overviewBtn" class="route-action-btn" type="button">路线总览</button>
           <button id="editBtn" class="route-action-btn route-action-btn--accent" type="button">编辑路线</button>
         </div>
@@ -108,9 +109,9 @@
             </div>
             <div class="route-legend-row route-legend-note">
               <span class="route-legend-arrow" aria-hidden="true"></span>
-              <span>箭头为前置与分支关系</span>
+              <span>箭头表示建议学习顺序</span>
               <span class="route-legend-sep">·</span>
-              <span>无前置关系可并行，位置仅用于排版</span>
+              <span>并非硬性门槛；不同分支可并行</span>
             </div>
           </div>
         </div>
@@ -143,9 +144,9 @@
     <div class="route-noscript">这个页面需要启用 JavaScript 才能查看岗位学习路线。</div>
   </noscript>
 
-  <script src="../data.js?v=20261219-4"></script>
-  <script src="route.js?v=20261219-4"></script>
-  <script src="editor.js?v=20261219-4"></script>
+  <script src="../data.js?v=20261219-7"></script>
+  <script src="route.js?v=20261219-10"></script>
+  <script src="editor.js?v=20261219-10"></script>
 </body>
 </html>
 

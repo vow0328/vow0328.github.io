@@ -108,8 +108,8 @@ window.ROADMAP_DATA = {
         "requirements": 1,
         "docs-review": 1,
         "resource-map": 1,
-        "interfaces": 2,
-        "mcu-peripherals": 2
+        "interfaces": 3,
+        "mcu-peripherals": 3
       },
       "nodes": [
         "c-lang",
@@ -120,21 +120,14 @@ window.ROADMAP_DATA = {
         "mcu-selection",
         "cortex-m",
         "mcu-peripherals",
-        "gpio",
         "interrupts",
-        "timers",
-        "dma",
-        "adc",
         "interfaces",
-        "uart",
-        "i2c",
-        "spi",
         "rtos-basics",
-        "freertos",
-        "rtos-sync",
         "code-architecture",
         "debugging",
         "testing",
+        "datasheet",
+        "debugger",
         "project-ladder",
         "job-prep"
       ],
@@ -152,40 +145,48 @@ window.ROADMAP_DATA = {
           "to": "build-system"
         },
         {
-          "from": "mcu-peripherals",
-          "to": "gpio"
+          "from": "c-lang",
+          "to": "code-architecture"
         },
         {
-          "from": "mcu-peripherals",
-          "to": "timers"
+          "from": "mcu-selection",
+          "to": "datasheet"
         },
         {
-          "from": "mcu-peripherals",
-          "to": "adc"
+          "from": "datasheet",
+          "to": "cortex-m"
         },
         {
-          "from": "mcu-peripherals",
-          "to": "dma"
+          "from": "cortex-m",
+          "to": "mcu-peripherals"
         },
         {
-          "from": "interfaces",
-          "to": "uart"
+          "from": "cortex-m",
+          "to": "interfaces"
         },
         {
-          "from": "interfaces",
-          "to": "i2c"
+          "from": "cortex-m",
+          "to": "interrupts"
         },
         {
-          "from": "interfaces",
-          "to": "spi"
+          "from": "pointers",
+          "to": "rtos-basics"
         },
         {
-          "from": "rtos-basics",
-          "to": "freertos"
+          "from": "debugger",
+          "to": "debugging"
         },
         {
-          "from": "rtos-basics",
-          "to": "rtos-sync"
+          "from": "debugging",
+          "to": "project-ladder"
+        },
+        {
+          "from": "project-ladder",
+          "to": "job-prep"
+        },
+        {
+          "from": "testing",
+          "to": "project-ladder"
         }
       ],
       "positions": {},
@@ -247,8 +248,8 @@ window.ROADMAP_DATA = {
         "docs-review": 1,
         "functional-safety": 1,
         "resource-map": 1,
-        "interfaces": 2,
-        "mcu-peripherals": 2
+        "interfaces": 3,
+        "mcu-peripherals": 3
       },
       "nodes": [
         "c-lang",
@@ -259,20 +260,15 @@ window.ROADMAP_DATA = {
         "mcu-selection",
         "cortex-m",
         "mcu-peripherals",
-        "gpio",
         "interrupts",
-        "timers",
-        "adc",
         "interfaces",
-        "uart",
-        "i2c",
-        "spi",
-        "dma",
         "flash",
         "bootloader",
         "measurement",
         "debugger",
         "debugging",
+        "git",
+        "testing",
         "project-ladder",
         "job-prep"
       ],
@@ -290,36 +286,52 @@ window.ROADMAP_DATA = {
           "to": "build-system"
         },
         {
-          "from": "mcu-peripherals",
-          "to": "gpio"
+          "from": "mcu-selection",
+          "to": "datasheet"
         },
         {
-          "from": "mcu-peripherals",
-          "to": "timers"
+          "from": "datasheet",
+          "to": "cortex-m"
         },
         {
-          "from": "mcu-peripherals",
-          "to": "adc"
+          "from": "cortex-m",
+          "to": "mcu-peripherals"
         },
         {
-          "from": "mcu-peripherals",
-          "to": "dma"
+          "from": "cortex-m",
+          "to": "interfaces"
         },
         {
-          "from": "interfaces",
-          "to": "uart"
+          "from": "cortex-m",
+          "to": "interrupts"
         },
         {
-          "from": "interfaces",
-          "to": "i2c"
-        },
-        {
-          "from": "interfaces",
-          "to": "spi"
+          "from": "cortex-m",
+          "to": "flash"
         },
         {
           "from": "flash",
           "to": "bootloader"
+        },
+        {
+          "from": "measurement",
+          "to": "debugging"
+        },
+        {
+          "from": "debugger",
+          "to": "debugging"
+        },
+        {
+          "from": "debugging",
+          "to": "project-ladder"
+        },
+        {
+          "from": "project-ladder",
+          "to": "job-prep"
+        },
+        {
+          "from": "testing",
+          "to": "project-ladder"
         }
       ],
       "positions": {},
@@ -388,7 +400,8 @@ window.ROADMAP_DATA = {
         "docs-review": 1,
         "functional-safety": 1,
         "host-tool": 1,
-        "resource-map": 1
+        "resource-map": 1,
+        "mcu-peripherals": 3
       },
       "nodes": [
         "c-lang",
@@ -397,8 +410,7 @@ window.ROADMAP_DATA = {
         "motor-basics",
         "motor-driver",
         "position-sensing",
-        "timers",
-        "adc",
+        "mcu-peripherals",
         "algorithms-overview",
         "pid",
         "filtering",
@@ -406,6 +418,9 @@ window.ROADMAP_DATA = {
         "motion",
         "measurement",
         "debugging",
+        "datasheet",
+        "testing",
+        "simulation",
         "project-ladder",
         "job-prep"
       ],
@@ -415,12 +430,60 @@ window.ROADMAP_DATA = {
           "to": "pointers"
         },
         {
+          "from": "circuit-basics",
+          "to": "motor-driver"
+        },
+        {
+          "from": "datasheet",
+          "to": "motor-driver"
+        },
+        {
           "from": "motor-basics",
           "to": "motor-driver"
         },
         {
           "from": "motor-basics",
+          "to": "position-sensing"
+        },
+        {
+          "from": "motor-basics",
           "to": "motor-control"
+        },
+        {
+          "from": "algorithms-overview",
+          "to": "pid"
+        },
+        {
+          "from": "pid",
+          "to": "motor-control"
+        },
+        {
+          "from": "algorithms-overview",
+          "to": "motion"
+        },
+        {
+          "from": "algorithms-overview",
+          "to": "filtering"
+        },
+        {
+          "from": "mcu-peripherals",
+          "to": "motor-control"
+        },
+        {
+          "from": "measurement",
+          "to": "debugging"
+        },
+        {
+          "from": "debugging",
+          "to": "project-ladder"
+        },
+        {
+          "from": "project-ladder",
+          "to": "job-prep"
+        },
+        {
+          "from": "testing",
+          "to": "project-ladder"
         }
       ],
       "positions": {},
@@ -487,31 +550,27 @@ window.ROADMAP_DATA = {
         "resource-map": 1,
         "linux-env": 1,
         "linux-app": 1,
-        "interfaces": 2,
+        "interfaces": 3,
         "mcu-peripherals": 2
       },
       "nodes": [
         "c-lang",
         "pointers",
         "mcu-peripherals",
-        "gpio",
         "interrupts",
         "interfaces",
-        "uart",
-        "i2c",
-        "spi",
-        "rs485",
-        "can",
         "tcpip",
         "wireless",
         "mqtt",
         "protocol-stack",
         "security",
         "rtos-basics",
-        "freertos",
         "data-processing",
         "debugging",
         "testing",
+        "git",
+        "build-system",
+        "code-architecture",
         "project-ladder",
         "job-prep"
       ],
@@ -521,36 +580,48 @@ window.ROADMAP_DATA = {
           "to": "pointers"
         },
         {
-          "from": "mcu-peripherals",
-          "to": "gpio"
+          "from": "c-lang",
+          "to": "build-system"
+        },
+        {
+          "from": "c-lang",
+          "to": "code-architecture"
+        },
+        {
+          "from": "c-lang",
+          "to": "rtos-basics"
+        },
+        {
+          "from": "c-lang",
+          "to": "mcu-peripherals"
         },
         {
           "from": "interfaces",
-          "to": "uart"
-        },
-        {
-          "from": "interfaces",
-          "to": "i2c"
-        },
-        {
-          "from": "interfaces",
-          "to": "spi"
-        },
-        {
-          "from": "interfaces",
-          "to": "rs485"
-        },
-        {
-          "from": "interfaces",
-          "to": "can"
+          "to": "protocol-stack"
         },
         {
           "from": "tcpip",
           "to": "mqtt"
         },
         {
-          "from": "rtos-basics",
-          "to": "freertos"
+          "from": "interrupts",
+          "to": "rtos-basics"
+        },
+        {
+          "from": "data-processing",
+          "to": "protocol-stack"
+        },
+        {
+          "from": "debugging",
+          "to": "project-ladder"
+        },
+        {
+          "from": "project-ladder",
+          "to": "job-prep"
+        },
+        {
+          "from": "testing",
+          "to": "project-ladder"
         }
       ],
       "positions": {},
@@ -622,6 +693,9 @@ window.ROADMAP_DATA = {
         "tcpip",
         "debugging",
         "testing",
+        "memory-layout",
+        "code-architecture",
+        "security",
         "project-ladder",
         "job-prep"
       ],
@@ -631,8 +705,52 @@ window.ROADMAP_DATA = {
           "to": "pointers"
         },
         {
+          "from": "pointers",
+          "to": "memory-layout"
+        },
+        {
+          "from": "c-lang",
+          "to": "data-structures"
+        },
+        {
+          "from": "c-lang",
+          "to": "build-system"
+        },
+        {
+          "from": "c-lang",
+          "to": "code-architecture"
+        },
+        {
+          "from": "computer-org",
+          "to": "linux-env"
+        },
+        {
           "from": "linux-env",
           "to": "linux-app"
+        },
+        {
+          "from": "linux-app",
+          "to": "linux-realtime"
+        },
+        {
+          "from": "linux-env",
+          "to": "linux-port"
+        },
+        {
+          "from": "linux-app",
+          "to": "tcpip"
+        },
+        {
+          "from": "debugging",
+          "to": "project-ladder"
+        },
+        {
+          "from": "project-ladder",
+          "to": "job-prep"
+        },
+        {
+          "from": "testing",
+          "to": "project-ladder"
         }
       ],
       "positions": {},
@@ -708,13 +826,14 @@ window.ROADMAP_DATA = {
         "gpio",
         "linux-kernel-context",
         "interfaces",
-        "uart",
-        "i2c",
-        "spi",
         "linux-driver",
         "linux-port",
         "linux-realtime",
         "debugging",
+        "git",
+        "datasheet",
+        "debugger",
+        "testing",
         "project-ladder",
         "job-prep"
       ],
@@ -728,24 +847,64 @@ window.ROADMAP_DATA = {
           "to": "memory-layout"
         },
         {
-          "from": "linux-env",
-          "to": "linux-driver"
+          "from": "c-lang",
+          "to": "build-system"
+        },
+        {
+          "from": "computer-org",
+          "to": "linux-env"
         },
         {
           "from": "linux-env",
           "to": "linux-app"
         },
         {
-          "from": "interfaces",
-          "to": "uart"
+          "from": "linux-app",
+          "to": "linux-driver"
+        },
+        {
+          "from": "linux-env",
+          "to": "linux-kernel-context"
+        },
+        {
+          "from": "linux-kernel-context",
+          "to": "linux-driver"
+        },
+        {
+          "from": "linux-env",
+          "to": "linux-port"
+        },
+        {
+          "from": "linux-env",
+          "to": "linux-realtime"
+        },
+        {
+          "from": "datasheet",
+          "to": "gpio"
+        },
+        {
+          "from": "gpio",
+          "to": "linux-driver"
         },
         {
           "from": "interfaces",
-          "to": "i2c"
+          "to": "linux-driver"
         },
         {
-          "from": "interfaces",
-          "to": "spi"
+          "from": "debugger",
+          "to": "debugging"
+        },
+        {
+          "from": "debugging",
+          "to": "project-ladder"
+        },
+        {
+          "from": "project-ladder",
+          "to": "job-prep"
+        },
+        {
+          "from": "testing",
+          "to": "project-ladder"
         }
       ],
       "positions": {},
@@ -818,12 +977,11 @@ window.ROADMAP_DATA = {
         "fpga-ip",
         "fpga-simulation",
         "interfaces",
-        "uart",
-        "i2c",
-        "spi",
         "measurement",
         "debugging",
         "testing",
+        "datasheet",
+        "git",
         "project-ladder",
         "job-prep"
       ],
@@ -841,16 +999,32 @@ window.ROADMAP_DATA = {
           "to": "fpga-simulation"
         },
         {
-          "from": "interfaces",
-          "to": "uart"
+          "from": "verilog",
+          "to": "fpga-ip"
         },
         {
           "from": "interfaces",
-          "to": "i2c"
+          "to": "fpga-ip"
         },
         {
-          "from": "interfaces",
-          "to": "spi"
+          "from": "datasheet",
+          "to": "fpga-ip"
+        },
+        {
+          "from": "measurement",
+          "to": "debugging"
+        },
+        {
+          "from": "debugging",
+          "to": "project-ladder"
+        },
+        {
+          "from": "project-ladder",
+          "to": "job-prep"
+        },
+        {
+          "from": "testing",
+          "to": "project-ladder"
         }
       ],
       "positions": {},
@@ -923,7 +1097,7 @@ window.ROADMAP_DATA = {
         "linux-port": 1,
         "linux-realtime": 1,
         "resource-map": 1,
-        "interfaces": 2,
+        "interfaces": 3,
         "mcu-peripherals": 2
       },
       "nodes": [
@@ -933,14 +1107,9 @@ window.ROADMAP_DATA = {
         "mcu-selection",
         "cortex-m",
         "mcu-peripherals",
-        "gpio",
         "interrupts",
         "interfaces",
-        "uart",
-        "can",
         "rtos-basics",
-        "freertos",
-        "rtos-sync",
         "protocol-stack",
         "security",
         "bootloader",
@@ -948,6 +1117,9 @@ window.ROADMAP_DATA = {
         "testing",
         "functional-safety",
         "requirements",
+        "datasheet",
+        "build-system",
+        "code-architecture",
         "project-ladder",
         "job-prep"
       ],
@@ -957,20 +1129,60 @@ window.ROADMAP_DATA = {
           "to": "pointers"
         },
         {
-          "from": "mcu-peripherals",
-          "to": "gpio"
+          "from": "c-lang",
+          "to": "build-system"
+        },
+        {
+          "from": "c-lang",
+          "to": "code-architecture"
+        },
+        {
+          "from": "computer-org",
+          "to": "cortex-m"
+        },
+        {
+          "from": "cortex-m",
+          "to": "interrupts"
+        },
+        {
+          "from": "mcu-selection",
+          "to": "datasheet"
+        },
+        {
+          "from": "datasheet",
+          "to": "mcu-peripherals"
+        },
+        {
+          "from": "datasheet",
+          "to": "interfaces"
         },
         {
           "from": "interfaces",
-          "to": "uart"
+          "to": "protocol-stack"
         },
         {
-          "from": "interfaces",
-          "to": "can"
+          "from": "cortex-m",
+          "to": "rtos-basics"
         },
         {
-          "from": "rtos-basics",
-          "to": "freertos"
+          "from": "datasheet",
+          "to": "bootloader"
+        },
+        {
+          "from": "requirements",
+          "to": "testing"
+        },
+        {
+          "from": "testing",
+          "to": "project-ladder"
+        },
+        {
+          "from": "project-ladder",
+          "to": "job-prep"
+        },
+        {
+          "from": "debugging",
+          "to": "project-ladder"
         }
       ],
       "positions": {},
@@ -1041,7 +1253,8 @@ window.ROADMAP_DATA = {
         "functional-safety": 1,
         "host-tool": 1,
         "resource-map": 1,
-        "interfaces": 2
+        "interfaces": 2,
+        "mcu-peripherals": 2
       },
       "nodes": [
         "circuit-basics",
@@ -1053,14 +1266,8 @@ window.ROADMAP_DATA = {
         "simulation",
         "power-design",
         "emc",
-        "gpio",
-        "adc",
+        "mcu-peripherals",
         "interfaces",
-        "uart",
-        "i2c",
-        "spi",
-        "can",
-        "rs485",
         "debugging",
         "production",
         "requirements",
@@ -1071,31 +1278,59 @@ window.ROADMAP_DATA = {
       "links": [
         {
           "from": "circuit-basics",
+          "to": "datasheet"
+        },
+        {
+          "from": "datasheet",
+          "to": "mcu-peripherals"
+        },
+        {
+          "from": "circuit-basics",
+          "to": "measurement"
+        },
+        {
+          "from": "measurement",
+          "to": "debugging"
+        },
+        {
+          "from": "debugging",
+          "to": "project-ladder"
+        },
+        {
+          "from": "project-ladder",
+          "to": "job-prep"
+        },
+        {
+          "from": "circuit-basics",
           "to": "schematic-pcb"
+        },
+        {
+          "from": "schematic-pcb",
+          "to": "emc"
         },
         {
           "from": "circuit-basics",
           "to": "power-design"
         },
         {
-          "from": "interfaces",
-          "to": "uart"
+          "from": "circuit-basics",
+          "to": "simulation"
         },
         {
-          "from": "interfaces",
-          "to": "i2c"
+          "from": "requirements",
+          "to": "schematic-pcb"
         },
         {
-          "from": "interfaces",
-          "to": "spi"
+          "from": "schematic-pcb",
+          "to": "production"
         },
         {
-          "from": "interfaces",
-          "to": "can"
+          "from": "docs-review",
+          "to": "production"
         },
         {
-          "from": "interfaces",
-          "to": "rs485"
+          "from": "datasheet",
+          "to": "interfaces"
         }
       ],
       "positions": {},
@@ -1162,11 +1397,51 @@ window.ROADMAP_DATA = {
       "links": [
         {
           "from": "circuit-basics",
+          "to": "datasheet"
+        },
+        {
+          "from": "datasheet",
           "to": "power-design"
         },
         {
           "from": "circuit-basics",
+          "to": "simulation"
+        },
+        {
+          "from": "circuit-basics",
           "to": "schematic-pcb"
+        },
+        {
+          "from": "schematic-pcb",
+          "to": "production"
+        },
+        {
+          "from": "circuit-basics",
+          "to": "measurement"
+        },
+        {
+          "from": "measurement",
+          "to": "debugging"
+        },
+        {
+          "from": "debugging",
+          "to": "project-ladder"
+        },
+        {
+          "from": "project-ladder",
+          "to": "job-prep"
+        },
+        {
+          "from": "requirements",
+          "to": "power-design"
+        },
+        {
+          "from": "power-design",
+          "to": "emc"
+        },
+        {
+          "from": "docs-review",
+          "to": "production"
         }
       ],
       "positions": {},
@@ -1257,14 +1532,10 @@ window.ROADMAP_DATA = {
         "data-processing",
         "host-tool",
         "interfaces",
-        "uart",
-        "i2c",
-        "spi",
-        "can",
-        "rs485",
         "requirements",
         "docs-review",
         "functional-safety",
+        "production",
         "project-ladder",
         "job-prep"
       ],
@@ -1274,24 +1545,56 @@ window.ROADMAP_DATA = {
           "to": "measurement"
         },
         {
-          "from": "interfaces",
-          "to": "uart"
+          "from": "measurement",
+          "to": "testing"
         },
         {
-          "from": "interfaces",
-          "to": "i2c"
+          "from": "testing",
+          "to": "data-processing"
         },
         {
-          "from": "interfaces",
-          "to": "spi"
+          "from": "data-processing",
+          "to": "host-tool"
         },
         {
-          "from": "interfaces",
-          "to": "can"
+          "from": "circuit-basics",
+          "to": "simulation"
         },
         {
-          "from": "interfaces",
-          "to": "rs485"
+          "from": "circuit-basics",
+          "to": "schematic-pcb"
+        },
+        {
+          "from": "schematic-pcb",
+          "to": "power-design"
+        },
+        {
+          "from": "power-design",
+          "to": "emc"
+        },
+        {
+          "from": "datasheet",
+          "to": "schematic-pcb"
+        },
+        {
+          "from": "debugging",
+          "to": "project-ladder"
+        },
+        {
+          "from": "project-ladder",
+          "to": "job-prep"
+        },
+        {
+          "from": "requirements",
+          "to": "testing"
+        },
+        {
+          "from": "testing",
+          "to": "production"
+        },
+        {
+          "from": "docs-review",
+          "to": "production"
         }
       ],
       "positions": {},
@@ -1375,8 +1678,8 @@ window.ROADMAP_DATA = {
         "rtos-selection": 1,
         "advanced-algorithms": 1,
         "resource-map": 1,
-        "interfaces": 2,
-        "mcu-peripherals": 2
+        "interfaces": 3,
+        "mcu-peripherals": 3
       },
       "nodes": [
         "c-lang",
@@ -1384,15 +1687,8 @@ window.ROADMAP_DATA = {
         "circuit-basics",
         "datasheet",
         "mcu-peripherals",
-        "gpio",
         "interrupts",
-        "timers",
-        "dma",
-        "adc",
         "interfaces",
-        "uart",
-        "i2c",
-        "spi",
         "motor-basics",
         "motor-driver",
         "position-sensing",
@@ -1402,11 +1698,12 @@ window.ROADMAP_DATA = {
         "motor-control",
         "modular-actuator",
         "rtos-basics",
-        "freertos",
         "data-processing",
         "measurement",
         "debugging",
         "requirements",
+        "build-system",
+        "testing",
         "project-ladder",
         "job-prep"
       ],
@@ -1416,40 +1713,84 @@ window.ROADMAP_DATA = {
           "to": "pointers"
         },
         {
-          "from": "mcu-peripherals",
-          "to": "gpio"
+          "from": "c-lang",
+          "to": "build-system"
         },
         {
-          "from": "mcu-peripherals",
-          "to": "timers"
+          "from": "circuit-basics",
+          "to": "motor-driver"
         },
         {
-          "from": "mcu-peripherals",
-          "to": "adc"
-        },
-        {
-          "from": "mcu-peripherals",
-          "to": "dma"
-        },
-        {
-          "from": "interfaces",
-          "to": "uart"
-        },
-        {
-          "from": "interfaces",
-          "to": "i2c"
-        },
-        {
-          "from": "interfaces",
-          "to": "spi"
+          "from": "datasheet",
+          "to": "motor-driver"
         },
         {
           "from": "motor-basics",
           "to": "motor-driver"
         },
         {
-          "from": "rtos-basics",
-          "to": "freertos"
+          "from": "motor-basics",
+          "to": "position-sensing"
+        },
+        {
+          "from": "motor-basics",
+          "to": "motor-control"
+        },
+        {
+          "from": "algorithms-overview",
+          "to": "pid"
+        },
+        {
+          "from": "pid",
+          "to": "motor-control"
+        },
+        {
+          "from": "motor-control",
+          "to": "modular-actuator"
+        },
+        {
+          "from": "modular-actuator",
+          "to": "project-ladder"
+        },
+        {
+          "from": "project-ladder",
+          "to": "job-prep"
+        },
+        {
+          "from": "algorithms-overview",
+          "to": "filtering"
+        },
+        {
+          "from": "data-processing",
+          "to": "filtering"
+        },
+        {
+          "from": "c-lang",
+          "to": "mcu-peripherals"
+        },
+        {
+          "from": "c-lang",
+          "to": "interfaces"
+        },
+        {
+          "from": "c-lang",
+          "to": "interrupts"
+        },
+        {
+          "from": "measurement",
+          "to": "debugging"
+        },
+        {
+          "from": "debugging",
+          "to": "project-ladder"
+        },
+        {
+          "from": "requirements",
+          "to": "testing"
+        },
+        {
+          "from": "testing",
+          "to": "project-ladder"
         }
       ],
       "positions": {},
@@ -1523,8 +1864,8 @@ window.ROADMAP_DATA = {
       "docs-review": 1,
       "functional-safety": 1,
       "resource-map": 1,
-      "interfaces": 2,
-      "mcu-peripherals": 2
+      "interfaces": 3,
+      "mcu-peripherals": 3
     },
     "nodes": [
       "role-map",
@@ -1537,15 +1878,8 @@ window.ROADMAP_DATA = {
       "mcu-selection",
       "cortex-m",
       "mcu-peripherals",
-      "gpio",
       "interrupts",
-      "timers",
-      "dma",
-      "adc",
       "interfaces",
-      "uart",
-      "i2c",
-      "spi",
       "measurement",
       "debugger",
       "debugging",
@@ -1557,6 +1891,10 @@ window.ROADMAP_DATA = {
       {
         "from": "role-map",
         "to": "learning-path"
+      },
+      {
+        "from": "learning-path",
+        "to": "c-lang"
       },
       {
         "from": "c-lang",
@@ -1571,32 +1909,40 @@ window.ROADMAP_DATA = {
         "to": "build-system"
       },
       {
-        "from": "mcu-peripherals",
-        "to": "gpio"
+        "from": "mcu-selection",
+        "to": "cortex-m"
       },
       {
-        "from": "mcu-peripherals",
-        "to": "timers"
+        "from": "cortex-m",
+        "to": "mcu-peripherals"
       },
       {
-        "from": "mcu-peripherals",
-        "to": "adc"
+        "from": "cortex-m",
+        "to": "interfaces"
       },
       {
-        "from": "mcu-peripherals",
-        "to": "dma"
+        "from": "cortex-m",
+        "to": "interrupts"
       },
       {
-        "from": "interfaces",
-        "to": "uart"
+        "from": "measurement",
+        "to": "debugging"
       },
       {
-        "from": "interfaces",
-        "to": "i2c"
+        "from": "debugger",
+        "to": "debugging"
       },
       {
-        "from": "interfaces",
-        "to": "spi"
+        "from": "debugging",
+        "to": "project-ladder"
+      },
+      {
+        "from": "project-ladder",
+        "to": "job-prep"
+      },
+      {
+        "from": "testing",
+        "to": "project-ladder"
       }
     ],
     "positions": {}
@@ -2280,8 +2626,8 @@ window.ROADMAP_DATA = {
     },
     {
       "id": "interfaces",
-      "label": "通信接口基础",
-      "desc": "认识接口电平、时序和数据传输；UART、I2C、SPI 与 CAN 按项目并行选学。",
+      "label": "常用通信接口与总线",
+      "desc": "按项目选择 UART、I2C、SPI、CAN 等接口与总线，并了解 RS-485 电气接口、收发器和接线。",
       "cluster": "peripherals",
       "band": "bridge",
       "priority": "recommended",
@@ -2297,7 +2643,7 @@ window.ROADMAP_DATA = {
       "y": 448,
       "w": 124,
       "h": 40,
-      "search": "通信接口基础 认识接口电平、时序和数据传输；uart、i2c、spi 与 can 按项目并行选学。 通信接口 7.1 总线协议 能说清 uart、i2c、spi、can、rs-485 的物理层与协议层差异，拿到一个新器件时能判断该用哪种总线、怎么接、怎么配 嵌入式软件工程师 · mcu 驱动/bsp 工程师 · 电机控制工程师 · 汽车电子工程师 · 物联网工程师 用逻辑分析仪分别抓一次 i2c 和 spi 的通信波形，对照数据手册的时序图逐段确认——这是掌握总线最快的路径"
+      "search": "常用通信接口与总线 按项目选择 uart、i2c、spi、can 等接口与总线，并了解 rs-485 电气接口、收发器和接线。 通信接口 7.1 总线协议 能说清 uart、i2c、spi、can、rs-485 的物理层与协议层差异，拿到一个新器件时能判断该用哪种总线、怎么接、怎么配 嵌入式软件工程师 · mcu 驱动/bsp 工程师 · 电机控制工程师 · 汽车电子工程师 · 物联网工程师 用逻辑分析仪分别抓一次 i2c 和 spi 的通信波形，对照数据手册的时序图逐段确认——这是掌握总线最快的路径"
     },
     {
       "id": "uart",
@@ -2508,8 +2854,8 @@ window.ROADMAP_DATA = {
     },
     {
       "id": "rtos-basics",
-      "label": "RTOS 基础",
-      "desc": "裸机开发的局限、RTOS 解决什么问题、实时性的真实含义。",
+      "label": "RTOS 基础与实践",
+      "desc": "理解任务调度、同步互斥和通信，结合 FreeRTOS 等系统按项目实践。",
       "cluster": "rtos",
       "band": "software",
       "priority": "recommended",
@@ -2518,13 +2864,14 @@ window.ROADMAP_DATA = {
         "fullstack"
       ],
       "docs": [
-        "docs/04-实时操作系统/01-RTOS概述与裸机局限.md"
+        "docs/04-实时操作系统/01-RTOS概述与裸机局限.md",
+        "docs/04-实时操作系统/02-FreeRTOS.md"
       ],
       "x": 940.0,
       "y": 126,
       "w": 124,
       "h": 40,
-      "search": "rtos 基础 裸机开发的局限、rtos 解决什么问题、实时性的真实含义。 实时操作系统 4.1 rtos 概述与裸机局限 能判断一个项目该用裸机还是 rtos，能说清 rtos 到底解决了什么问题、又带来了什么代价 嵌入式软件工程师 · 电机控制工程师 · 物联网工程师 · 汽车电子工程师 把同一个功能（按键 + 串口收发 + 定时闪灯）分别用裸机前后台和 freertos 写一遍，对比代码结构和可维护性"
+      "search": "rtos 基础与实践 理解任务调度、同步互斥和通信，结合 freertos 等系统按项目实践。 实时操作系统 4.1 rtos 概述与裸机局限 能判断一个项目该用裸机还是 rtos，能说清 rtos 到底解决了什么问题、又带来了什么代价 嵌入式软件工程师 · 电机控制工程师 · 物联网工程师 · 汽车电子工程师 把同一个功能（按键 + 串口收发 + 定时闪灯）分别用裸机前后台和 freertos 写一遍，对比代码结构和可维护性 4.2 freertos 能独立用 freertos 搭起一个多任务工程，正确使用任务、队列、信号量、互斥锁，并能说清每种的适用场景 嵌入式软件工程师 · 电机控制工程师 · 物联网工程师 · 汽车电子工程师 用 freertos 写一个三任务系统——一个任务采集 adc、一个任务做数据处理、一个任务通过串口上报，三者之间用队列传递数据"
     },
     {
       "id": "freertos",

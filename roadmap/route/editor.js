@@ -312,6 +312,7 @@
     links: [],
     weights: {},
     positions: {},
+    customTopics: [],
     selectedTopic: '',
     linkSource: '',
     published: { nodes: [], links: [], weights: {} },
@@ -341,9 +342,9 @@
 
   /* ---------- 数据载入与草稿同步 ---------- */
 
-  function loadTrack(id) {
+  function loadTrack(id, useDraft) {
     if (!app || !app.getEditorData) return;
-    const info = app.getEditorData(id);
+    const info = app.getEditorData(id, useDraft);
     if (!info) return;
     closeModal();
     const tree = cloneTree(info);
@@ -353,6 +354,10 @@
     state.isStarter = !!info.isStarter;
     state.nodes = tree.nodes;
     state.links = tree.links;
+    state.customTopics = (info.customTopics || []).map(function (topic) {
+      topicById.set(topic.id, { id: topic.id, label: topic.label, cluster: 'custom', docs: [], isCustom: true });
+      return { id: topic.id, label: topic.label };
+    });
     state.weights = cleanWeights(info.weights);
     state.positions = Object.assign({}, info.positions || {});
     state.selectedTopic = '';
@@ -400,6 +405,7 @@
         links: tree.links,
         weights: weights,
         positions: state.positions,
+        customTopics: state.customTopics.filter(function (topic) { return tree.nodes.indexOf(topic.id) !== -1; }),
       });
       if (!saved) {
         flashStatus('草稿保存失败，请检查路线结构或浏览器存储权限。', true);
@@ -758,6 +764,9 @@
           '<button type="button" class="ed-icon-btn" data-action="picker-close" aria-label="关闭技术点库" title="关闭技术点库">×</button>' +
         '</div>' +
         '<p class="ed-picker-hint">「设为起点」会新增一个无前置根节点；「作为子节点」会把它挂到所选节点下方，默认权重为「常用」，添加后可再调整。</p>' +
+        '<div class="ed-picker-head"><label for="ed-custom-name">自定义节点</label>' +
+          '<input id="ed-custom-name" class="ed-picker-search" data-role="custom-topic-name" maxlength="60" placeholder="输入技术点名称" autocomplete="off">' +
+          '<button type="button" class="ed-btn-small" data-action="new-custom">添加到地图</button></div>' +
         '<div class="ed-picker-list" data-picker-list="new">' + listHtml + '</div>' +
       '</section>'
     );
@@ -920,15 +929,15 @@
       (state.newPickerOpen ? newTopicPickerHtml() : '') +
       '<div class="ed-tree-intro">' +
         '<p class="ed-tree-count">当前路线：<strong>' + state.nodes.length + '</strong> 个节点 · <strong>' +
-        state.links.length + '</strong> 条前置关系。拖动节点调整位置；点击节点编辑；点击箭头删除关系。</p>' +
-        '<p class="ed-tree-hint">' + (state.linkSource ? '请选择后续节点，或取消连线。' : '只为确有前置关系的节点连线；并行内容无需互相连接。') + '</p>' +
+        state.links.length + '</strong> 条学习关系。拖动节点调整位置；点击节点编辑；点击箭头删除关系。</p>' +
+        '<p class="ed-tree-hint">' + (state.linkSource ? '请选择后续节点，或取消连线。' : '箭头表示建议先后，不同分支可并行；避免给相互独立的内容强加顺序。') + '</p>' +
         '<button type="button" class="ed-btn-small" data-action="graph-link"' + (!state.selectedTopic && !state.linkSource ? ' disabled' : '') + '>' +
         (state.linkSource ? '取消连线' : '从选中节点连线') + '</button>' +
         '<button type="button" class="ed-btn-small" data-action="graph-autolayout">恢复自动排布</button>' +
       '</div>' +
       '<div class="ed-map-layout"><div class="ed-map-scroll" data-role="graph-scroll"><div class="ed-map-world" style="width:' + layout.worldW + 'px;height:' + layout.worldH + 'px">' +
         '<svg class="ed-map-edges" width="' + layout.worldW + '" height="' + layout.worldH + '"><defs><marker id="editorArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z"></path></marker></defs><g>' + edgesHtml + '</g></svg>' + nodesHtml +
-      '</div></div><aside class="ed-map-inspector">' + (selected >= 0 ? nodeCardHtml(state.selectedTopic, selected) : '<p class="editor-empty">点击地图节点，在这里修改权重和前置关系。</p>') + '</aside></div>'
+      '</div></div>' + (selected >= 0 ? '<aside class="ed-map-inspector"><button type="button" class="editor-icon-btn ed-map-inspector-close" data-action="graph-inspector-close" aria-label="关闭节点详情">×</button>' + nodeCardHtml(state.selectedTopic, selected) + '</aside>' : '') + '</div>'
     );
   }
 
@@ -954,6 +963,27 @@
         }
       }
     }
+  }
+
+  function finishAddingTopic(topicId, message) {
+    if (!syncDraft()) {
+      state.nodes = state.nodes.filter(function (id) { return id !== topicId; });
+      state.links = state.links.filter(function (link) { return link.from !== topicId && link.to !== topicId; });
+      state.customTopics = state.customTopics.filter(function (topic) { return topic.id !== topicId; });
+      renderBoard();
+      return;
+    }
+    state.selectedTopic = topicId;
+    state.newPickerOpen = false;
+    state.newQuery = '';
+    renderBoard();
+    const scroll = refs.board.querySelector('[data-role="graph-scroll"]');
+    const node = Array.from(refs.board.querySelectorAll('.ed-map-node')).find(function (item) { return item.dataset.topic === topicId; });
+    if (scroll && node) {
+      scroll.scrollLeft = Math.max(0, node.offsetLeft - (scroll.clientWidth - node.offsetWidth) / 2);
+      scroll.scrollTop = Math.max(0, node.offsetTop - (scroll.clientHeight - node.offsetHeight) / 2);
+    }
+    flashStatus(message, false);
   }
 
   function updateNewPickerList() {
@@ -1018,6 +1048,9 @@
     });
     function pack(track) {
       const info = app.getEditorData(track.id) || {};
+      (info.customTopics || []).forEach(function (topic) {
+        topicById.set(topic.id, { id: topic.id, label: topic.label, cluster: 'custom', docs: [], isCustom: true });
+      });
       const tree = cleanTreeForSave(info.nodes, info.links);
       return {
         id: track.id,
@@ -1025,6 +1058,7 @@
         links: tree.links,
         weights: sortedWeights(cleanWeights(info.weights)),
         positions: info.positions || {},
+        customTopics: info.customTopics || [],
       };
     }
     return {
@@ -1046,6 +1080,23 @@
       return null;
     }
 
+    const customTopics = raw.customTopics === undefined ? [] : raw.customTopics;
+    if (!Array.isArray(customTopics)) { errors.push(id + ' 的 customTopics 不是数组'); return null; }
+    const customById = new Map();
+    for (const topic of customTopics) {
+      const existing = topic && topicById.get(topic.id);
+      if (!topic || typeof topic.id !== 'string' || !/^custom-[a-z0-9-]{8,80}$/.test(topic.id) ||
+          typeof topic.label !== 'string' || topic.label !== topic.label.trim() || !topic.label || topic.label.length > 60 ||
+          /[\x00-\x1f\x7f]/.test(topic.label) || customById.has(topic.id) ||
+          (existing && (!existing.isCustom || existing.label !== topic.label))) {
+        errors.push(id + ' 的自定义节点无效或标识冲突'); return null;
+      }
+      customById.set(topic.id, { id: topic.id, label: topic.label });
+    }
+    function knownTopic(tid) {
+      const topic = topicById.get(tid);
+      return !!(topic && !topic.isCustom) || customById.has(tid);
+    }
     let nodes = [];
     let links = [];
     const legacy = !Array.isArray(raw.nodes) && Array.isArray(raw.stages);
@@ -1056,7 +1107,7 @@
       }
       const seenNodes = new Set();
       raw.nodes.forEach(function (tid, idx) {
-        if (typeof tid !== 'string' || !topicById.has(tid)) {
+        if (typeof tid !== 'string' || !knownTopic(tid)) {
           errors.push(id + ' 的 nodes 第 ' + (idx + 1) + ' 项不是已知技术点：' + String(tid));
           return;
         }
@@ -1150,13 +1201,14 @@
     }
 
     const weights = cleanWeights(raw.weights);
+    customById.forEach(function (topic, tid) { if (raw.weights && validWeight(raw.weights[tid])) weights[tid] = raw.weights[tid]; });
     if (raw.weights !== undefined && (!raw.weights || typeof raw.weights !== 'object' || Array.isArray(raw.weights))) {
       errors.push('路线 ' + id + ' 的 weights 不是对象');
       return null;
     }
     if (raw.weights && typeof raw.weights === 'object' && !Array.isArray(raw.weights)) {
       Object.keys(raw.weights).forEach(function (tid) {
-        if (!topicById.has(tid)) {
+        if (!knownTopic(tid)) {
           warnings.push(id + ' 的权重引用了未知技术点：' + tid + '（已忽略）');
           return;
         }
@@ -1191,7 +1243,8 @@
       });
     }
     if (errors.length) return null;
-    return { id: id, nodes: nodes, links: links, weights: sortedWeights(weights), positions: positions };
+    return { id: id, nodes: nodes, links: links, weights: sortedWeights(weights), positions: positions,
+      customTopics: Array.from(customById.values()).filter(function (topic) { return nodes.indexOf(topic.id) !== -1; }) };
   }
 
   function findCycleNodes(nodes, links) {
@@ -1339,7 +1392,7 @@
       const count = (payload.starter ? 1 : 0) + payload.roles.length;
       refs.modalTitle.textContent = '导出路线 JSON';
       refs.modalNote.textContent =
-        '以下是全部 ' + count + ' 条路线的树形节点、前置/分支链接与岗位权重（当前本机草稿会包含在内）。复制或下载 JSON，合并进 scripts/roadmap_topics.json 后运行构建脚本即可全站生效。';
+        '以下是全部 ' + count + ' 条路线及本机草稿。自定义节点仅保存在草稿和导出文件中；如需全站使用，请先在 scripts/roadmap_topics.json 的 topics 中补全分类、描述和教程，再将路线合入并运行构建脚本。';
       refs.modalText.hidden = false;
       refs.modalText.readOnly = true;
       refs.modalText.placeholder = '';
@@ -1498,6 +1551,7 @@
     }
     let touchedCurrent = false;
     let applied = 0;
+    let failed = 0;
     result.entries.forEach(function (entry) {
       const info = app.getEditorData(entry.id);
       if (!info) return;
@@ -1505,13 +1559,15 @@
       if (!Object.keys(entry.positions || {}).length && treeSameAsPublished(entry.nodes, entry.links, entry.weights, published)) {
         if (app.hasDraft(entry.id)) app.clearDraft(entry.id);
       } else {
-        app.saveDraft(entry.id, {
+        const saved = app.saveDraft(entry.id, {
           nodes: entry.nodes,
           links: entry.links,
           weights: entry.weights,
           positions: entry.positions,
+          customTopics: entry.customTopics,
         });
-        applied += 1;
+        if (saved) applied += 1;
+        else { failed += 1; return; }
       }
       if (entry.id === state.id) touchedCurrent = true;
     });
@@ -1527,10 +1583,11 @@
       ' 条路线（保存在本机草稿' +
       (applied ? '，其中 ' + applied + ' 条与已发布不同' : '，均与已发布一致') +
       '）';
+    if (failed) msg = '导入失败 ' + failed + ' 条，成功保存 ' + applied + ' 条；请检查浏览器存储空间和自定义节点冲突。';
     if (result.warnings && result.warnings.length) {
       msg += '；有 ' + result.warnings.length + ' 条提示';
     }
-    flashStatus(msg, false);
+    flashStatus(msg, failed > 0);
   }
 
   function applyReset() {
@@ -1562,6 +1619,12 @@
         syncDraft();
       }
       state.selectedTopic = topicId;
+      state.relPicker = null;
+      renderBoard();
+      return;
+    }
+    if (action === 'graph-inspector-close') {
+      state.selectedTopic = '';
       state.relPicker = null;
       renderBoard();
       return;
@@ -1615,10 +1678,7 @@
     if (action === 'new-root') {
       if (!topicId) return;
       if (!addNewTopic(topicId, null, true)) return;
-      syncDraft();
-      updateNewPickerList();
-      renderBoard(null);
-      flashStatus('已把「' + topicLabel(topicId) + '」作为新起点加入路线。', false);
+      finishAddingTopic(topicId, '已把「' + topicLabel(topicId) + '」作为新起点加入路线。');
       return;
     }
     if (action === 'new-child') {
@@ -1631,13 +1691,22 @@
         return;
       }
       if (!addNewTopic(topicId, parentId, false)) return;
-      syncDraft();
-      updateNewPickerList();
-      renderBoard(null);
-      flashStatus(
-        '已把「' + topicLabel(topicId) + '」添加到「' + topicLabel(parentId) + '」下面。',
-        false
-      );
+      finishAddingTopic(topicId, '已把「' + topicLabel(topicId) + '」添加到「' + topicLabel(parentId) + '」下面。');
+      return;
+    }
+    if (action === 'new-custom') {
+      const input = shell.querySelector('[data-role="custom-topic-name"]');
+      const label = input ? input.value.trim() : '';
+      if (!label || label.length > 60 || /[\x00-\x1f\x7f]/.test(label)) { flashStatus('请输入 1 至 60 个字符的节点名称。', true); return; }
+      if (Array.from(topicById.values()).some(function (topic) { return (!topic.isCustom || hasNode(topic.id)) && topic.label.toLowerCase() === label.toLowerCase(); })) {
+        flashStatus('已有同名技术点，请从技术点库选择。', true); return;
+      }
+      const id = 'custom-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 12);
+      const topic = { id: id, label: label };
+      state.customTopics.push(topic);
+      topicById.set(id, { id: id, label: label, cluster: 'custom', docs: [], isCustom: true });
+      if (!addNewTopic(id, null, true)) return;
+      finishAddingTopic(id, '已添加自定义节点「' + label + '」，可继续设置前置关系。');
       return;
     }
     if (action === 'rel-pick') {
@@ -1841,7 +1910,7 @@
     };
     document.addEventListener('keydown', docKeydownHandler);
     mounted = true;
-    loadTrack((options && options.trackId) || app.getCurrentRoleId());
+    loadTrack((options && options.trackId) || app.getCurrentRoleId(), options && options.useDraft);
   }
 
   function unmount() {
