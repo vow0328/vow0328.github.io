@@ -499,9 +499,6 @@
     if (doc.positions) {
       meta.push(`<p class="doc-meta"><b>对应岗位</b> · ${esc(doc.positions)}</p>`);
     }
-    if (doc.practice) {
-      meta.push(`<p class="doc-meta"><b>练手建议</b> · ${esc(doc.practice)}</p>`);
-    }
     return (
       '<article class="doc-card">' +
       '<div class="doc-top">' +

@@ -468,8 +468,8 @@
     padBottom: 40,
     nodeW: 210,
     nodeH: 86,
-    gapX: 144,
-    gapY: 40,
+    gapX: 104,
+    gapY: 28,
   };
 
   function buildLayout(track) {
@@ -924,41 +924,30 @@
       return result;
     }
 
-    function directCurve(fromNode, toNode, sx, sy, ex, ey) {
-      if (toNode.rank !== fromNode.rank + 1 || fromNode.x + fromNode.w > toNode.x || ex - sx < 14) return null;
-      const distance = ex - sx;
-      const middle = (sx + ex) / 2;
-      const sag = Math.min(96, Math.max(30, distance * 0.18));
-      const signs = ey === sy ? [1, -1] : [ey > sy ? 1 : -1, ey > sy ? -1 : 1];
-      for (const sign of signs) {
-        const c1 = { x: sx + distance * 0.34, y: sy + sign * sag };
-        const c2 = { x: ex - distance * 0.34, y: ey + sign * sag };
-        let blocked = false;
-        for (let sample = 1; sample < 48; sample += 1) {
-          const t = sample / 48, inverse = 1 - t;
-          const x = inverse * inverse * inverse * sx + 3 * inverse * inverse * t * c1.x +
-            3 * inverse * t * t * c2.x + t * t * t * ex;
-          const y = inverse * inverse * inverse * sy + 3 * inverse * inverse * t * c1.y +
-            3 * inverse * t * t * c2.y + t * t * t * ey;
-          if (nodes.some(function (node) {
-            return node.id !== fromNode.id && node.id !== toNode.id && x > node.x - 3 && x < node.x + node.w + 3 &&
-              y > node.y - 3 && y < node.y + node.h + 3;
-          })) { blocked = true; break; }
-          if (sample > 4 && sample < 44 && occupiedSegments.some(function (segment) {
-            const fixed = segment.horizontal ? y : x;
-            const along = segment.horizontal ? x : y;
-            return Math.abs(fixed - segment.fixed) < 4 && along > segment.min && along < segment.max;
-          })) { blocked = true; break; }
-        }
-        if (!blocked) {
-          return 'M ' + round1(sx) + ' ' + round1(sy) + ' C ' + round1(c1.x) + ' ' + round1(c1.y) + ' ' +
-            round1(c2.x) + ' ' + round1(c2.y) + ' ' + round1(ex) + ' ' + round1(ey);
-        }
+    function smoothCurve(sx, sy, ex, ey, edgeIndex) {
+      const dx = ex - sx;
+      const dy = ey - sy;
+      const horizontal = Math.abs(dx) >= Math.abs(dy);
+      const direction = horizontal ? (dx >= 0 ? 1 : -1) : (dy >= 0 ? 1 : -1);
+      const span = horizontal ? Math.abs(dx) : Math.abs(dy);
+      const reach = Math.min(120, Math.max(34, span * 0.42));
+      const bow = Math.min(72, Math.max(24, span * 0.14));
+      const sign = edgeIndex % 3 === 1 ? -1 : 1;
+      let c1, c2;
+      if (horizontal) {
+        const sag = Math.abs(dy) < 18 ? bow * sign : 0;
+        c1 = { x: sx + direction * reach, y: sy + sag };
+        c2 = { x: ex - direction * reach, y: ey + sag };
+      } else {
+        const sag = Math.abs(dx) < 18 ? bow * sign : 0;
+        c1 = { x: sx + sag, y: sy + direction * reach };
+        c2 = { x: ex + sag, y: ey - direction * reach };
       }
-      return null;
+      return 'M ' + round1(sx) + ' ' + round1(sy) + ' C ' + round1(c1.x) + ' ' + round1(c1.y) + ' ' +
+        round1(c2.x) + ' ' + round1(c2.y) + ' ' + round1(ex) + ' ' + round1(ey);
     }
 
-    const edges = links.map(function (link) {
+    const edges = links.map(function (link, edgeIndex) {
       const fromNode = nodeById.get(link.from);
       const toNode = nodeById.get(link.to);
       const childList = childrenByFrom[link.from] || [];
@@ -982,18 +971,8 @@
         start = { x: sx, y: sy + (down ? 7 : -7) };
         end = { x: ex, y: ey + (down ? -7 : 7) };
       }
-      const path = routeAroundNodes(start, end) || [start, end];
-      const points = [{ x: sx, y: sy }].concat(path, [{ x: ex, y: ey }]);
-      const d = directCurve(fromNode, toNode, sx, sy, ex, ey) || curvedPath(points);
-      points.slice(1).forEach(function (point, index) {
-        const previous = points[index];
-        if (previous.x === point.x && previous.y === point.y) return;
-        const horizontal = previous.y === point.y;
-        if (!horizontal && previous.x !== point.x) return;
-        occupiedSegments.push({ horizontal: horizontal, fixed: horizontal ? point.y : point.x,
-          min: Math.min(horizontal ? previous.x : previous.y, horizontal ? point.x : point.y),
-          max: Math.max(horizontal ? previous.x : previous.y, horizontal ? point.x : point.y) });
-      });
+      const points = [{ x: sx, y: sy }, { x: ex, y: ey }];
+      const d = smoothCurve(sx, sy, ex, ey, edgeIndex);
       return {
         fromTopic: link.from,
         toTopic: link.to,

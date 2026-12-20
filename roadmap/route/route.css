@@ -165,7 +165,6 @@
   top: 0;
   left: 0;
   transform-origin: 0 0;
-  will-change: transform;
 }
 
 .route-node-layer {
@@ -189,9 +188,12 @@
 .route-edge {
   fill: none;
   stroke: var(--ink-soft);
-  stroke-width: 1.55;
+  stroke-width: 2;
   stroke-linecap: round;
-  opacity: 0.56;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  shape-rendering: geometricPrecision;
+  opacity: 0.64;
   transition: opacity 0.18s ease, stroke 0.18s ease, stroke-width 0.18s ease;
 }
 
@@ -296,7 +298,7 @@
 .route-node-title {
   display: block;
   overflow: hidden;
-  font-size: 13.5px;
+  font-size: 14.5px;
   font-weight: 700;
   line-height: 1.35;
   text-overflow: ellipsis;
@@ -309,7 +311,7 @@
   justify-content: space-between;
   gap: 8px;
   color: var(--muted);
-  font-size: 10px;
+  font-size: 10.5px;
   line-height: 1.2;
 }
 

@@ -10,7 +10,31 @@
   <rights>All rights reserved 2026, vow</rights>
   <subtitle>嵌入式 | Linux | 生活</subtitle>
   <title>微光拾级</title>
-  <updated>2026-12-14T14:36:53.247Z</updated>
+  <updated>2026-12-20T13:16:14.460Z</updated>
+  <entry>
+    <author>
+      <name>vow</name>
+    </author>
+    <category term="微光拾级" scheme="https://vow0328.github.io/categories/%E5%BE%AE%E5%85%89%E6%8B%BE%E7%BA%A7/"/>
+    <category term="生活" scheme="https://vow0328.github.io/tags/%E7%94%9F%E6%B4%BB/"/>
+    <category term="随想" scheme="https://vow0328.github.io/tags/%E9%9A%8F%E6%83%B3/"/>
+    <content>
+      <![CDATA[<blockquote><p>🕐 2026.12.14 — 2026.12.20 ｜ 阴雨连绵 · 晴天洗澡 · 工资惊吓</p></blockquote><hr><h2><span id="️-阴雨连绵">🌧️ 阴雨连绵</span></h2><p>依旧是阴雨连绵的一周。</p><p>早上下雨的时候，根本不想去上班。很神秘的阴雨天，连带着心情也糟糕起来。(´･_･`)</p><p>好在周末有一天放了晴，趁着好天气，去大澡堂洗了个澡，感觉舒服多了。</p><hr><h2><span id="学习指南的新点子">💡 学习指南的新点子</span></h2><p>刷到一个挺好的教学网站，突然有了点子。</p><p>周末两天都在对学习指南做新一轮优化。不过这里不能剧透，等发布了再说。</p><hr><h2><span id="工资惊吓">💸 工资惊吓</span></h2><p>工作的时候无意间瞥到了同事的工资条：四年经验，薪资才 14k 左右。</p><p>感觉不妙——我不会转正也是 8k 左右吧？</p><p>有点慌，得准备后路了。(´-ω-`)</p>]]>
+    </content>
+    <id>https://vow0328.github.io/2026/12/20/%E5%BE%AE%E5%85%89%E6%8B%BE%E7%BA%A7-39/</id>
+    <link href="https://vow0328.github.io/2026/12/20/%E5%BE%AE%E5%85%89%E6%8B%BE%E7%BA%A7-39/"/>
+    <published>2026-12-20T10:21:11.000Z</published>
+    <summary>
+      <![CDATA[<blockquote>
+<p>🕐 2026.12.14 — 2026.12.20 ｜ 阴雨连绵 · 晴天洗澡 · 工资惊吓</p>
+</blockquote>
+<hr>
+<h2><span id="️-阴雨连绵">🌧️ 阴雨连绵</span></h2>
+<p>依旧是阴雨连绵]]>
+    </summary>
+    <title>微光拾级-39</title>
+    <updated>2026-12-20T13:16:14.460Z</updated>
+  </entry>
   <entry>
     <author>
       <name>vow</name>
@@ -20,7 +44,27 @@
     <category term="学习路线" scheme="https://vow0328.github.io/tags/%E5%AD%A6%E4%B9%A0%E8%B7%AF%E7%BA%BF/"/>
     <category term="鼠鼠培育计划" scheme="https://vow0328.github.io/tags/%E9%BC%A0%E9%BC%A0%E5%9F%B9%E8%82%B2%E8%AE%A1%E5%88%92/"/>
     <content>
-      <![CDATA[<p>上一期结尾，我让鼠鼠把 AI 这根拐杖扔了，跟着江科大的教程一行一行手搓。几天过去，新的作业交上来了。</p><p>先说结论：整体比之前 AI 写的那版要好，命名也终于有了一点碳基生物的样子——虽然还是构式。进步归进步，离看得顺眼还差得远。</p><span id="more"></span><h2><span id="一-任务重启">一、任务重启</span></h2><p>这次的作业是几天内容累加起来的：ADC + DMA + 串口。</p><p>具体来说，是在之前红绿灯工程的基础上做两件事：</p><ul><li>用 ADC + DMA 采集光敏传感器的数据，替代原来直接读引脚电平的做法；</li><li>加一个串口控制，通过电脑发指令，让舵机转到指定角度。</li></ul><p>实现难度其实不高，难的是这三个知识点都是第一次接触，得先把它们弄明白。</p><h2><span id="二-adc-和-dma">二、ADC 和 DMA</span></h2><h3><span id="adc告别二极管思维">ADC：告别二极管思维</span></h3><p>之前光敏传感器接的是数字输出，程序读到的只有 0 和 1，也就是「亮」和「暗」两个状态——非黑即白，堪称嵌入式界的二极管。</p><p>这次改接模拟输出，就能拿到一个连续的数值，知道当前到底有多亮。STM32 的 ADC 是 12 位的，读出来是 0 到 4095 之间的整数。想换算成电压，按比例算一下就行：</p><figure class="highlight text"><table><tr><td class="code"><pre><span class="line">电压 ≈ 读数 / 4095 × 3.3 V</span><br></pre></td></tr></table></figure><p>光越强读数是变大还是变小，得看模块的电路，接上去试一下就知道。</p><p>配置的时候还有几个坑：ADC 时钟不能超过 14 MHz，72 MHz 的系统一般六分频；采样时间要给够，光敏这种变化慢的信号可以设长一点；启动转换之前，别忘了校准一次。</p><h3><span id="鼠鼠的灵光一闪临界值反复横跳怎么办">鼠鼠的灵光一闪：临界值反复横跳怎么办</span></h3><p>这次有个插曲：鼠鼠自己动脑子了，跑来问我一个问题——如果光敏的读数卡在临界值附近，会不会一会儿判亮一会儿判暗，程序反复开关该怎么办？</p><p>问得好。这正是数字判断里最常见的坑：读数在阈值上下小幅浮动，判断结果就跟着一惊一乍。</p><p>我给的办法是设置三个门槛：常态下用一套判断标准；一旦检测到变暗、判定为遮挡，下次就换成另一套更严格的标准，要亮到一定程度才恢复正常；反过来，亮着的时候，也要暗到一定程度才判为遮挡。</p><p>道理说穿了很简单：<strong>让「开」和「关」走不同的门槛</strong>。这样一来，读数只有大幅变化才能让状态翻转，在临界值附近的那点小抖动，根本跨不过去。这个思路有个正式名字，叫「回差」或者「迟滞」，放大器、按键消抖、电池电量显示里都有它的身影。</p><p>当然，处理抖动还有别的办法，比如滑动平均、连续多次采样表决。考虑到现阶段难度，这次就没往下展开。</p><h3><span id="dma我们不生产数据我们是数据的搬运工">DMA：我们不生产数据，我们是数据的搬运工</span></h3><p>如果不用 DMA，CPU 就得守在 ADC 旁边，转换完一次取一次结果，别的什么也干不了。</p><p>DMA 相当于搬运工。你告诉它从哪搬、搬到哪、搬多少，它就自己干活，CPU 该干嘛干嘛去。ADC 每转换完一次，它就把结果写进内存里的数组：</p><figure class="highlight c"><table><tr><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">define</span> LIGHT_BUF_LEN 16</span></span><br><span class="line"></span><br><span class="line"><span class="type">static</span> <span class="keyword">volatile</span> <span class="type">uint16_t</span> light_buf[LIGHT_BUF_LEN];</span><br><span class="line"></span><br><span class="line">HAL_ADCEx_Calibration_Start(&amp;hadc1);</span><br><span class="line">HAL_ADC_Start_DMA(&amp;hadc1, (<span class="type">uint32_t</span> *)light_buf, LIGHT_BUF_LEN);</span><br></pre></td></tr></table></figure><p>CubeMX 里记得把 ADC 设成连续转换，DMA 设成循环模式，数据宽度选半字。这样数组会被不断刷新，用的时候取个平均值，还能顺手滤掉一些抖动。</p><h2><span id="三-串口让舵机听懂人话">三、串口：让舵机听懂人话</span></h2><p>串口应该是这三个里面最眼熟的一个——之前看程序跑没跑起来，打印的那些调试信息走的就是它。只不过这次反过来了，让电脑发指令给单片机。</p><p>接线不难，TX 接 RX，RX 接 TX，两边共地。波特率这些参数两边要一致，一般用 115200、8 位数据、无校验、1 位停止位。</p><p>指令的格式得自己定，比如发一个 <code>A90</code> 加换行，表示转到 90 度。接收可以开中断，一次收一个字节，凑满一行再交给主循环处理：</p><figure class="highlight c"><table><tr><td class="code"><pre><span class="line"><span class="type">static</span> <span class="type">uint8_t</span> rx_byte;</span><br><span class="line"><span class="type">static</span> <span class="type">char</span> rx_buf[<span class="number">8</span>];</span><br><span class="line"><span class="type">static</span> <span class="type">uint8_t</span> rx_len;</span><br><span class="line"><span class="type">static</span> <span class="keyword">volatile</span> <span class="type">uint8_t</span> line_ready;</span><br><span class="line"></span><br><span class="line"><span class="type">void</span> <span class="title function_">HAL_UART_RxCpltCallback</span><span class="params">(UART_HandleTypeDef *huart)</span></span><br><span class="line">&#123;</span><br><span class="line">    <span class="keyword">if</span> (huart-&gt;Instance != USART1) <span class="keyword">return</span>;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">if</span> (!line_ready) &#123;</span><br><span class="line">        <span class="keyword">if</span> (rx_byte == <span class="string">&#x27;\n&#x27;</span>) &#123;</span><br><span class="line">            rx_buf[rx_len] = <span class="string">&#x27;\0&#x27;</span>;</span><br><span class="line">            rx_len = <span class="number">0</span>;</span><br><span class="line">            line_ready = <span class="number">1</span>;</span><br><span class="line">        &#125; <span class="keyword">else</span> <span class="keyword">if</span> (rx_byte != <span class="string">&#x27;\r&#x27;</span> &amp;&amp; rx_len &lt; <span class="keyword">sizeof</span>(rx_buf) - <span class="number">1</span>) &#123;</span><br><span class="line">            rx_buf[rx_len++] = (<span class="type">char</span>)rx_byte;</span><br><span class="line">        &#125;</span><br><span class="line">    &#125;</span><br><span class="line">    HAL_UART_Receive_IT(huart, &amp;rx_byte, <span class="number">1</span>);</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure><p>初始化完成之后，要先调用一次 <code>HAL_UART_Receive_IT(&amp;huart1, &amp;rx_byte, 1)</code> 把接收打开，不然第一个字节都进不来。主循环发现 <code>line_ready</code> 置位了，再解析指令、检查角度、换算成脉宽写给定时器，最后把标志清掉。</p><p>中断里只管收，耗时的活都留给主循环——这条经验以后写别的中断也一样用得上。</p><h3><span id="举一反三暂时只会举一反一">举一反三？暂时只会举一反一</span></h3><p>不过这里有个让我略感遗憾的细节：鼠鼠学完 DMA，并没有联想到串口接收本质上也是数据传输，同样可以交给 DMA 来搬。</p><p>这件事我是故意没点破的——想看看他能不能自己把两块知识串起来，结果他果然没想到。</p><p>说明在他脑子里，ADC 的 DMA 是 ADC 的，串口的接收是串口的，各立门户，互不往来。知识学到手，还得会用，才算是真自己的。不急，菜就多练就是了。</p><h2><span id="四-好好看好好学">四、好好看，好好学</span></h2><p>功能算是都实现了。命名也确实是进步了——不再是那种一眼就能看出是 AI 生成的「标准答案」，开始有了一点自己的判断。</p><p>但离「好」还是有距离。不过这事不能全怪鼠鼠：他之前没接触过什么项目，对常见的命名习惯本来就没有概念。我给他的一些代码片段，他也是用得不明不白，照着抄，抄完了也不知道为什么那样写。</p><p>所以这次我给他找来了完整的匿名拓空者飞控代码，让他从头到尾好好看、好好学。成熟的项目里，变量怎么起名、函数怎么划分、模块之间怎么组织，这些书上不一定讲，但看多了自然会有感觉。</p><p>至于能看懂几成，下期见分晓。</p>]]>
+      <![CDATA[<p>上一期把匿名拓空者飞控代码交给鼠鼠参考学习，顺便布置了新任务。这周他把作业交上来了，还参加天梯赛。</p><span id="more"></span><h2><span id="一-新活来了电机再就业">一、新活来了：电机再就业</span></h2><p>这次的任务是在飞控源码的基础上做一点关联：</p><ul><li>用直流电机替换原来的舵机；</li><li>电机参数发生变化时，通过 SPI 读写 flash；</li><li>串口负责读写电机参数，以及 flash 里存的履历数据。</li></ul><p>任务本身不难，都是在江科大教程的基础上多走一步。</p><h3><span id="直流电机能转是本能稳住靠供电">直流电机：能转是本能，稳住靠供电</span></h3><p>之前玩舵机，给一个 PWM 就能转到指定角度。直流电机不一样，它没有「角度」，给电就转，换个方向就反转，转速看电压和占空比。</p><p>几个要注意的地方：</p><ul><li>单片机 IO 直接驱动不了电机，得加驱动芯片或驱动模块；</li><li>方向一般靠两个控制引脚的电平组合，调速用 PWM；</li><li>电机是感性负载，启停时会有电流冲击，电源最好和单片机分开，地要共一起。</li></ul><h3><span id="spi四根线一主多从">SPI：四根线，一主多从</span></h3><p>SPI 是一种串行通信接口，一般用四根线：</p><ul><li>SCK：时钟线，由主机提供；</li><li>MOSI：主机发给从机；</li><li>MISO：从机回给主机；</li><li>CS：片选，主机拉低哪一根，就选中哪个从机。</li></ul><p>主机每打一拍时钟，双方就交换一位数据，所以收发可以同时进行。SPI 有四种模式，由时钟极性和时钟相位组合而成，主从两边必须用同一种模式。相比串口，它多了时钟线和片选线，速度快不少，接 flash、屏幕、传感器都常用它。</p><h3><span id="flash先擦后写别当硬盘用">flash：先擦后写，别当硬盘用</span></h3><p>flash 是非易失存储器，掉电数据不丢，正好拿来存电机参数和履历数据。常见的有 W25Q 系列，通过 SPI 读写。</p><p>用 flash 有个绕不过去的规矩：写入之前必须先擦除。擦除后每个字节是 0xFF，而写入只能把 1 变成 0，不能把 0 变回 1。所以改参数不能直接在原位置覆盖，得把整块读出来、改好、擦掉、再写回去。</p><p>还有两点要留意：擦除按扇区、写入按页，以常见的 W25Q 为例，最小擦除单位是 4KB 的扇区，一次最多写一页 256 字节；擦写次数也有限，履历数据最好按顺序往后排，别逮着一个地址反复写。参数放在哪儿、履历怎么排列，都得提前规划好。</p><h3><span id="同步改参数时别动到正在用的那份">同步：改参数时，别动到正在用的那份</span></h3><p>讲串口改参数的时候，鼠鼠自己问了一个问题：如果串口正在改参数，而控制逻辑正好也在用这组参数，怎么避免改到正在使用的那一份？</p><p>问得好。这里说的「同步」，不是 SPI 那种通信上的同步，而是多个地方共用一份数据时，怎么保证读写一致。一组参数往往有好几个成员，串口可能一次只改一个；要是控制逻辑刚好在改到一半时读走，就会拿到一半新、一半旧的组合。</p><p>常见的解法有这么几种：</p><ul><li>最简单的是改的时候先把使用方停一下，改完再放开，比如短暂关中断或者暂停控制任务；</li><li>讲究一点用双缓冲：参数准备两份，改好一份再整体切换，控制逻辑只读完整的那份；</li><li>如果只是单个参数，读写本身不会撕裂，麻烦的是成组的参数。</li></ul><p>核心就一句话：<strong>别让人读到改到一半的数据</strong>。这个问题以后再学操作系统还会碰到，现在先有个印象就够了。</p><h2><span id="二-刚拉取代码我就发现了三处问题">二、刚拉取代码，我就发现了三处问题</span></h2><p>功能是都完成了，可刚拉取代码没看几眼，就发现三处不对。</p><p>第一，上一期留下的问题没有改。第二，借鉴开源代码的时候自己「灵光一现」的地方，把时间片轮询结构改得面目全非，还浪费了不少资源。第三，一堆根本看不懂的命名，只有他自己看得懂。</p><p>很多命名，别说我了，他自己回头看一眼也得想一会儿。</p><p>功能完成不等于工程合格。这样的代码交出去，别人看不懂，过两周自己也未必认得。</p><h2><span id="三-旧账不还不许开新坑">三、旧账不还，不许开新坑</span></h2><p>所以我把后面的任务先停了，让他先把之前代码里的问题修好。</p><p>修完还不算完，每个函数都要清楚：为什么这样写、怎么运行的、作用是什么、输入输出是什么。讲不出来，就说明还没真懂。</p><h2><span id="四-比赛赢了心态没赢">四、比赛赢了，心态没赢</span></h2><p>这周鼠鼠去打了天梯赛，成绩还不错。我本来以为能给他提提信心，结果他还是没什么底气。他说自己太「贪婪」了：总想多学一点，可总觉得学得越多、不会的越多；想追赶我，反而发现越学离得越远。</p><p>我给他讲了「知识圈」：一个人知道得越多，这个圈就越大，圈外接触到的未知也就越多。觉得自己越学越不会，不是退步了，是看见的世界变大了。</p><p>也顺便跟他说了说我们俩现在的差距：「你不学习，见我如井中蛙见天上月；你若学习，见我如一粒蚍蜉见青天。」差距本来就在那儿，学习不是一下子把它抹平，而是让自己从井底往上爬。</p><p>我让他跟当年的我相比——已经好不少了，只是还能更好。他也开始反省以前耍起的时间。</p>]]>
+    </content>
+    <id>https://vow0328.github.io/2026/12/20/%E9%BC%A0%E9%BC%A0%E5%9F%B9%E8%82%B2%E8%AE%A1%E5%88%92-05/</id>
+    <link href="https://vow0328.github.io/2026/12/20/%E9%BC%A0%E9%BC%A0%E5%9F%B9%E8%82%B2%E8%AE%A1%E5%88%92-05/"/>
+    <published>2026-12-20T10:14:50.000Z</published>
+    <summary>
+      <![CDATA[<p>上一期把匿名拓空者飞控代码交给鼠鼠参考学习，顺便布置了新任务。这周他把作业交上来了，还参加天梯赛。</p>]]>
+    </summary>
+    <title>鼠鼠培育计划-05：学海无涯，回头是岸</title>
+    <updated>2026-12-20T13:15:01.791Z</updated>
+  </entry>
+  <entry>
+    <author>
+      <name>vow</name>
+    </author>
+    <category term="鼠鼠培育计划" scheme="https://vow0328.github.io/categories/%E9%BC%A0%E9%BC%A0%E5%9F%B9%E8%82%B2%E8%AE%A1%E5%88%92/"/>
+    <category term="嵌入式" scheme="https://vow0328.github.io/tags/%E5%B5%8C%E5%85%A5%E5%BC%8F/"/>
+    <category term="学习路线" scheme="https://vow0328.github.io/tags/%E5%AD%A6%E4%B9%A0%E8%B7%AF%E7%BA%BF/"/>
+    <category term="鼠鼠培育计划" scheme="https://vow0328.github.io/tags/%E9%BC%A0%E9%BC%A0%E5%9F%B9%E8%82%B2%E8%AE%A1%E5%88%92/"/>
+    <content>
+      <![CDATA[<p>上一期结尾，我让鼠鼠把 AI 这根拐杖扔了，跟着江科大的教程一行一行手搓。几天过去，新的作业交上来了。</p><p>先说结论：整体比之前 AI 写的那版要好，命名也终于有了一点碳基生物的样子——虽然还是构式。进步归进步，离看得顺眼还差得远。</p><span id="more"></span><h2><span id="一-任务重启">一、任务重启</span></h2><p>这次的作业是几天内容累加起来的：ADC + DMA + 串口。</p><p>具体来说，是在之前红绿灯工程的基础上做两件事：</p><ul><li>用 ADC + DMA 采集光敏传感器的数据，替代原来直接读引脚电平的做法；</li><li>加一个串口控制，通过电脑发指令，让舵机转到指定角度。</li></ul><p>实现难度其实不高，难的是这三个知识点都是第一次接触，得先把它们弄明白。</p><h2><span id="二-adc-和-dma">二、ADC 和 DMA</span></h2><h3><span id="adc告别二极管思维">ADC：告别二极管思维</span></h3><p>之前光敏传感器接的是数字输出，程序读到的只有 0 和 1，也就是「亮」和「暗」两个状态——非黑即白，堪称嵌入式界的二极管。</p><p>这次改接模拟输出，就能拿到一个连续的数值，知道当前到底有多亮。STM32 的 ADC 是 12 位的，读出来是 0 到 4095 之间的整数。想换算成电压，按比例算一下就行：</p><figure class="highlight text"><table><tr><td class="code"><pre><span class="line">电压 ≈ 读数 / 4095 × 3.3 V</span><br></pre></td></tr></table></figure><p>光越强读数是变大还是变小，得看模块的电路，接上去试一下就知道。</p><p>配置的时候还有几个坑：ADC 时钟不能超过 14 MHz，72 MHz 的系统一般六分频；采样时间要给够，光敏这种变化慢的信号可以设长一点；启动转换之前，别忘了校准一次。</p><h3><span id="鼠鼠的灵光一闪临界值反复横跳怎么办">鼠鼠的灵光一闪：临界值反复横跳怎么办</span></h3><p>这次有个插曲：鼠鼠自己动脑子了，跑来问我一个问题：如果光敏的读数卡在临界值附近，会不会一会儿判亮、一会儿判暗，让程序反复开关？该怎么处理？</p><p>问得好。这是阈值判断里常见的坑：读数在阈值上下小幅浮动，判断结果就跟着一惊一乍。</p><p>我给的办法是设三个挡位：常态一个挡位；判定变暗之后，换成「恢复挡位」，要亮到这个程度才算重新亮起来；判定变亮之后，换成「遮挡挡位」，要暗到这个程度才算被遮挡。</p><p>道理说穿了很简单：<strong>让「开」和「关」走不同的门槛</strong>。读数只有大幅变化才能让状态翻转，临界值附近那点小抖动就跨不过去了。这个思路有个正式名字，叫「回差」或者「迟滞」，放大器、按键消抖、电池电量显示里都有它的身影。</p><p>当然，处理抖动还有别的办法，比如滑动平均、连续多次采样表决。考虑到现阶段难度，这次就没往下展开。</p><h3><span id="dma我们不生产数据我们是数据的搬运工">DMA：我们不生产数据，我们是数据的搬运工</span></h3><p>如果不用 DMA，CPU 就得守在 ADC 旁边，转换完一次取一次结果，别的什么也干不了。</p><p>DMA 相当于搬运工。你告诉它从哪搬、搬到哪、搬多少，它就自己干活，CPU 该干嘛干嘛去。ADC 每转换完一次，它就把结果写进内存里的数组：</p><figure class="highlight c"><table><tr><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">define</span> LIGHT_BUF_LEN 16</span></span><br><span class="line"></span><br><span class="line"><span class="type">static</span> <span class="keyword">volatile</span> <span class="type">uint16_t</span> light_buf[LIGHT_BUF_LEN];</span><br><span class="line"></span><br><span class="line">HAL_ADCEx_Calibration_Start(&amp;hadc1);</span><br><span class="line">HAL_ADC_Start_DMA(&amp;hadc1, (<span class="type">uint32_t</span> *)light_buf, LIGHT_BUF_LEN);</span><br></pre></td></tr></table></figure><p>CubeMX 里记得把 ADC 设成连续转换，DMA 设成循环模式，数据宽度选半字。这样数组会被不断刷新，用的时候取个平均值，还能顺手滤掉一些抖动。</p><h2><span id="三-串口让舵机听懂人话">三、串口：让舵机听懂人话</span></h2><p>串口应该是这三个里面最常见的一个，电脑和单片机之间收发数据，基本都靠它。这次的用法是让电脑发指令给单片机。</p><p>接线不难，TX 接 RX，RX 接 TX，两边共地。波特率这些参数两边要一致，一般用 115200、8 位数据、无校验、1 位停止位。</p><p>指令的格式得自己定，比如发一个 <code>A90</code> 加换行，表示转到 90 度。接收可以开中断，一次收一个字节，凑满一行再交给主循环处理：</p><figure class="highlight c"><table><tr><td class="code"><pre><span class="line"><span class="type">static</span> <span class="type">uint8_t</span> rx_byte;</span><br><span class="line"><span class="type">static</span> <span class="type">char</span> rx_buf[<span class="number">8</span>];</span><br><span class="line"><span class="type">static</span> <span class="type">uint8_t</span> rx_len;</span><br><span class="line"><span class="type">static</span> <span class="keyword">volatile</span> <span class="type">uint8_t</span> line_ready;</span><br><span class="line"></span><br><span class="line"><span class="type">void</span> <span class="title function_">HAL_UART_RxCpltCallback</span><span class="params">(UART_HandleTypeDef *huart)</span></span><br><span class="line">&#123;</span><br><span class="line">    <span class="keyword">if</span> (huart-&gt;Instance != USART1) <span class="keyword">return</span>;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">if</span> (!line_ready) &#123;</span><br><span class="line">        <span class="keyword">if</span> (rx_byte == <span class="string">&#x27;\n&#x27;</span>) &#123;</span><br><span class="line">            rx_buf[rx_len] = <span class="string">&#x27;\0&#x27;</span>;</span><br><span class="line">            rx_len = <span class="number">0</span>;</span><br><span class="line">            line_ready = <span class="number">1</span>;</span><br><span class="line">        &#125; <span class="keyword">else</span> <span class="keyword">if</span> (rx_byte != <span class="string">&#x27;\r&#x27;</span> &amp;&amp; rx_len &lt; <span class="keyword">sizeof</span>(rx_buf) - <span class="number">1</span>) &#123;</span><br><span class="line">            rx_buf[rx_len++] = (<span class="type">char</span>)rx_byte;</span><br><span class="line">        &#125;</span><br><span class="line">    &#125;</span><br><span class="line">    HAL_UART_Receive_IT(huart, &amp;rx_byte, <span class="number">1</span>);</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure><p>初始化完成之后，要先调用一次 <code>HAL_UART_Receive_IT(&amp;huart1, &amp;rx_byte, 1)</code> 把接收打开，不然第一个字节都进不来。主循环发现 <code>line_ready</code> 置位了，再解析指令、检查角度、换算成脉宽写给定时器，最后把标志清掉。</p><p>中断里只管收，耗时的活都留给主循环——这条经验以后写别的中断也一样用得上。</p><h3><span id="举一反三暂时只会举一反一">举一反三？暂时只会举一反一</span></h3><p>不过这里有个让我略感遗憾的细节：鼠鼠学完 DMA，并没有联想到串口接收本质上也是数据传输，同样可以交给 DMA 来搬。</p><p>这件事我是故意没点破的——想看看他能不能自己把两块知识串起来，结果他果然没想到。</p><p>看来在他脑子里，ADC 的 DMA 是 ADC 的，串口的接收是串口的，各立门户，互不往来。知识学到手，还得会用，才算是真自己的。不急，菜就多练就是了。</p><h2><span id="四-好好看好好学">四、好好看，好好学</span></h2><p>功能算是都实现了。命名也确实是进步了——不再是那种一眼就能看出是 AI 生成的「标准答案」，开始有了一点自己的判断。</p><p>离「好」还有距离，但这事不能全怪鼠鼠：他之前没接触过什么项目，对常见的命名习惯本来就没有概念。我给他的一些代码片段，他也是用得不明不白，照着抄，抄完了也不知道为什么那样写。</p><p>所以这次我把完整的匿名拓空者飞控代码给了他，让他从头到尾好好看、好好学。成熟的项目里，变量怎么起名、函数怎么划分、模块之间怎么组织，这些书上不一定讲，但看多了自然会有感觉。</p><p>至于能看懂几成，下期见分晓。</p>]]>
     </content>
     <id>https://vow0328.github.io/2026/12/14/%E9%BC%A0%E9%BC%A0%E5%9F%B9%E8%82%B2%E8%AE%A1%E5%88%92-04/</id>
     <link href="https://vow0328.github.io/2026/12/14/%E9%BC%A0%E9%BC%A0%E5%9F%B9%E8%82%B2%E8%AE%A1%E5%88%92-04/"/>
@@ -30,7 +74,7 @@
 <p>先说结论：整体比之前 AI 写的那版要好，命名也终于有了一点碳基生物的样子——虽然还是构式。进步归进步，离看得顺眼还差得远。</p>]]>
     </summary>
     <title>鼠鼠培育计划-04：卷土重来</title>
-    <updated>2026-12-14T14:36:53.247Z</updated>
+    <updated>2026-12-20T11:54:24.705Z</updated>
   </entry>
   <entry>
     <author>
@@ -417,52 +461,5 @@
     </summary>
     <title>微光拾级-26</title>
     <updated>2026-09-27T15:57:58.214Z</updated>
-  </entry>
-  <entry>
-    <author>
-      <name>vow</name>
-    </author>
-    <category term="微光拾级" scheme="https://vow0328.github.io/categories/%E5%BE%AE%E5%85%89%E6%8B%BE%E7%BA%A7/"/>
-    <category term="生活" scheme="https://vow0328.github.io/tags/%E7%94%9F%E6%B4%BB/"/>
-    <category term="随想" scheme="https://vow0328.github.io/tags/%E9%9A%8F%E6%83%B3/"/>
-    <content>
-      <![CDATA[<blockquote><p>🕐 2026.09.07 — 2026.09.13 ｜ 入职 · 保密 · 考核</p></blockquote><hr><h2><span id="新东家">🏢 新东家</span></h2><p>这周开始了新一轮的实习。</p><p>面试的时候以为是个小公司，真进去了才知道，总公司是国际企业，员工能有两万人——只是中国这边的研发部门比较小而已。这个反差还挺出乎意料的。</p><p>不过也还能待下去。</p><hr><h2><span id="保密">🔒 保密</span></h2><p>作为日企，这家公司的保密要求比之前那份工作高出一大截：</p><ul><li>不让连外网</li><li>禁止使用 Codex、Claude 这类 AI 工具，只能使用本地部署的模型</li></ul><p>结果就是开发和摸鱼的效率双双 down down。</p><p>习惯了随手喊 AI 帮忙，忽然被按回纯手工时代，大概就像从自动挡换回手动挡——不是开不了，是累。</p><hr><h2><span id="第一周考核">📋 第一周考核</span></h2><p>新人入职有两周的考核，确实好难。</p><p>前两天基本还在熟悉环境，直到第三天才开始接触样例代码。而那个项目最早能追溯到 1999 年，一路维护到今天，工程复杂度高得吓人。</p><p>光是”键盘扫描”这一项考核，就让我汗流浃背。</p><p>在一个跑了二十多年的项目里找路，和之前从零写固件的体验完全是两码事——每一行代码背后，可能都埋着我所不知道的历史原因。</p><hr><h2><span id="第一周">🌱 第一周</span></h2><p>总体来看，第一周还算顺利，大部分情况也都应付得来。</p><p>希望能通过考核吧。</p>]]>
-    </content>
-    <id>https://vow0328.github.io/2026/09/13/%E5%BE%AE%E5%85%89%E6%8B%BE%E7%BA%A7-25/</id>
-    <link href="https://vow0328.github.io/2026/09/13/%E5%BE%AE%E5%85%89%E6%8B%BE%E7%BA%A7-25/"/>
-    <published>2026-09-13T10:39:28.000Z</published>
-    <summary>
-      <![CDATA[<blockquote>
-<p>🕐 2026.09.07 — 2026.09.13 ｜ 入职 · 保密 · 考核</p>
-</blockquote>
-<hr>
-<h2><span id="新东家">🏢 新东家</span></h2><p>这周开始了新一轮的实习。</p>
-<p]]>
-    </summary>
-    <title>微光拾级-25</title>
-    <updated>2026-09-13T11:32:56.296Z</updated>
-  </entry>
-  <entry>
-    <author>
-      <name>vow</name>
-    </author>
-    <category term="微光拾级" scheme="https://vow0328.github.io/categories/%E5%BE%AE%E5%85%89%E6%8B%BE%E7%BA%A7/"/>
-    <category term="生活" scheme="https://vow0328.github.io/tags/%E7%94%9F%E6%B4%BB/"/>
-    <category term="随想" scheme="https://vow0328.github.io/tags/%E9%9A%8F%E6%83%B3/"/>
-    <content>
-      <![CDATA[<blockquote><p>🕐 2026.08.31 — 2026.09.06 ｜ Offer · 告别 · 找房</p></blockquote><hr><h2><span id="唯一的-offer">📬 唯一的 Offer</span></h2><p>暑假投了半个月的简历，最后只拿到一个 offer——一家 100~499 人的公司。</p><p>没办法，也不得不去。</p><hr><h2><span id="临行小聚">🍻 临行小聚</span></h2><p>临行前和朋友们小聚了一下。郑轻的饭馆和小摊都还在，只是人越来越凑不齐了。</p><p>每个人都有自己要走的方向。还站在原来熟悉的地方，忽然就有种物是人非的感觉。</p><hr><h2><span id="找房">🏠 找房</span></h2><p>即便准备周全，找房子还是困难重重——说到底，是我经验不足。以前找房子太顺利了，这次误把宣传图当成了实拍图，和各个中介整整周旋了一天。结果中介推来的全是不堪入目的老破小，一天下来，一无所获。</p><p>我第一次这么清晰地感到无助、感到被人拿捏：没钱，又是学生，只能短租，有性价比的房子根本轮不到我。</p><p>晚上八点，我已经精疲力竭，手机只剩 20% 的电。抱着最后试一试的心态，在闲鱼上联系了一位挂个人房源的大哥，问他能不能线下看房。</p><p>大哥秒回，同意了。房子和宣传图一模一样。见面之后，他看我像学生，就默认我是学生、默认我会短租，而且没有额外加价，还说了一句——</p><p>“大学生一个人出门在外，不容易。”</p><hr><h2><span id="那一晚">🌃 那一晚</span></h2><p>回去的路上，我一个人默默地走，却怎么也控制不住，眼泪一直流，好像受了天大的委屈。</p><p>一直以来，我都在伪装成大人、伪装成强者，防止被坑蒙拐骗。突然遇到一个知道我难处、还安慰我的好心人，一句”我已经很努力了”——我实在撑不住了。</p><p>受尽的委屈和不甘，全在这一刻涌了上来。我想变强，想挣大钱，不再受制于人，想要自由自在。我不恨自己的弱小，只是对弱小无能为力。作为一个普通人，我已经尽力做好了自己的部分。</p><p>我不知道，我不知道，我不知道自己究竟能做到什么。</p><p>只能麻痹自己，相信明天会更好——然后一步一步，慢慢地往上爬。</p><p>我会做到的。我一定要做到。</p><p>我要为自己而活，要改变这不完美的现在。</p>]]>
-    </content>
-    <id>https://vow0328.github.io/2026/09/06/%E5%BE%AE%E5%85%89%E6%8B%BE%E7%BA%A7-24/</id>
-    <link href="https://vow0328.github.io/2026/09/06/%E5%BE%AE%E5%85%89%E6%8B%BE%E7%BA%A7-24/"/>
-    <published>2026-09-06T15:27:16.000Z</published>
-    <summary>
-      <![CDATA[<blockquote>
-<p>🕐 2026.08.31 — 2026.09.06 ｜ Offer · 告别 · 找房</p>
-</blockquote>
-<hr>
-<h2><span id="唯一的-offer">📬 唯一的 Offer</span></h2><p>暑假投了]]>
-    </summary>
-    <title>微光拾级-24</title>
-    <updated>2026-09-06T16:58:03.786Z</updated>
   </entry>
 </feed>

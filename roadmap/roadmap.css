@@ -1204,7 +1204,7 @@ a {
 .panel-desc {
   margin: 0 0 22px;
   color: var(--ink-soft);
-  font-size: 13.5px;
+  font-size: 14.5px;
   line-height: 1.85;
 }
 
@@ -1244,7 +1244,7 @@ a {
   width: 100%;
   margin-bottom: 1px;
   color: var(--muted);
-  font-size: 10.5px;
+  font-size: 11px;
 }
 
 .rel-chip {
@@ -1277,7 +1277,7 @@ a {
 .empty-note {
   margin: 0;
   color: var(--muted);
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .doc-list {
@@ -1332,7 +1332,7 @@ a {
 
 .doc-card h3 {
   margin: 0 0 6px;
-  font-size: 13.5px;
+  font-size: 14.5px;
   font-weight: 700;
   line-height: 1.5;
 }
@@ -1340,14 +1340,14 @@ a {
 .doc-summary {
   margin: 0 0 8px;
   color: var(--ink-soft);
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.68;
 }
 
 .doc-meta {
   margin: 0 0 3px;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.6;
 }
 
@@ -1363,7 +1363,7 @@ a {
   margin-top: 8px;
   color: var(--accent);
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   text-decoration: none;
   border-bottom: 1px solid transparent;
