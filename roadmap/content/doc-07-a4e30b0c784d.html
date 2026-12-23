@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>5.7 数字电源控制 · 嵌入式学习指南</title>
+  <meta name="description" content="5.7 数字电源控制 · 嵌入式学习指南教程">
+  <link rel="stylesheet" href="../reader.css?v=20261219-1">
+</head>
+<body class="reader-page">
+  <header class="reader-topbar">
+    <a class="reader-brand" href="../">← 返回学习地图</a>
+    <span class="reader-kicker">5.7</span>
+    <a class="reader-source" href="https://github.com/vow0328/embedded-learning-guide/blob/master/docs/05-%E6%8E%A7%E5%88%B6%E4%B8%8E%E7%AE%97%E6%B3%95/07-%E6%95%B0%E5%AD%97%E7%94%B5%E6%BA%90%E6%8E%A7%E5%88%B6.md" target="_blank" rel="noopener">GitHub 原文 ↗</a>
+  </header>
+  <main class="reader-main">
+    <article class="reader-article" data-doc="docs/05-控制与算法/07-数字电源控制.md">
+      <p class="reader-eyebrow">Embedded Learning Guide · Tutorial</p>
+      <h1>5.7 数字电源控制</h1>
+<blockquote><p><strong>前置知识</strong>：电感与电容、降压电路、定时器与模拟量采样。</p>
+<p><strong>掌握标准</strong>：能从波形解释负载突增时，电压为什么先跌落、再恢复。</p>
+<p><strong>对应岗位</strong>：数字电源软件工程师、电源硬件工程师、电机控制工程师。</p>
+<p><strong>练手建议</strong>：在仿真中让降压电源稳定输出 5 V，再改变输入电压和负载。</p></blockquote>
+<p>先读 <a href="./doc-03-8f54fbd06b3a.html">10.3 电源设计</a> 的拓扑表。初次接触反馈时，先做 <a href="./doc-08-5931c35079ce.html">5.8 自动控制基础</a> 的调速练习，再读 <a href="./doc-02-8db615d3a2e0.html">5.2 控制算法</a>。</p>
+<h2>看懂电源的负载响应</h2>
+<p>电源的功率级是被控对象。控制器改变开关导通时间，功率级改变电感电流，电容再充放电。负载突然增大时，电感电流无法突变。电容先补上电流缺口，所以输出电压会下降。</p>
+<p>把测量结果送回控制器，和目标值比较，就形成了反馈回路。比例、积分、微分控制器（PID）只是其中一种控制器。选参数前，先看两张图。</p>
+<ul><li><strong>阶跃响应图</strong>记录负载或目标值突然变化后，输出偏离多少、振荡几次、多久恢复。</li><li><strong>波特图</strong>记录环路增益和相位随频率的变化。在常规负反馈系统中，增益穿过 0 dB 时的频率叫交越频率。此处相位与 −180° 的距离叫相位裕度。例如相位为 −125° 时，裕度为 55°。多次穿越时要检查全部交点。</li></ul>
+<h2>第一步，搭建降压模型</h2>
+<p>在电路仿真器里搭一个理想 Buck。输入用 12 V，电感用 100 µH，输出电容用 220 µF，电阻负载用 10 Ω，开关频率用 100 kHz。<strong>这些参数仅供仿真。</strong></p>
+<ol><li>先固定占空比为 5/12。占空比是每周期内开关导通时间的比例。</li><li>等波形稳定后，检查平均输出是否接近 5 V。</li><li>把负载从 10 Ω 切到 5 Ω，记录输出电压和电感电流。</li></ol>
+<p>在连续导通模式下，理想 Buck 满足平均输出电压约等于输入电压乘以占空比。再把输入改成 10 V，保持占空比不变。输出将接近 4.17 V。这个实验说明了为什么需要反馈。</p>
+<h2>第二步，先调电流内环，再调电压外环</h2>
+<p>这里选用平均电流模式双环。部分电源只用电压单环。</p>
+<ol><li><strong>电流内环</strong>先单独工作。给定电感电流，用比例积分控制器（PI）把电流误差换成占空比。检查电流能否跟踪小幅阶跃。</li><li><strong>电压外环</strong>把电压误差换成电流给定值。保持内环工作，再调外环。起步时可把外环交越频率设为内环的约十分之一，再用仿真核对。</li><li><strong>限制输出</strong>。限制电流给定值和占空比。如果输出已经到上限，且误差还在推动输出增大，就暂停同方向积分。反向误差仍可让积分退出饱和。</li></ol>
+<p><strong>怎样得到第一组参数？</strong> 对理想 Buck 的平均模型，先把输出电压变化视作扰动。电流环从占空比到电感电流的近似模型为 <code>Vin/(L·s)</code>，其中 s 是拉普拉斯变量。设采样和调制增益均为 1，电流以安培表示，占空比用 0 到 1 表示。</p>
+<p>取目标交越频率 2 kHz，令 <code>ωc = 2π × 2000</code>。把 PI 零点放在 <code>ωz = ωc/5</code>。按交越处环路增益幅值为 1，可得 <code>Kp = L·ωc / (Vin·√(1+(ωz/ωc)²)) ≈ 0.103</code>，<code>Ki = Kp·ωz ≈ 258</code>。离散积分每次累加 <code>Ki × 采样周期（秒）× 电流误差</code>。</p>
+<p>内环跟踪足够快时，外环可用 <code>R/(1+s·R·C)</code> 近似电流到输出电压的关系。对 10 Ω 负载，取 <code>ωv = 2π × 200</code>，把零点放在 <code>1/(R·C)</code>，得到外环初值 <code>Kp = C·ωv ≈ 0.276</code>，<code>Ki = Kp/(R·C) ≈ 126</code>。换成 5 Ω 后重新检查裕度。以上初值忽略了延时和寄生参数，不能直接用于实物。</p>
+<h2>第三步，把控制器放进采样周期</h2>
+<p>用脉宽调制（PWM）定时器触发模数转换器（ADC）。在时序图上标出开关沿、采样点、转换完成、计算结束和新占空比生效的时刻。采样避开开关尖峰，计算要赶在更新截止时间前完成。</p>
+<p>先比较原始采样和 <a href="./doc-03-e1d7ba8344ea.html">一阶低通滤波</a>。再试一个针对固定频率干扰的陷波器。记录噪声和相位裕度的变化。额外延迟一个 10 µs 周期，在 2 kHz 处就多出约 7.2° 的相位滞后。</p>
+<p>控制平台可以选带同步采样和故障关断功能的微控制器，或数字信号处理器（DSP）。当多路并行时序超出单芯片能力时，再考虑用现场可编程门阵列（FPGA）分担。</p>
+<h2>第四步，交付一份仿真报告</h2>
+<div class="md-table-wrap"><table><thead><tr>
+<th>试验</th>
+<th>记录什么</th>
+<th>怎样判断</th>
+</tr></thead><tbody>
+<tr>
+<td>输入从 12 V 降到 10 V</td>
+<td>输出和占空比</td>
+<td>对比固定占空比，反馈能否把输出拉回 5 V</td>
+</tr>
+<tr>
+<td>负载从 10 Ω 切到 5 Ω，再切回</td>
+<td>最低电压、最高电压、恢复时间</td>
+<td>记录回到 4.9～5.1 V 并保持在范围内的时间，检查是否持续振荡</td>
+</tr>
+<tr>
+<td>增加一个周期的延时</td>
+<td>两次波特图和阶跃响应</td>
+<td>解释裕度变化，比较振荡和恢复时间</td>
+</tr>
+<tr>
+<td>注入过流故障</td>
+<td>关断信号、积分值和复位条件</td>
+<td>检查保护能否独立关断 PWM，故障未清除时禁止重启</td>
+</tr>
+</tbody></table></div>
+<p>把模型、两组 PI 参数、采样时序和波形放在一起。报告中注明负载、输入和延时。实物验证前，请有经验的工程师复核硬件保护、隔离与测量方案。</p>
+<h2>并网选修，锁相环</h2>
+<p>普通直流降压练习到这里就可以结束。三相并网变流器还需要估计电网相位和频率。</p>
+<p>同步旋转坐标系锁相环（PLL）用估计角度做 <a href="./doc-03-ae719c8bb1cd.html">Clarke 和 Park 变换</a>。按 d 轴对齐电网电压的约定，PI 调节 q 轴电压到零。把频率修正量加到标称角频率上，再积分得到新角度。</p>
+<p>在仿真里生成三相 50 Hz 正弦波，给相位加一个 10° 阶跃。对比两组带宽下的锁定时间，再加入谐波观察频率抖动。检查 d 轴电压为正，排除反向对齐。练习全程使用模拟信号。</p>
+<hr class="md-rule">
+<p>本章目录：<a href="./doc-readme-f2ecbfd4c328.html">5. 控制与算法</a> ｜ 总目录：<a href="../">返回首页</a> 上一篇：<a href="./doc-06-2ffaa7e67412.html">5.6 进阶算法索引</a> ｜ 下一篇：<a href="./doc-08-5931c35079ce.html">5.8 自动控制基础</a></p>
+      <footer class="reader-footer">
+        <a href="https://github.com/vow0328/embedded-learning-guide/blob/master/docs/05-%E6%8E%A7%E5%88%B6%E4%B8%8E%E7%AE%97%E6%B3%95/07-%E6%95%B0%E5%AD%97%E7%94%B5%E6%BA%90%E6%8E%A7%E5%88%B6.md" target="_blank" rel="noopener">在 GitHub 查看 Markdown 原文 ↗</a>
+      </footer>
+    </article>
+  </main>
+</body>
+</html>

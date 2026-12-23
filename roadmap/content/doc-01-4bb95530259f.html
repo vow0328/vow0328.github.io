@@ -79,11 +79,13 @@
 <ul><li><strong>做什么</strong>：车载 ECU 的软件开发或测试。技术栈相对独立：CAN/CAN FD、LIN、车载以太网、UDS 诊断、AUTOSAR 架构，以及严格的功能安全流程。</li><li><strong>核心技能</strong>：在通用嵌入式基础上，按职责学习车载通信（如 CAN/CAN FD、LIN 或以太网）、诊断（如 UDS）、测试与功能安全（ISO 26262）。</li><li><strong>按平台深入</strong>：使用 AUTOSAR 的岗位再学习对应平台：Classic 主要面向微控制器，Adaptive 面向微处理器系统；不同项目的架构与职责并不相同。</li><li><strong>特点</strong>：流程规范程度远高于消费电子，代码要过 MISRA 检查，改动要过评审，测试要写完整报告。适合喜欢规范化工程的人。</li><li><strong>常见行业</strong>：整车厂、Tier1 供应商、芯片厂、检测机构。</li><li><strong>本教程对应章节</strong>：<a href="./doc-02-308b10232cbf.html">7.2 网络与应用层协议</a>、<a href="./doc-04-a6aa12388ac3.html">12.4 功能安全与可靠性</a>。</li></ul>
 <h3>九、嵌入式硬件工程师</h3>
 <ul><li><strong>做什么</strong>：画原理图、画 PCB、选型、打样、调试、出量产文件。做的是软件的"舞台"。</li><li><strong>核心技能</strong>：电路与电子技术、器件选型与数据手册、原理图与 PCB 设计、接口电平与时序、焊接返修、上电调试及仪器使用；考虑可制造性与测试需求。</li><li><strong>进阶技能</strong>：信号完整性（SI）、电源完整性（PI）、EMC 整改、电源设计、高速信号（DDR/HDMI/差分对）。</li><li><strong>常见行业</strong>：几乎所有硬件公司。</li><li><strong>本教程对应章节</strong>：<a href="./doc-readme-b1014121c9a6.html">第 10 章 硬件电路与 PCB</a>（整章）、<a href="./doc-01-994fbbc92d0c.html">11.1 测量仪器</a>。</li></ul>
-<h3>十、电源工程师</h3>
+<h3>十、电源硬件工程师</h3>
 <ul><li><strong>做什么</strong>：设计供电方案——LDO、Buck、Boost、反激、LLC，把 220V 或 12V 变成芯片能用的 3.3V，还要保证效率高、纹波小、不烧。</li><li><strong>核心技能</strong>：电源拓扑、开关器件与驱动、损耗与效率、环路稳定性、热设计、保护电路和 EMC；根据方案学习电感、变压器及磁性器件选型或设计，涉及隔离时还要考虑绝缘与安全要求。</li><li><strong>为什么单列</strong>：电源是硬件里最"深"的方向之一，和数字电路几乎是两门手艺。很多硬件工程师做数字板很溜，一碰电源就抓瞎。</li><li><strong>本教程对应章节</strong>：<a href="./doc-03-8f54fbd06b3a.html">10.3 电源设计</a>、<a href="./doc-05-emc-7f5e9ea3235d.html">10.5 信号完整性与 EMC</a>。</li></ul>
-<h3>十一、硬件测试 / 验证工程师</h3>
+<h3>十一、数字电源软件工程师</h3>
+<ul><li><strong>典型工作</strong>：建立变换器模型，设计电流环和电压环，安排采样与开关更新时序，验证保护逻辑。</li><li><strong>技能顺序</strong>：先学功率级和反馈原理，同时练定时器与采样。再把控制器放进仿真模型，检查负载突变和故障响应。</li><li><strong>岗位边界</strong>：板级驱动负责按时采样和更新输出。控制软件还要说明参数依据、稳定范围和故障行为。招聘时可以搜索“数字电源”“电源控制软件”，再核对 DSP 软件岗位是否涉及功率变换。</li><li><strong>练习</strong>：从 <a href="./doc-03-8f54fbd06b3a.html">10.3 电源设计</a> 选 Buck，完成 <a href="./doc-07-a4e30b0c784d.html">5.7 数字电源控制</a> 的仿真报告。</li></ul>
+<h3>十二、硬件测试 / 验证工程师</h3>
 <ul><li><strong>做什么</strong>：不是"测试软件的测试"，而是用仪器验证硬件指标：信号质量、电源纹波、EMC、ESD、高低温、振动。出测试报告、支持认证。</li><li><strong>核心技能</strong>：测试方案与用例设计、仪器使用、指标与测量误差分析、数据处理、故障定位与测试报告；按产品学习相应的认证与测试要求。</li><li><strong>按项目深入</strong>：使用脚本或工具搭建自动化测试，按产品选择射频、EMC、高低温、振动等专项验证。</li><li><strong>本教程对应章节</strong>：<a href="./doc-01-994fbbc92d0c.html">11.1 测量仪器</a>、<a href="./doc-05-emc-7f5e9ea3235d.html">10.5 信号完整性与 EMC</a>、<a href="./doc-04-a6aa12388ac3.html">12.4 功能安全与可靠性</a>。</li></ul>
-<h3>十二、其他值得知道的岗位</h3>
+<h3>十三、其他值得知道的岗位</h3>
 <div class="md-table-wrap"><table><thead><tr>
 <th>岗位</th>
 <th>说明</th>
@@ -145,7 +147,11 @@
 </tr>
 <tr>
 <td>电源拓扑设计</td>
-<td>电源工程师 ◎ ｜ 硬件工程师 ○</td>
+<td>电源硬件工程师 ◎ ｜ 数字电源软件工程师 ○ ｜ 硬件工程师 ○</td>
+</tr>
+<tr>
+<td>电源建模与数字双环控制</td>
+<td>数字电源软件工程师 ◎ ｜ 电源硬件工程师 ○</td>
 </tr>
 <tr>
 <td>仪器与测量</td>

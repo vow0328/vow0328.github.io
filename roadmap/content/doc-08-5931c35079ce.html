@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>5.8 自动控制基础 · 嵌入式学习指南</title>
+  <meta name="description" content="5.8 自动控制基础 · 嵌入式学习指南教程">
+  <link rel="stylesheet" href="../reader.css?v=20261219-1">
+</head>
+<body class="reader-page">
+  <header class="reader-topbar">
+    <a class="reader-brand" href="../">← 返回学习地图</a>
+    <span class="reader-kicker">5.8</span>
+    <a class="reader-source" href="https://github.com/vow0328/embedded-learning-guide/blob/master/docs/05-%E6%8E%A7%E5%88%B6%E4%B8%8E%E7%AE%97%E6%B3%95/08-%E8%87%AA%E5%8A%A8%E6%8E%A7%E5%88%B6%E5%9F%BA%E7%A1%80.md" target="_blank" rel="noopener">GitHub 原文 ↗</a>
+  </header>
+  <main class="reader-main">
+    <article class="reader-article" data-doc="docs/05-控制与算法/08-自动控制基础.md">
+      <p class="reader-eyebrow">Embedded Learning Guide · Tutorial</p>
+      <h1>5.8 自动控制基础</h1>
+<blockquote><p><strong>前置知识</strong>：能读时间曲线，理解采样周期。第一次读可以跳过公式。</p>
+<p><strong>掌握标准</strong>：能画出反馈路径，区分跟踪误差与负载扰动，从曲线判断响应速度、超调和稳态误差。</p>
+<p><strong>对应岗位</strong>：各岗位共用。电机、机器人、数字电源和电源硬件方向继续学建模与稳定性。</p>
+<p><strong>练手建议</strong>：用表格模拟风扇调速，比较固定输出、负反馈和延迟反馈。</p></blockquote>
+<h2>从风扇转速看反馈</h2>
+<p>风扇目标转速是每分钟 1000 转。假设给 50% 占空比，风扇空载时刚好达到目标。装上滤网后，转速降到 800。接下来怎么办？</p>
+<ul><li><strong>开环</strong>保持原来的占空比。即使屏幕显示转速，只要读数不参与调节，转速控制仍是开环。</li><li><strong>负反馈</strong>用目标减去实测转速。风扇偏慢时，控制器提高占空比。转速回升后，误差减小。</li><li><strong>正反馈</strong>会放大原有偏差。例如把误差符号写反，风扇越慢，控制器给的占空比越低。</li></ul>
+<pre class="md-code"><code class="language-text">目标转速 → 求差 → 控制器 → 占空比 → 风扇 → 实际转速
+            ↑ −                         │
+            └────── 测速与滤波 ←────────┘</code></pre>
+<p>风扇是被控对象，滤网改变了负载。比例、积分、微分控制器（PID）只是控制器的一种选择。即使反馈方向正确，增益过大或读数太旧也可能引起振荡。</p>
+<h2>读懂两种阶跃试验</h2>
+<p>先固定负载，突然改变目标值，检查跟踪能力。再固定目标值，突然改变负载，检查抗扰能力。每次只改变一个条件，同时记录目标、实测值和控制输出。</p>
+<div class="md-table-wrap"><table><thead><tr>
+<th>指标</th>
+<th>怎么读</th>
+<th>例子</th>
+</tr></thead><tbody>
+<tr>
+<td>上升时间</td>
+<td>从完成最终变化量的 10% 到 90% 用了多久</td>
+<td>从 0 升到最终 1000，读 100 到 900 的时间差</td>
+</tr>
+<tr>
+<td>超调量</td>
+<td>峰值超过最终值的部分占最终变化量的比例</td>
+<td>从 0 起步，峰值 1150，最终 1000，超调 15%</td>
+</tr>
+<tr>
+<td>调节时间</td>
+<td>从阶跃开始到进入指定误差带且此后不再离开的时间</td>
+<td>最终值 1000，按 ±2% 取 980～1020</td>
+</tr>
+<tr>
+<td>稳态误差</td>
+<td>目标值减去稳定后的实际值</td>
+<td>目标 1000，最终 960，误差为 40</td>
+</tr>
+</tbody></table></div>
+<p>驱动和应用方向可以先做到这里。检查日志时，重点核对采样时间戳、单位、数据丢失和执行器是否已到上限。</p>
+<h2>用表格模拟一次调速</h2>
+<p>把转速除以空载最高转速 2000，得到归一化转速 y。目标 r 为 0.5。每行代表 0.1 秒，初始转速为 0。占空比 u 的范围是 0 到 1。</p>
+<ol><li>先用固定输出 <code>u[k] = 0.5</code>。前 30 行负载 d 为 0，从第 31 行起改为 0.1。</li><li>用当前行计算下一行。公式为 <code>y[k+1] = 0.8<em>y[k] + 0.2</em>(u[k] - d[k])</code>。</li><li>复制表格，将输出改为 <code>u[k] = min(1, max(0, 0.5 + 2*(r - y[k])))</code>。其中 0.5 是空载时的基准输出。</li><li>再复制一份，把反馈读数改为上一行的转速，第一行仍用 0。比较三条曲线，尤其注意起步时的峰值。</li></ol>
+<p><strong>自检</strong>：加负载后，固定输出最终得到 800 转/分。即时反馈稳定在约 933 转/分。代入稳态条件 <code>y[k+1] = y[k]</code> 即可核对。延迟一拍时，前两次更新得到 0.2 和 0.36。继续算到第三次，延迟反馈得到 0.488，即时反馈得到 0.444。这个例子说明比例调节可以减小偏差，但仍有残差。接下来可用 <a href="./doc-02-8db615d3a2e0.html">5.2 控制算法</a> 的积分项尝试消除残差。</p>
+<h2>从曲线到模型</h2>
+<p>模型描述输入变化会怎样影响输出。对线性时不变系统，在零初始条件下，输出和输入的拉普拉斯变换之比叫传递函数。下面的 s 是复频率变量。建模时要明确输入和输出，例如从占空比到转速。</p>
+<ul><li><strong>一阶模型</strong> <code>G(s) = K/(τs+1)</code>。K 决定稳态变化量，τ 是时间常数。施加阶跃后，经过一个 τ，输出完成约 63.2% 的最终变化。若转速增加 500 转/分，经过 0.4 秒增加了 316 转/分，可先估计 τ 为 0.4 秒。</li><li><strong>标准二阶模型</strong> <code>G(s) = Kωn²/(s²+2ζωn·s+ωn²)</code>。ωn 是固有角频率，ζ 是阻尼比。没有额外零点时，0 &lt; ζ &lt; 1 的阶跃响应会出现衰减振荡。可以用它描述带弹性的机械系统。</li></ul>
+<p>用一组数据估参数，再换一组负载验证。若输出已经限幅，先标出限幅区间，避免用线性模型解释整段数据。</p>
+<h2>稳定性、采样与延迟</h2>
+<p>连续控制模型假设信号随时间连续变化。数字控制器每隔一个采样周期读取一次数据，算出新输出，执行器通常保持这个输出直到下次更新。采样、滤波、任务调度和输出更新都会消耗时间。</p>
+<p>对常规负反馈系统，画出环路增益的波特图。上图看幅值，下图看相位。幅值穿过 0 dB 时，环路增益的模为 1。若此处相位为 −125°，相位裕度就是 55°。多次穿越或开环存在不稳定极点时，单个裕度不能证明系统稳定。</p>
+<p>纯延迟 T 秒在频率 f 赫兹处增加 <code>360 × f × T</code> 度的相位滞后。比如交越频率为 100 Hz，多等 1 毫秒就多出 36° 滞后。若交越频率不变，原来的 55° 只剩 19°。这也是调参前要检查 <a href="./doc-03-e1d7ba8344ea.html">滤波延迟</a> 和任务抖动的原因。</p>
+<p><strong>下一步</strong>：电机方向先看 <a href="./doc-03-ae719c8bb1cd.html">电机控制算法</a> 的电流环和速度环。电源方向用 <a href="./doc-07-a4e30b0c784d.html">数字电源控制</a> 的负载跳变试验验证模型。</p>
+<hr class="md-rule">
+<p>本章目录：<a href="./doc-readme-f2ecbfd4c328.html">5. 控制与算法</a> ｜ 总目录：<a href="../">返回首页</a> 上一篇：<a href="./doc-07-a4e30b0c784d.html">5.7 数字电源控制</a> ｜ 下一篇：<a href="./doc-readme-7dfe587fe130.html">6. 电机与执行器</a></p>
+      <footer class="reader-footer">
+        <a href="https://github.com/vow0328/embedded-learning-guide/blob/master/docs/05-%E6%8E%A7%E5%88%B6%E4%B8%8E%E7%AE%97%E6%B3%95/08-%E8%87%AA%E5%8A%A8%E6%8E%A7%E5%88%B6%E5%9F%BA%E7%A1%80.md" target="_blank" rel="noopener">在 GitHub 查看 Markdown 原文 ↗</a>
+      </footer>
+    </article>
+  </main>
+</body>
+</html>
